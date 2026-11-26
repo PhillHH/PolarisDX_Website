@@ -1,0 +1,106 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #eaf0f5;
+  color: #081d35;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
+header {
+  background: #081d35;
+  color: white;
+  padding: 1rem max(1rem, calc((100vw - 880px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+header a {
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+}
+header span {
+  color: #65d8f1;
+}
+main {
+  max-width: 880px;
+  margin: auto;
+  padding: 1.5rem 1rem 2rem;
+}
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 0.75rem;
+}
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 0 0 1.25rem;
+}
+.button {
+  display: inline-block;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  background: #083358;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+.secondary {
+  background: white;
+  color: #083358;
+  box-shadow: inset 0 0 0 1px #9aaebb;
+}
+a:focus-visible {
+  outline: 3px solid #12afd4;
+  outline-offset: 4px;
+}
+.flyer {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  box-shadow: 0 6px 26px #081d3519;
+}
+footer {
+  max-width: 880px;
+  margin: auto;
+  padding: 0 1rem 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+footer a {
+  color: #083358;
+}
+details {
+  margin: 1.5rem 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.text {
+  max-width: 65ch;
+}
+p {
+  margin: 0.75rem 0;
+}
+@media (max-width: 480px) {
+  main {
+    padding: 1rem 0.5rem 1.5rem;
+  }
+  header {
+    padding: 0.8rem 1rem;
+  }
+  h1 {
+    font-size: 1.4rem;
+  }
+  .button {
+    font-size: 1rem;
+  }
+}

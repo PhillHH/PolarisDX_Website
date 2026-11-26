@@ -532,6 +532,17 @@ async function createServer() {
     }),
   )
 
+  // Stable QR landing page: the supplied flyer stays available without a locale redirect.
+  app.get(['/plrsone', '/plrsone/'], (_req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'public, max-age=300')
+    res.sendFile(
+      path.resolve(
+        isProduction ? CLIENT_DIST_DIR : path.resolve(__dirname, 'public'),
+        'plrsone/index.html',
+      ),
+    )
+  })
+
   // ---------------------------------------------------------------------------
   // LANGUAGE REDIRECT MIDDLEWARE
   // ---------------------------------------------------------------------------
