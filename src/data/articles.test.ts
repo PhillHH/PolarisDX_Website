@@ -25,8 +25,8 @@ const articleContentDocument = (slug: string) =>
 /**
  * SC-031 (Owner 2026-11-18): der interaktive Artikel „Was ist Epigenetik?" hat einen eigenen
  * Seitenaufbau (seit SC-035 Fassung 3 „Lernerlebnis"). Seine Texte liegen je Sprache in
- * `content/articles/was-ist-epigenetik/`; im Inventar stehen die zwei Fachbände des Manuskripts, die
- * Seite selbst nennt ihre Studien direkt am Text. Er trägt kein Titelbild. Alle übrigen Artikel
+ * `content/articles/was-ist-epigenetik/`; die Seite nennt ihre Studien selbst (direkt am Text und als
+ * Liste), das Inventar führt keine `sources`. Er trägt kein Titelbild. Alle übrigen Artikel
  * folgen der gemeinsamen Vorlage.
  */
 const INTERACTIVE_ID = 'what_is_epigenetics'
@@ -49,8 +49,8 @@ describe('PT17.1 article inventory and published index contract', () => {
     )
     expect(articles.every(({ dateModified }) => dateModified === undefined)).toBe(true)
     expect(articles.every(({ reviewer }) => reviewer === undefined)).toBe(true)
-    expect(templateArticles.every(({ sources }) => sources === undefined)).toBe(true)
-    expect(articles.find(({ id }) => id === INTERACTIVE_ID)?.sources).toHaveLength(2)
+    // SC-035: Auch der interaktive Artikel trägt keine `sources` mehr; er nennt seine Studien selbst.
+    expect(articles.every(({ sources }) => sources === undefined)).toBe(true)
 
     const routes = getCanonicalRouteEntries().filter(
       ({ familyId }) => familyId === 'article-detail',

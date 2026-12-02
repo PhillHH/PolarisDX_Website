@@ -120,10 +120,11 @@ test('PT17.4 keeps Article schema equal to visible metadata across all article p
         article.datePublished,
       )
       await expect(page.locator('article[data-article-template]')).toContainText(article.author)
-      // Quellen nur, wo der Artikel welche nennt (SC-031: „Was ist Epigenetik?"); sonst keine.
+      // Quellen nur, wo der Artikel welche nennt; sonst keine. SC-035: „Was ist Epigenetik?" nennt seine
+      // Studien selbst (eigene Liste, geprüft in e2e/articles-explainer.spec.ts).
       const sourceItems = page.locator('article[data-article-template] [data-article-sources] li')
       await expect(sourceItems).toHaveCount(article.sources?.length ?? 0)
-      if (!article.sources) {
+      if (!article.sources && article.id !== 'what_is_epigenetics') {
         await expect(page.locator('section', { hasText: /Quellen|Sources/u })).toHaveCount(0)
       }
     }

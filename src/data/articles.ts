@@ -87,7 +87,8 @@ export const articleInventory: Article[] = [
   {
     // SC-031 (Owner 2026-11-18): interaktiver Artikel mit eigenem Seitenaufbau
     // (components/explainer/ExplainerArticle.tsx), seit SC-035 (Owner 2026-12-02) in Fassung 3
-    // „Lernerlebnis" mit eigener Quellenliste (Studien direkt am Text). Ohne Titelbild: die
+    // „Lernerlebnis": Die Seite nennt ihre Studien selbst (direkt am Text und als Liste), daher
+    // keine `sources` im Inventar mehr (vorher die zwei Fachbände des Manuskripts). Ohne Titelbild: die
     // Zeichnung der Seite entsteht erst im Browser, ein erfundenes Foto gibt es nicht.
     id: 'what_is_epigenetics',
     slug: 'was-ist-epigenetik',
@@ -96,16 +97,6 @@ export const articleInventory: Article[] = [
     author: 'PolarisDX Team',
     datePublished: '2026-12-02',
     readTime: '24 min read',
-    sources: [
-      {
-        title:
-          'Jan Treur (ed.): How Environment and Epigenetics Lead to Reduced Self-Regulation and the Development of Related Mental Disorders. Springer Nature, 2026.',
-      },
-      {
-        title:
-          'Feng Gao & Xing Zhang (eds.): Exercise, Epigenetics and Human Health. Springer Nature, 2026.',
-      },
-    ],
     sections: [{ paragraphs: [] }],
     relatedServiceIds: ['longevity'],
   },

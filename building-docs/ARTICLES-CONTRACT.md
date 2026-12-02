@@ -401,8 +401,9 @@ related links and the general-sales CTA. What changed:
 - **Reading time:** `EXPLAINER_READ_MINUTES` (24) is the measured length of the visible main path,
   not a count of every string; `data-reading-minutes` carries it.
 - **Sources:** the page names 236 studies as numbered marks at the statements they support
-  (`quellen.json`, language-neutral order) and lists them at the end; the inventory keeps the two
-  manuscript volumes as `sources` (not rendered on this page).
+  (`quellen.json`, language-neutral order) and lists them at the end. The inventory record no
+  longer carries `sources` (before: the two manuscript volumes), so `[data-article-sources]` is
+  empty for this record too.
 - **Content:** one file per locale with all parts; the German file is the source. Structure,
   identifiers, placeholders, source marks and word marks must match in all ten locales
   (`explainer.test.tsx`). Exhibits read their texts through `components/explainer/inhalt.ts`, set
