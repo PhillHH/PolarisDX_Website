@@ -39,13 +39,23 @@ type SubStageProps = {
 }
 
 /**
- * Pfad einer dunklen Bühne. Auch Bühnen mit eigenem Aufbau nutzen ihn (SC-031, ExplainerStage) —
- * so hängt jede Seite, die den Rahmen lädt, auch an diesem Modul, und der Bündler hält Rahmen und
- * Bühne in einer Datei (getrennt lüde jede Unterseite eine Datei mehr).
+ * Pfad einer dunklen Bühne. Auch Seiten mit eigenem Aufbau nutzen ihn (SC-031; seit SC-035 der
+ * Epigenetik-Artikel in der hellen Variante, ohne Bühne) — so hängt jede Seite, die den Rahmen lädt,
+ * auch an diesem Modul, und der Bündler hält Rahmen und Bühne in einer Datei (getrennt lüde jede
+ * Unterseite eine Datei mehr).
  */
-export const StageCrumbs = ({ items, label }: { items: BreadcrumbItem[]; label?: string }) => (
-  <Breadcrumbs variant="dark" items={items} ariaLabel={label} />
-)
+export const StageCrumbs = ({
+  items,
+  label,
+  variant = 'dark',
+  className,
+}: {
+  items: BreadcrumbItem[]
+  label?: string
+  /** SC-035: hell auf Seiten ohne dunkle Bühne (Epigenetik-Artikel); Standard ist dunkel. */
+  variant?: 'light' | 'dark'
+  className?: string
+}) => <Breadcrumbs variant={variant} items={items} ariaLabel={label} className={className} />
 
 /**
  * SC-028: dunkle Bühne der Unterseiten — Pfad, Kennzeile, dünne große H1, Einleitung, Aktionen

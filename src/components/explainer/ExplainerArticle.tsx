@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { SEOHead, createArticleSchema, createBreadcrumbSchema } from '../seo'
 import PageTransition from '../ui/PageTransition'
 import SubPage from '../sub/SubPage'
+import { StageCrumbs } from '../sub/SubStage'
 import type { SubSheet } from '../sub/styles'
 import explainerCss from '../sub/pages/explainer.css?url'
 import { Icon, type FrameUi, type IconName } from './frame'
@@ -176,11 +177,17 @@ const ExplainerArticle = ({ contentByLocale }: { contentByLocale: ExplainerConte
             {/* ------------------------------------------------------------ Kopf */}
             <div className="s6-top is-first" id="inhalt">
               <div className="s6-inner">
-                <nav aria-label={t('common:a11y.breadcrumb')} className="s6-crumbs">
-                  <Link to="/">{crumbHome}</Link> <span aria-hidden="true">›</span>{' '}
-                  <Link to="/articles">{crumbArticles}</Link> <span aria-hidden="true">›</span>{' '}
-                  <span aria-current="page">{title}</span>
-                </nav>
+                {/* Pfad aus SubStage (wie im SC-031-Aufbau): So bleiben Rahmen und Bühne der
+                    Unterseiten ein Chunk — sonst trennt Rollup sie und jede Unterseite lädt mehr. */}
+                <StageCrumbs
+                  variant="light"
+                  className="s6-crumbs"
+                  items={[
+                    { label: crumbHome, href: '/' },
+                    { label: crumbArticles, href: '/articles' },
+                    { label: title },
+                  ]}
+                />
                 <h1>{title}</h1>
                 <p className="s7-leit">{seite.leitgedanke}</p>
                 <div className="s6-quick s7-kurz">
