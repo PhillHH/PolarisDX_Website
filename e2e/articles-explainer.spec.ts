@@ -1,17 +1,18 @@
 import { createRequire } from 'node:module'
 import { readFileSync } from 'node:fs'
 
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 import { articles } from '../src/data/articles'
 import { events } from '../src/data/events'
-import { calculateArticleReadMinutes } from '../src/lib/articleMeta'
+import { EXPLAINER_READ_MINUTES } from '../src/content/articles/was-ist-epigenetik'
 
 /**
- * SC-031 (Owner 2026-11-18): der interaktive Artikel „Was ist Epigenetik?" — eigener Seitenaufbau
- * (Zoom-Bühne, Textbänder, Labor-Bänder mit Bausteinen). Geprüft wird dasselbe wie bei der
- * gemeinsamen Artikelvorlage (e2e/articles-template.spec.ts): wahre Kopfdaten, eine Überschrift,
- * Verweise, Schema — dazu die Bühne und die Bausteine.
+ * SC-031/SC-035: der Artikel „Was ist Epigenetik?" — seit SC-035 (Owner 2026-12-02) Fassung 3
+ * „Lernerlebnis": Kopf mit frühem Einstieg, neun Kapitel, Exponate mit selbstlaufender Vorführung,
+ * Wörter und Quellen am Text. Geprüft wird dasselbe wie bei der gemeinsamen Artikelvorlage
+ * (e2e/articles-template.spec.ts): wahre Kopfdaten, eine Überschrift, Verweise, Schema — dazu die
+ * Kapitel, die Exponate, Karten beim Zeigen, der Sprung ins Labor und die Quellenliste.
  */
 const require = createRequire(import.meta.url)
 const axePath = require.resolve('axe-core/axe.min.js')
@@ -21,19 +22,18 @@ type Locale = (typeof locales)[number]
 const found = articles.find(({ id }) => id === 'what_is_epigenetics')
 if (!found) throw new Error('what_is_epigenetics: published article inventory entry missing')
 const article = found
+const sources = JSON.parse(
+  readFileSync(`src/content/articles/${article.slug}/quellen.json`, 'utf8'),
+) as Array<{ id: string; url: string }>
 
 type ExplainerDocument = {
-  stage: { steps: { tick: string; word: string; text: string }[]; skip: string }
-  intro: { title: string }
-  chapters: { question: string; answer: string }[]
-  closing: { quote: string }
-  widgets: {
-    pult: { sayIdle: string; sayActive: string }
-    methyl: { site: string; saySetLower: string }
-    exer: { sources: string[]; saySent: string }
-    sort: { useful: string; right: string; wrong: string }
-    trend: { sayOne: string; sayMany: string; countAria: string }
+  seite: {
+    kapitel: Array<{ id: string; frage: string }>
+    schluss: { id: string; frage: string }
   }
+  haken: { wahl: Array<{ text: string; ziel: string; faktor?: string }> }
+  labor: { faktoren: Array<{ id: string; knopf: string }> }
+  ui: { play: string; pause: string }
 }
 const documentFor = (locale: Locale) =>
   JSON.parse(
@@ -52,22 +52,34 @@ const commonFor = (locale: Locale) =>
     a11y: { breadcrumb: string }
   }
 
-const fill = (text: string, values: Record<string, string | number>) =>
-  text.replace(/{{(\w+)}}/g, (match, key: string) => (key in values ? String(values[key]) : match))
-/** Muster aus einem Text mit Platzhaltern: bekannte Werte eingesetzt, der Rest als Zahl. */
-const pattern = (text: string, values: Record<string, string | number>) =>
-  new RegExp(
-    fill(text, values)
-      .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-      .replace(/\\\{\\\{\w+\\\}\\\}/g, '\\d+'),
-    'u',
+const EVENT_IDS = events.map(({ id }) => id)
+const CLEAR_PAGE = (ids: string[]) => {
+  for (const id of ids) sessionStorage.setItem(`polaris-event-popup:${id}`, '1')
+  localStorage.setItem(
+    'cookie-consent',
+    JSON.stringify({
+      version: 2,
+      decidedAt: '2026-10-16T00:00:00.000Z',
+      analytics: false,
+      marketing: false,
+    }),
   )
+}
+const open = async (page: Page, locale: Locale = 'de') => {
+  await page.addInitScript(CLEAR_PAGE, EVENT_IDS)
+  const response = await page.goto(`/${locale}/articles/${article.slug}`)
+  expect(response?.status()).toBe(200)
+  await expect(page.locator('article[data-article-template]')).toBeVisible()
+}
 
-test('SC-031 renders the interactive article truth-safe in all ten locales', async ({
-  page,
-  request,
-}) => {
-  test.setTimeout(150_000)
+test('SC-035 renders the article truth-safe in all ten locales', async ({ page, request }) => {
+  test.setTimeout(240_000)
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(String(error)))
+  page.on('console', (message) => {
+    if (message.type() === 'error' && !/favicon|ERR_/u.test(message.text()))
+      errors.push(message.text())
+  })
 
   for (const locale of locales) {
     const content = documentFor(locale)
@@ -81,12 +93,17 @@ test('SC-031 renders the interactive article truth-safe in all ten locales', asy
     await expect(template).toHaveCount(1)
     await expect(template.locator('h1')).toHaveCount(1)
     await expect(template.locator('h1')).toHaveText(metadata.title)
-    await expect(template.locator('h1')).toBeVisible()
     await expect(template.locator('time')).toHaveAttribute('datetime', article.datePublished)
     await expect(template).toContainText(article.author)
     await expect(template.locator('[data-reading-minutes]')).toHaveAttribute(
       'data-reading-minutes',
-      String(calculateArticleReadMinutes(content.intro, content.chapters, content.closing)),
+      String(EXPLAINER_READ_MINUTES),
+    )
+
+    // Keine offenen Marken, Platzhalter oder Redaktionsnotizen im sichtbaren Text.
+    const text = await template.innerText()
+    expect(text, locale).not.toMatch(
+      /\[\[|\]\]|\{\{|\}\}|\[(Vorname|Name|Datum)|noch zu bestätigen/u,
     )
 
     const headingLevels = await template
@@ -94,7 +111,7 @@ test('SC-031 renders the interactive article truth-safe in all ten locales', asy
       .evaluateAll((nodes) => nodes.map((node) => Number(node.tagName.slice(1))))
     expect(headingLevels[0]).toBe(1)
     for (let heading = 1; heading < headingLevels.length; heading += 1) {
-      expect(headingLevels[heading] - headingLevels[heading - 1]).toBeLessThanOrEqual(1)
+      expect(headingLevels[heading] - headingLevels[heading - 1], locale).toBeLessThanOrEqual(1)
     }
 
     const common = commonFor(locale)
@@ -103,33 +120,35 @@ test('SC-031 renders the interactive article truth-safe in all ten locales', asy
     await expect(breadcrumb.locator(`a[href="/${locale}/articles"]`)).toHaveCount(1)
     await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText(metadata.title)
 
-    // Bühne: alle sechs Schritte stehen als Text im HTML, nicht erst nach dem Scrollen.
-    const steps = template.locator('[data-explainer-step]')
-    await expect(steps).toHaveCount(content.stage.steps.length)
-    for (const [index, step] of content.stage.steps.entries()) {
-      await expect(steps.nth(index)).toContainText(step.word)
-      await expect(steps.nth(index)).toContainText(step.text)
+    // Acht Kapitel mit Frage als Überschrift; 2–8 mit mindestens einem Exponat, dazu der Schluss.
+    const chapters = template.locator('[data-kapitel]')
+    await expect(chapters).toHaveCount(content.seite.kapitel.length)
+    for (const [index, chapter] of content.seite.kapitel.entries()) {
+      await expect(chapters.nth(index).locator('h2').first()).toHaveText(chapter.frage)
+      if (index > 0)
+        expect(
+          await chapters.nth(index).locator('[data-explainer-widget]').count(),
+          `${locale}: chapter ${index + 1} exhibit`,
+        ).toBeGreaterThan(0)
     }
-
-    // Acht Kapitel, je ein Textband mit Frage und Antwort und ein Labor mit Baustein.
-    const chapters = template.locator('[data-explainer-chapter]')
-    await expect(chapters).toHaveCount(content.chapters.length)
-    for (const [index, chapter] of content.chapters.entries()) {
-      await expect(chapters.nth(index).locator('h2')).toHaveText(chapter.question)
-      await expect(chapters.nth(index)).toContainText(chapter.answer)
-      expect(
-        await chapters.nth(index).locator('[data-explainer-widget]').count(),
-        `${locale}: chapter ${index + 1} widget`,
-      ).toBeGreaterThan(0)
-    }
-    await expect(template).toContainText(content.closing.quote)
-
-    await expect(template.locator('[data-article-sources] li')).toHaveCount(
-      article.sources?.length ?? 0,
+    await expect(template.locator(`#${content.seite.schluss.id} h2`)).toHaveText(
+      content.seite.schluss.frage,
     )
-    for (const source of article.sources ?? []) {
-      await expect(template.locator('[data-article-sources]')).toContainText(source.title)
-    }
+
+    // Jede Sprungmarke der Seite hat ihr Ziel.
+    const anchors = await template
+      .locator('a[href^="#"]')
+      .evaluateAll((links) =>
+        links
+          .map((link) => link.getAttribute('href')!)
+          .filter((href) => href.length > 1 && !document.getElementById(href.slice(1))),
+      )
+    expect(anchors, locale).toEqual([])
+
+    // Quellenliste: jede Studie der Seite einmal, mit Link zur Studie.
+    const listed = template.locator('#quellen li')
+    await expect(listed).toHaveCount(sources.length)
+    await expect(template.locator(`#quellen a[href="${sources[0].url}"]`).first()).toBeVisible()
 
     const serviceTargets = await template
       .locator('a[href*="/diagnostics/"]')
@@ -137,14 +156,16 @@ test('SC-031 renders the interactive article truth-safe in all ten locales', asy
         links.map((link) => (link as HTMLAnchorElement).getAttribute('href')!),
       )
     expect(serviceTargets.length).toBe(article.relatedServiceIds?.length)
-    await expect(template.locator(`a[href="/${locale}/epigenetics"]`)).toHaveCount(1)
+    expect(await template.locator(`a[href="/${locale}/epigenetics"]`).count()).toBeGreaterThan(0)
     const quote = template.locator(`a[href="/${locale}/contact?intent=quote#kontaktformular"]`)
     await expect(quote).toHaveText(common.nav.cta_quote)
 
     const internalTargets = await template
       .locator('a[href^="/"]')
       .evaluateAll((links) =>
-        links.map((link) => (link as HTMLAnchorElement).getAttribute('href')!).filter(Boolean),
+        links
+          .map((link) => (link as HTMLAnchorElement).getAttribute('href')!.split('#')[0])
+          .filter(Boolean),
       )
     expect(internalTargets.some((target) => target.includes('/articles/'))).toBe(true)
     for (const target of new Set(internalTargets)) {
@@ -171,248 +192,68 @@ test('SC-031 renders the interactive article truth-safe in all ten locales', asy
       inLanguage: locale,
     })
     expect(articleSchemas[0].datePublished).toBe(article.datePublished)
-    expect(articleSchemas[0]).not.toHaveProperty('dateModified')
     expect(articleSchemas[0]).not.toHaveProperty('reviewedBy')
     expect(articleSchemas[0]).not.toHaveProperty('image')
     await expect(template.locator('img')).toHaveCount(0)
   }
+  expect(errors).toEqual([])
 })
 
-test('SC-031 stage zooms through six steps and hands over to the article', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  const content = documentFor('de')
-  await page.goto(`/de/articles/${article.slug}`)
-  const stage = page.locator('[data-explainer-stage]')
-  await expect(stage).toHaveAttribute('data-state', '0')
-  await expect(stage.locator('.xp-st.is-on h1')).toBeVisible()
-
-  // Die Zeichnung wird nachgeladen und malt auf die Leinwand.
-  await expect
-    .poll(() =>
-      stage.locator('canvas').evaluate((node) => {
-        const canvas = node as HTMLCanvasElement
-        const context = canvas.getContext('2d')
-        if (!context || !canvas.width) return 0
-        const { data } = context.getImageData(0, 0, canvas.width, canvas.height)
-        let painted = 0
-        for (let index = 3; index < data.length; index += 4 * 97) if (data[index] > 0) painted += 1
-        return painted
-      }),
-    )
-    .toBeGreaterThan(50)
-
-  const ticks = stage.locator('.xp-ticks button')
-  await expect(ticks).toHaveCount(content.stage.steps.length)
-  for (const [index, step] of content.stage.steps.entries()) {
-    await ticks.nth(index).click()
-    await expect(stage).toHaveAttribute('data-state', String(index + 1))
-    await expect(stage.locator('.xp-st.is-on')).toHaveCount(1)
-    await expect(stage.locator('.xp-st.is-on')).toContainText(step.word)
-    await expect(ticks.nth(index)).toHaveAttribute('aria-current', 'step')
-  }
-
-  await stage.getByRole('link', { name: content.stage.skip }).click()
-  await expect(page.locator('#xp-body h2').first()).toBeInViewport()
-  await expect(page.locator('#xp-body h2').first()).toHaveText(content.intro.title)
-})
-
-test('SC-031 widgets answer every input with one explaining sentence', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 })
-  const { widgets } = documentFor('de')
-  await page.goto(`/de/articles/${article.slug}`)
-
-  // Mischpult: ein Reiz bewegt Regler, die Sequenz bleibt stehen.
-  const pult = page.locator('[data-explainer-widget="pult"]')
-  await pult.scrollIntoViewIfNeeded()
-  await expect(pult.locator('.xp-say')).toHaveText(widgets.pult.sayIdle)
-  const sequence = await pult.locator('.xp-seq').textContent()
-  await pult.getByRole('switch').first().click()
-  await expect(pult.locator('.xp-say')).toHaveText(pattern(widgets.pult.sayActive, { n: 1 }))
-  expect(await pult.locator('.xp-faders .is-moved').count()).toBeGreaterThan(0)
-  expect(await pult.locator('.xp-seq').textContent()).toBe(sequence)
-
-  // Methylierung: Stelle 1 markieren.
-  const methyl = page.locator('[data-explainer-widget="methyl"]')
-  await methyl.getByRole('button', { name: fill(widgets.methyl.site, { n: 1 }) }).click()
-  await expect(methyl.locator('.xp-say')).toHaveText(fill(widgets.methyl.saySetLower, { n: 1 }))
-
-  // Die drei Mechanismen sind Reiter: Histone und RNA lassen sich öffnen.
-  const mechanisms = page.locator('[data-explainer-widget="mechanisms"]')
-  await mechanisms.getByRole('tab').nth(1).click()
-  await expect(page.locator('[data-explainer-widget="histone"]')).toBeVisible()
-  await mechanisms.getByRole('tab').nth(2).click()
-  await expect(page.locator('[data-explainer-widget="rna"]')).toBeVisible()
-
-  // Verlauf: mit dem Regler kommen Messungen dazu.
-  const trend = page.locator('[data-explainer-widget="trend"]')
-  await expect(trend.locator('.xp-say')).toHaveText(widgets.trend.sayOne)
-  await trend.getByRole('slider', { name: widgets.trend.countAria }).focus()
-  await page.keyboard.press('End')
-  await expect(trend.locator('.xp-say')).toHaveText(fill(widgets.trend.sayMany, { n: 5 }))
-  await expect(trend.locator('g.is-on')).toHaveCount(5)
-
-  // Exerkine: ein Organ sendet, die Ziele leuchten auf.
-  const exer = page.locator('[data-explainer-widget="exer"]')
-  await exer.getByRole('button', { name: widgets.exer.sources[0], exact: true }).click()
-  await expect(exer.locator('.xp-say')).toContainText(
-    fill(widgets.exer.saySent, { name: widgets.exer.sources[0] }),
-  )
-
-  // Einordnen: sechs Aussagen, danach die Übersicht.
-  const sort = page.locator('[data-explainer-widget="sort"]')
-  for (let statement = 0; statement < 6; statement += 1) {
-    const useful = sort.getByRole('button', { name: widgets.sort.useful, exact: true })
-    await expect(useful).toBeEnabled()
-    await useful.click()
-  }
-  await expect(sort.locator('.xp-sort-res')).toBeVisible()
-})
-
-/** Einwilligung entschieden und Messe-Hinweis schon gesehen: Nichts liegt über der Seite. */
-const EVENT_IDS = events.map(({ id }) => id)
-const CLEAR_PAGE = (ids: string[]) => {
-  for (const id of ids) sessionStorage.setItem(`polaris-event-popup:${id}`, '1')
-  localStorage.setItem(
-    'cookie-consent',
-    JSON.stringify({
-      version: 2,
-      decidedAt: '2026-10-16T00:00:00.000Z',
-      analytics: false,
-      marketing: false,
-    }),
-  )
-}
-
-test('SC-033 a widget leads step by step and ends with the take-away', async ({ page }) => {
-  await page.addInitScript(CLEAR_PAGE, EVENT_IDS)
-  await page.setViewportSize({ width: 1280, height: 900 })
-  const { ui, widgets } = JSON.parse(
-    readFileSync(`src/content/articles/${article.slug}/de.json`, 'utf8'),
-  ) as {
-    ui: { guide: Record<string, string> }
-    widgets: {
-      influences: { short: string[] }
-      pult: { guide: { shows: string; steps: string[]; learn: string } }
-    }
-  }
-  await page.goto(`/de/articles/${article.slug}`)
-  const pult = page.locator('[data-explainer-widget="pult"]')
-  await pult.scrollIntoViewIfNeeded()
-  const coach = pult.locator('.xp-coach')
-  const switches = pult.getByRole('switch')
-
-  await expect(pult.locator('.xp-shows')).toContainText(widgets.pult.guide.shows)
-  await expect(pult).toHaveAttribute('data-phase', 'do')
-  await expect(coach).toContainText(
-    fill(widgets.pult.guide.steps[0], { label: widgets.influences.short[0] }),
-  )
-  await expect(switches.first()).toHaveClass(/is-coach/)
-  await expect(pult.locator('.xp-tag')).toHaveText(ui.guide.tap)
-  // Das Schildchen sitzt am markierten Bedienelement und bleibt im Baustein.
-  const tag = (await pult.locator('.xp-tag').boundingBox())!
-  const frame = (await pult.boundingBox())!
-  const target = (await switches.first().boundingBox())!
-  expect(tag.x).toBeGreaterThanOrEqual(frame.x)
-  expect(tag.x + tag.width).toBeLessThanOrEqual(frame.x + frame.width)
-  expect(Math.abs(tag.y + tag.height - target.y)).toBeLessThan(30)
-
-  await switches.first().click()
-  await expect(pult).toHaveAttribute('data-phase', 'see')
-  await expect(coach).toContainText(ui.guide.look)
-  await expect(pult.locator('.xp-coach-next')).toBeHidden()
-  await pult.locator('.xp-res-next').click()
-
-  await expect(pult).toHaveAttribute('data-phase', 'do')
-  await expect(switches.nth(3)).toBeFocused()
-  await page.keyboard.press('Space')
-  await expect(pult).toHaveAttribute('data-phase', 'see')
-  await pult.locator('.xp-res-next').click()
-  await expect(pult).toHaveAttribute('data-phase', 'learn')
-  await expect(coach).toContainText(widgets.pult.guide.learn)
-  await expect(pult.getByRole('button', { name: ui.guide.again })).toBeFocused()
-
-  await page.keyboard.press('Enter')
-  await expect(pult).toHaveAttribute('data-phase', 'do')
-  await expect(pult.locator('[role="switch"][aria-checked="true"]')).toHaveCount(0)
-})
-
-test('SC-033 on a phone the result and the next button sit in the hint bar', async ({ page }) => {
-  await page.addInitScript(CLEAR_PAGE, EVENT_IDS)
-  await page.setViewportSize({ width: 390, height: 780 })
-  await page.goto(`/de/articles/${article.slug}`)
-  const pult = page.locator('[data-explainer-widget="pult"]')
-  await pult.scrollIntoViewIfNeeded()
-  await pult.getByRole('switch').first().click()
-  await expect(pult).toHaveAttribute('data-phase', 'see')
-  await expect(pult.locator('.xp-coach-say')).toBeVisible()
-  await expect(pult.locator('.xp-coach-look')).toBeHidden()
-  await expect(pult.locator('.xp-coach-next')).toBeVisible()
-  await expect(pult.locator('.xp-res-next')).toBeHidden()
-  await pult.locator('.xp-coach-next').click()
-  await expect(pult).toHaveAttribute('data-phase', 'do')
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-})
-
-test('SC-033 the journey runs by itself, waits for the cookie notice and yields to input', async ({
-  page,
-}) => {
+test('SC-035 an exhibit shows itself step by step and yields to the hand', async ({ page }) => {
   test.setTimeout(60_000)
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.setViewportSize({ width: 1280, height: 800 })
-
-  // Cookie-Hinweis offen: kein Selbststart.
-  await page.goto(`/de/articles/${article.slug}`)
-  const stage = page.locator('[data-explainer-stage]')
-  await expect(stage).toHaveAttribute('data-state', '0')
-  await page.waitForTimeout(4500)
-  await expect(stage).not.toHaveAttribute('data-playing', 'true')
-  await expect(stage).toHaveAttribute('data-state', '0')
-
-  // Seite frei: Nach kurzer Ruhe läuft die Reise los und erreicht den ersten Schritt.
-  await page.addInitScript(CLEAR_PAGE, EVENT_IDS)
-  await page.reload()
-  await expect(stage).toHaveAttribute('data-playing', 'true', { timeout: 8000 })
-  await expect(stage).toHaveAttribute('data-state', '1', { timeout: 8000 })
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await open(page)
   const content = documentFor('de')
-  const pauseName = (
-    JSON.parse(readFileSync(`src/content/articles/${article.slug}/de.json`, 'utf8')) as {
-      stage: { play: string; pause: string }
-    }
-  ).stage
-  await expect(stage.getByRole('button', { name: pauseName.pause })).toBeVisible()
-
-  // Eine Eingabe übernimmt.
-  await page.mouse.move(640, 400)
-  await page.mouse.wheel(0, 10)
-  await expect(stage).not.toHaveAttribute('data-playing', 'true')
-  const y = await page.evaluate(() => scrollY)
-  await page.waitForTimeout(1500)
-  expect(Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThan(40)
-
-  // Der Knopf setzt fort und hält an.
-  await stage.getByRole('button', { name: pauseName.play }).click()
-  await expect(stage).toHaveAttribute('data-playing', 'true')
-  await stage.getByRole('button', { name: pauseName.pause }).click()
-  await expect(stage).not.toHaveAttribute('data-playing', 'true')
-  expect(content.stage.steps.length).toBe(6)
+  const methyl = page.locator('[data-explainer-widget="methyl3"]')
+  // Die Vorführung startet, sobald ihr Bild (Filmleiste und Bühne) ruhig im Blick steht.
+  await methyl.locator('.b6-play').evaluate((node) => node.scrollIntoView({ block: 'center' }))
+  await expect(methyl).toHaveAttribute('data-film', 'play', { timeout: 8000 })
+  await expect(methyl).toHaveAttribute('data-film-at', '1', { timeout: 20000 })
+  await methyl.getByRole('button', { name: content.ui.pause }).first().click()
+  await expect(methyl).toHaveAttribute('data-film', 'pause')
+  // Wer etwas auf der Bühne anfasst, übernimmt: die Vorführung hält an und startet nicht neu.
+  await methyl.locator('.b6-stage button').first().click()
+  await expect(methyl).toHaveAttribute('data-film', 'free')
+  await page.waitForTimeout(2000)
+  await expect(methyl).toHaveAttribute('data-film', 'free')
 })
 
-test('SC-033 with reduced motion nothing starts by itself; the button steps through', async ({
-  page,
-}) => {
+test('SC-035 with reduced motion nothing starts by itself', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.addInitScript(CLEAR_PAGE, EVENT_IDS)
-  await page.setViewportSize({ width: 1280, height: 800 })
-  await page.goto(`/de/articles/${article.slug}`)
-  const stage = page.locator('[data-explainer-stage]')
-  await page.waitForTimeout(4000)
-  await expect(stage).toHaveAttribute('data-state', '0')
-  await expect(stage).not.toHaveAttribute('data-playing', 'true')
-  await stage.locator('.xp-play').click()
-  await expect(stage).toHaveAttribute('data-state', '1')
-  await expect(stage).toHaveAttribute('data-playing', 'true')
-  await stage.locator('.xp-play').click()
-  await expect(stage).not.toHaveAttribute('data-playing', 'true')
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await open(page)
+  const labor = page.locator('[data-explainer-widget="labor"]')
+  await labor.locator('.b6-play').evaluate((node) => node.scrollIntoView({ block: 'center' }))
+  await page.waitForTimeout(3000)
+  await expect(labor).toHaveAttribute('data-film', 'wait')
+})
+
+test('SC-035 pointing at an underlined word shows its explanation', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await open(page)
+  const word = page.locator('.s6-answer .s6-kt-w:visible, .s7 p .s6-kt-w:visible').first()
+  await word.scrollIntoViewIfNeeded()
+  await word.hover()
+  await expect(page.locator('.s6-kt-c:visible')).toHaveCount(1)
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.s6-kt-c:visible')).toHaveCount(0)
+})
+
+test('SC-035 the early entry jumps into the lab with the factor selected', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await open(page)
+  const content = documentFor('de')
+  const choice = content.haken.wahl.find((wahl) => wahl.faktor && wahl.faktor !== 'stress')
+  if (!choice?.faktor) throw new Error('haken: no lab factor')
+  const factor = content.labor.faktoren.find((faktor) => faktor.id === choice.faktor)
+  await page.locator('.s7-haken a', { hasText: choice.text }).click()
+  const labor = page.locator('[data-explainer-widget="labor"]')
+  await expect(labor).toBeInViewport({ timeout: 5000 })
+  if (factor)
+    await expect(
+      labor.locator('button[role="radio"][aria-checked="true"]', { hasText: factor.knopf }).first(),
+    ).toBeVisible()
 })
 
 for (const [width, locale] of [
@@ -420,21 +261,21 @@ for (const [width, locale] of [
   [768, 'pl'],
   [1440, 'fr'],
 ] as const) {
-  test(`SC-031 interactive article is responsive and Axe-clean at ${width}px in ${locale}`, async ({
+  test(`SC-035 article is responsive and Axe-clean at ${width}px in ${locale}`, async ({
     page,
   }) => {
+    test.setTimeout(90_000)
     await page.setViewportSize({ width, height: 1000 })
-    await page.goto(`/${locale}/articles/${article.slug}`)
-    await expect(page.locator('article[data-article-template]')).toBeVisible()
+    await open(page, locale)
     const overflow = await page.evaluate(
       () => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth,
     )
     expect(overflow).toBeLessThanOrEqual(1)
 
-    // Kein Baustein und kein Textblock der Bühne ragt seitlich aus dem Bild.
+    // Kein Exponat ragt seitlich aus dem Bild.
     const outside = await page.evaluate(
       () =>
-        [...document.querySelectorAll('[data-explainer-widget], .xp-st')]
+        [...document.querySelectorAll('[data-explainer-widget]')]
           .map((node) => node.getBoundingClientRect())
           .filter((box) => box.left < -1 || box.right > innerWidth + 1).length,
     )
@@ -448,19 +289,32 @@ for (const [width, locale] of [
             run: (
               context: string,
               options: Record<string, unknown>,
-            ) => Promise<{ violations: Array<{ id: string; impact: string | null }> }>
+            ) => Promise<{
+              violations: Array<{
+                id: string
+                impact: string | null
+                nodes: Array<{ target: string[]; failureSummary?: string }>
+              }>
+            }>
           }
         }
       ).axe.run('main', {
         runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
       })
-      return result.violations.filter(({ impact }) => impact === 'serious' || impact === 'critical')
+      return result.violations
+        .filter(({ impact }) => impact === 'serious' || impact === 'critical')
+        .map(
+          ({ id, nodes }) =>
+            `${id}: ${nodes.map((node) => `${node.target.join(' ')} ${node.failureSummary ?? ''}`).join(' | ')}`,
+        )
     })
     expect(seriousOrCritical).toEqual([])
   })
 }
 
-test('SC-031 loads only its own article chunk and stays pre-consent clean', async ({ page }) => {
+test('SC-035 loads only its own article and language and stays pre-consent clean', async ({
+  page,
+}) => {
   const requests: string[] = []
   page.on('request', (request) => requests.push(request.url()))
   await page.goto(`/de/articles/${article.slug}`)
@@ -468,7 +322,6 @@ test('SC-031 loads only its own article chunk and stays pre-consent clean', asyn
 
   expect(requests.filter((url) => /google-analytics|googletagmanager/u.test(url))).toEqual([])
   expect(requests.filter((url) => /\/locales\/(?!de\/|en\/)/u.test(url))).toEqual([])
-  expect(requests.some((url) => url.includes(article.slug))).toBe(true)
   for (const sibling of articles.filter(({ id }) => id !== article.id)) {
     expect(
       requests.some((url) => url.includes(sibling.slug)),

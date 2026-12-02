@@ -1,27 +1,57 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { render } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { beforeAll, describe, expect, it, vi } from 'vitest'
 import {
-  EXPLAINER_CHAPTER_IDS,
+  EXPLAINER_PARTS,
   fill,
   loadExplainerContent,
   type ExplainerContent,
 } from '../../content/articles/was-ist-epigenetik'
-import de from '../../content/articles/was-ist-epigenetik/de.json'
+import quellen from '../../content/articles/was-ist-epigenetik/quellen.json'
 import { SUPPORTED_LANGUAGES, type SupportedLanguage } from '../../i18n'
-import { Chain, Muscle, Ring, Sorter, Trend } from './widgetsContext'
-import { Mechanisms, Pult } from './widgetsRegulation'
+import { BelegProvider, type BelegUi, type QuellenTexte, type Wort } from './belege'
+import type { FrameUi } from './frame'
+import { jeInhalt, setzeInhalt, teil } from './inhalt'
+import { EXPONATE } from './s3/exponate'
 
-/** Alle Sprachfassungen, so wie sie im Ordner liegen: Dateiname = Sprache. */
+/** Alle Sprachfassungen, so wie sie im Ordner liegen: Dateiname = Sprache (ohne quellen.json). */
 const explainerContent = Object.fromEntries(
   Object.entries(
     import.meta.glob<ExplainerContent>('../../content/articles/was-ist-epigenetik/*.json', {
       eager: true,
       import: 'default',
     }),
-  ).map(([path, document]) => [path.slice(path.lastIndexOf('/') + 1, -'.json'.length), document]),
+  )
+    .map(([path, document]) => [path.slice(path.lastIndexOf('/') + 1, -'.json'.length), document])
+    .filter(([name]) => name !== 'quellen'),
 ) as Record<SupportedLanguage, ExplainerContent>
+const de = explainerContent.de
 
-/** Form eines Dokuments: Schlüssel, Reihenfolge und Feldlängen, ohne die Texte selbst. */
+/** Werte dieser Schlüssel sind Kennungen fürs Programm und in jeder Sprache gleich. */
+const IDENTIFIER_KEYS = new Set([
+  'id',
+  'anker',
+  'bild',
+  'bildzeichen',
+  'faktor',
+  'faktoren',
+  'funktionBild',
+  'href',
+  'level',
+  'stufe',
+  'schildQuellen',
+  'sources',
+  'regal',
+  'ziel',
+  'woerterArten',
+  'bereich',
+  'anzeige',
+  'dir',
+  'low',
+  'high',
+])
+
+/** Form eines Dokuments: Schlüssel, Reihenfolge und Listenlängen, ohne die Texte selbst. */
 const shape = (value: unknown): string =>
   Array.isArray(value)
     ? `[${value.map(shape).join(',')}]`
@@ -29,248 +59,173 @@ const shape = (value: unknown): string =>
       ? `{${Object.entries(value)
           .map(([key, inner]) => `${key}:${shape(inner)}`)
           .join(',')}}`
-      : 's'
-const texts = (value: unknown, path = ''): Array<[string, string]> =>
+      : typeof value
+/** Alle Texte mit Pfad und dem Schlüssel, unter dem sie stehen. */
+const texts = (value: unknown, path = '', key = ''): Array<[string, string, string]> =>
   typeof value === 'string'
-    ? [[path, value]]
-    : value && typeof value === 'object'
-      ? Object.entries(value).flatMap(([key, inner]) => texts(inner, `${path}.${key}`))
-      : []
+    ? [[path, value, key]]
+    : Array.isArray(value)
+      ? value.flatMap((inner, index) => texts(inner, `${path}[${index}]`, key))
+      : value && typeof value === 'object'
+        ? Object.entries(value).flatMap(([childKey, inner]) =>
+            texts(inner, `${path}.${childKey}`, childKey),
+          )
+        : []
 const placeholders = (text: string) => (text.match(/{{\w+}}/g) ?? []).sort().join()
+const sourceMarks = (text: string) => [...text.matchAll(/\[\[q:([^\]]+)\]\]/g)].map((m) => m[1])
+const wordMarks = (text: string) => [...text.matchAll(/\[\[w:([^|\]]+)\|/g)].map((m) => m[1])
+const isIdentifier = (path: string, key: string) =>
+  // `aria.bild` ist ein vorgelesener Text (Beschreibung eines Bildes), keine Kennung.
+  (IDENTIFIER_KEYS.has(key) && !path.endsWith('aria.bild')) ||
+  /kapitel\[\d+\]\.faden\[\d+\]$/.test(path) ||
+  /extra\.stufen\[\d+\]$/.test(path)
 
-describe('SC-031 explainer content x10', () => {
-  it('keeps structure, list lengths and placeholders identical in all ten locales', () => {
+describe('SC-035 explainer content x10', () => {
+  it('has all ten locales with every part of the page', () => {
     expect(Object.keys(explainerContent).sort()).toEqual([...SUPPORTED_LANGUAGES].sort())
-    const source = new Map(texts(de))
+    for (const locale of SUPPORTED_LANGUAGES) {
+      expect(Object.keys(explainerContent[locale]).sort(), locale).toEqual(
+        [...EXPLAINER_PARTS].sort(),
+      )
+    }
+  })
+
+  it('keeps structure, identifiers, placeholders and marks identical in all locales', () => {
+    const source = new Map(texts(de).map(([path, text]) => [path, text]))
     for (const locale of SUPPORTED_LANGUAGES) {
       const document = explainerContent[locale]
       expect(shape(document), `${locale}: structure`).toBe(shape(de))
-      for (const [path, text] of texts(document)) {
-        expect(text.trim(), `${locale}${path}: empty`).not.toBe('')
-        expect(placeholders(text), `${locale}${path}: placeholders`).toBe(
-          placeholders(source.get(path) ?? ''),
-        )
+      for (const [path, text, key] of texts(document)) {
+        const german = source.get(path) ?? ''
+        if (isIdentifier(path, key)) {
+          expect(text, `${locale}${path}: identifier`).toBe(german)
+          continue
+        }
+        if (german.trim()) expect(text.trim(), `${locale}${path}: empty`).not.toBe('')
+        expect(placeholders(text), `${locale}${path}: placeholders`).toBe(placeholders(german))
+        expect(sourceMarks(text), `${locale}${path}: source marks`).toEqual(sourceMarks(german))
+        expect(wordMarks(text), `${locale}${path}: word marks`).toEqual(wordMarks(german))
       }
     }
   })
 
-  it('is independently localized and has one chapter per anchor', () => {
-    expect(de.chapters).toHaveLength(EXPLAINER_CHAPTER_IDS.length)
-    expect(de.stage.steps).toHaveLength(6)
-    const answers = SUPPORTED_LANGUAGES.map((locale) => explainerContent[locale].chapters[0].answer)
-    expect(new Set(answers).size).toBe(SUPPORTED_LANGUAGES.length)
+  it('resolves every source and word mark', () => {
+    const ids = new Set((quellen as Array<{ id: string }>).map((quelle) => quelle.id))
+    const woerter = de.woerter as Record<string, Wort>
+    for (const [path, text] of texts(de)) {
+      for (const mark of sourceMarks(text))
+        for (const id of mark.split(','))
+          expect(ids.has(id.trim()), `${path}: unknown source ${id}`).toBe(true)
+      for (const id of wordMarks(text))
+        expect(woerter[id], `${path}: unknown word ${id}`).toBeTruthy()
+    }
+    for (const locale of SUPPORTED_LANGUAGES)
+      expect(Object.keys(explainerContent[locale].quellen as QuellenTexte).sort(), locale).toEqual(
+        [...ids].sort(),
+      )
   })
 
-  it('fills placeholders and leaves unknown ones untouched', () => {
-    expect(fill('{{n}} von {{total}}', { n: 2, total: 6 })).toBe('2 von 6')
-    expect(fill('{{name}} bleibt', {})).toBe('{{name}} bleibt')
+  it('is translated: no locale repeats the German running text', () => {
+    const german = (de.seite as { kurz: string; leitgedanke: string }).kurz
+    const source = new Map(texts(de).map(([path, text]) => [path, text]))
+    for (const locale of SUPPORTED_LANGUAGES.filter((code) => code !== 'de')) {
+      const seite = explainerContent[locale].seite as { kurz: string; leitgedanke: string }
+      expect(seite.kurz, locale).not.toBe(german)
+      const same = texts(explainerContent[locale]).filter(
+        ([path, text, key]) =>
+          !isIdentifier(path, key) && text.split(/\s+/).length >= 6 && text === source.get(path),
+      )
+      expect(
+        same.map(([path]) => path).slice(0, 5),
+        `${locale}: unchanged German sentences`,
+      ).toEqual([])
+    }
+  })
+
+  it('has no open placeholders or editorial notes left', () => {
+    for (const locale of SUPPORTED_LANGUAGES)
+      for (const [path, text] of texts(explainerContent[locale]))
+        expect(text, `${locale}${path}`).not.toMatch(
+          /\[(Vorname|Name|Datum|Qualifikation)|noch zu bestätigen|TODO|XXX/,
+        )
   })
 
   it('loads only the language of the URL in the browser', async () => {
-    const calls: string[] = []
+    window.history.pushState({}, '', '/fr/articles/was-ist-epigenetik')
     const loaders = Object.fromEntries(
       SUPPORTED_LANGUAGES.map((locale) => [
         locale,
-        () => {
-          calls.push(locale)
-          return Promise.resolve({ default: explainerContent[locale] })
-        },
+        vi.fn(async () => ({ default: explainerContent[locale] })),
       ]),
-    ) as Parameters<typeof loadExplainerContent>[0]
-
-    window.history.replaceState(null, '', '/fr/articles/was-ist-epigenetik')
+    ) as unknown as Record<SupportedLanguage, () => Promise<{ default: unknown }>>
     const loaded = await loadExplainerContent(loaders)
-    expect(calls).toEqual(['fr'])
     expect(Object.keys(loaded)).toEqual(['fr'])
-    expect(loaded.fr?.chapters).toHaveLength(EXPLAINER_CHAPTER_IDS.length)
-    window.history.replaceState(null, '', '/')
+    expect(loaders.fr).toHaveBeenCalledTimes(1)
+    expect(loaders.de).not.toHaveBeenCalled()
+    expect(fill('{{n}} von {{total}}', { n: 2, total: 4 })).toBe('2 von 4')
   })
 })
 
-describe('SC-031 explainer widgets', () => {
-  afterEach(() => vi.useRealTimers())
-  /** Der Satz unter dem Baustein (im Schritt „ansehen" steht er am Telefon zusätzlich oben). */
-  const said = (text: string | RegExp) =>
-    expect(document.querySelector('.xp-say')).toHaveTextContent(text)
-
-  it('Pult: a stimulus moves faders, the sequence stays and one sentence explains it', () => {
-    const { container } = render(<Pult texts={de.widgets} ui={de.ui} />)
-    const switches = screen.getAllByRole('switch')
-    expect(switches).toHaveLength(6)
-    const sequence = container.querySelector('.xp-seq')?.textContent
-    said(de.widgets.pult.sayIdle)
-
-    fireEvent.click(switches[0])
-    expect(switches[0]).toHaveAttribute('aria-checked', 'true')
-    expect(container.querySelectorAll('.xp-faders .is-moved').length).toBeGreaterThan(0)
-    said(/1 von 6 Reizen aktiv/)
-    expect(container.querySelector('.xp-seq')?.textContent).toBe(sequence)
-
-    fireEvent.click(switches[0])
-    said(de.widgets.pult.sayNone)
-    expect(container.querySelectorAll('.xp-faders .is-moved')).toHaveLength(0)
+describe('SC-035 explainer texts per language', () => {
+  it('reads the texts of the language that is set, and derives values per language', () => {
+    const t = teil<{ h1: string }>('seite')
+    const laenge = jeInhalt(() => t.h1.length)
+    setzeInhalt(explainerContent.en)
+    expect(t.h1).toBe((explainerContent.en.seite as { h1: string }).h1)
+    expect(laenge()).toBe((explainerContent.en.seite as { h1: string }).h1.length)
+    setzeInhalt(de)
+    expect(t.h1).toBe((de.seite as { h1: string }).h1)
+    expect(Object.keys(t)).toEqual(Object.keys(de.seite as object))
   })
+})
 
-  it('Methyl: the effect of a mark depends on its position', () => {
-    render(<Mechanisms texts={de.widgets} ui={de.ui} />)
-    expect(screen.getAllByRole('tab')).toHaveLength(3)
-    const site = (n: number) =>
-      screen.getByRole('button', { name: fill(de.widgets.methyl.site, { n }) })
-
-    fireEvent.click(site(1))
-    expect(site(1)).toHaveAttribute('aria-pressed', 'true')
-    said(fill(de.widgets.methyl.saySetLower, { n: 1 }))
-
-    fireEvent.click(site(3))
-    said(fill(de.widgets.methyl.saySetHigher, { n: 3 }))
-
-    fireEvent.click(site(3))
-    said(fill(de.widgets.methyl.sayRemoved, { n: 3 }))
-  })
-
-  it('Mechanisms: the RNA tab docks and releases the microRNA', () => {
-    render(<Mechanisms texts={de.widgets} ui={de.ui} />)
-    fireEvent.click(screen.getByRole('tab', { name: /RNA/ }))
-    const button = screen.getByRole('button', { name: de.widgets.rna.dock })
-    fireEvent.click(button)
-    said(de.widgets.rna.sayDocked)
-    fireEvent.click(screen.getByRole('button', { name: de.widgets.rna.undock }))
-    said(de.widgets.rna.sayFree)
-  })
-
-  it('Chain: walks the five levels and starts over', () => {
-    render(<Chain texts={de.widgets} ui={de.ui} chain="chainPsy" />)
-    const steps = de.widgets.chainPsy.steps
-    said(steps[0].text)
-    for (let index = 1; index < steps.length; index++) {
-      fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${de.ui.next}`) }))
-      said(steps[index].text)
-    }
-    fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${de.ui.restart}`) }))
-    said(steps[0].text)
-  })
-
-  it('Muscle: the three phases unlock one after another', () => {
-    render(<Muscle texts={de.widgets} ui={de.ui} />)
-    const t = de.widgets.muscle
-    const button = (index: number) =>
-      screen.getByRole('button', { name: `${index + 1} · ${t.buttons[index]}` })
-    expect(button(1)).toBeDisabled()
-    fireEvent.click(button(0))
-    said(t.say[0])
-    fireEvent.click(button(1))
-    fireEvent.click(button(2))
-    said(t.say[2])
-    fireEvent.click(screen.getByRole('button', { name: t.reset }))
-    said(t.sayReset)
-  })
-
-  it('Trend: one value is no trend, several measurements are', () => {
-    render(<Trend texts={de.widgets} ui={de.ui} />)
-    const t = de.widgets.trend
-    said(t.sayOne)
-    fireEvent.change(screen.getByRole('slider', { name: t.countAria }), { target: { value: '4' } })
-    said(fill(t.sayMany, { n: 4 }))
-  })
-
-  it('Sorter: counts correct answers and ends with the overview', () => {
-    vi.useFakeTimers()
-    render(<Sorter texts={de.widgets} ui={de.ui} />)
-    const t = de.widgets.sort
-    // abwechselnd sinnvoll / nicht sinnvoll; die letzte Antwort absichtlich falsch
-    const picks = [t.useful, t.notUseful, t.useful, t.notUseful, t.useful, t.useful]
-    for (const name of picks) {
-      fireEvent.click(screen.getByRole('button', { name }))
-      act(() => {
-        vi.advanceTimersByTime(1200)
-      })
-    }
-    said(fill(t.result, { right: 5, total: 6 }))
-    expect(screen.getByText(t.importantItems[0])).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: t.again }))
-    expect(screen.getByText(t.usefulItems[0])).toBeInTheDocument()
-  })
-
-  it('SC-033 guide: leads step by step, shows the result and ends with the take-away', () => {
-    const { container } = render(<Pult texts={de.widgets} ui={de.ui} />)
-    const g = de.ui.guide
-    const guide = de.widgets.pult.guide
-    const [first, second, , fourth] = de.widgets.influences.short
-    const widget = container.querySelector('[data-explainer-widget="pult"]')!
-    const coach = container.querySelector('.xp-coach')!
-    const switches = screen.getAllByRole('switch')
-
-    // Zweck, erster Handgriff mit der echten Beschriftung, markiertes Bedienelement
-    expect(container.querySelector('.xp-shows')).toHaveTextContent(guide.shows)
-    expect(widget).toHaveAttribute('data-phase', 'do')
-    expect(coach).toHaveTextContent(fill(g.step, { n: 1, total: 2 }))
-    expect(coach).toHaveTextContent(fill(guide.steps[0], { label: first }))
-    expect(switches[0]).toHaveClass('is-coach')
-    expect(container.querySelector('.xp-tag')).toHaveTextContent(g.tap)
-    expect(screen.queryByRole('button', { name: new RegExp(g.next) })).toBeNull()
-
-    // Handgriff getan: Blick auf das Ergebnis, „Weiter" erscheint
-    fireEvent.click(switches[0])
-    expect(widget).toHaveAttribute('data-phase', 'see')
-    expect(coach).toHaveTextContent(g.look)
-    expect(container.querySelector('.xp-faders')).toHaveClass('is-watch')
-    expect(switches[0]).not.toHaveClass('is-coach')
-    expect(container.querySelector('.xp-tag')).toBeNull()
-    fireEvent.click(container.querySelector('.xp-res-next')!)
-
-    // Zweiter Handgriff: der Fokus liegt auf dem nächsten Bedienelement
-    expect(widget).toHaveAttribute('data-phase', 'do')
-    expect(coach).toHaveTextContent(fill(guide.steps[1], { label: fourth }))
-    expect(switches[3]).toHaveClass('is-coach')
-    expect(switches[3]).toHaveFocus()
-    fireEvent.click(switches[1])
-    expect(widget).toHaveAttribute('data-phase', 'see')
-    expect(container.querySelector('.xp-res-next')).toHaveTextContent(g.understood)
-    fireEvent.click(container.querySelector('.xp-res-next')!)
-
-    // Merksatz, frei weiter; „Noch einmal von vorn" setzt den Baustein zurück
-    expect(widget).toHaveAttribute('data-phase', 'learn')
-    expect(coach).toHaveTextContent(guide.learn)
-    const again = screen.getByRole('button', { name: g.again })
-    expect(again).toHaveFocus()
-    expect(second).toBeTruthy()
-    fireEvent.click(again)
-    const fresh = screen.getAllByRole('switch')
-    expect(fresh.every((item) => item.getAttribute('aria-checked') === 'false')).toBe(true)
-    expect(container.querySelector('[data-explainer-widget="pult"]')).toHaveAttribute(
-      'data-phase',
-      'do',
-    )
-    expect(fresh[0]).toHaveFocus()
-  })
-
-  it('SC-033 guide: the keyboard completes a step and a single step says how it works', () => {
-    const { container } = render(<Ring texts={de.widgets} ui={de.ui} />)
-    const nodes = container.querySelectorAll('.xp-ring g[role="button"]')
-    expect(nodes[3]).toHaveClass('is-coach')
-    fireEvent.keyDown(nodes[3], { key: 'Enter' })
-    expect(container.querySelector('[data-explainer-widget="ring"]')).toHaveAttribute(
-      'data-phase',
-      'see',
-    )
-    expect(nodes[3]).toHaveClass('is-on')
-
-    const single = render(<Trend texts={de.widgets} ui={de.ui} />)
-    const coach = single.container.querySelector('.xp-coach')!
-    expect(coach).toHaveTextContent(de.ui.guide.how)
-    expect(single.container.querySelector('.xp-coach-dots')).toBeNull()
-    expect(single.container.querySelector('.xp-tag')).toHaveTextContent(de.ui.guide.drag)
-  })
-
-  it('SC-033 guide: every step text names a control label in all ten locales', () => {
-    for (const locale of SUPPORTED_LANGUAGES) {
-      const { ui, widgets } = explainerContent[locale]
-      for (const key of Object.keys(ui.guide) as Array<keyof typeof ui.guide>) {
-        expect(ui.guide[key].length, `${locale} ui.guide.${key}`).toBeGreaterThan(1)
+describe('SC-035 exhibits render in every language', () => {
+  beforeAll(() => {
+    // jsdom kennt weder Zeichenfläche noch Beobachter; die Exponate zeichnen dann nicht.
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
+    class Observer {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return []
       }
-      expect(widgets.pult.guide.steps[0], locale).toContain('{{label}}')
-      expect(widgets.sort.guide.steps[0], locale).toContain('{{other}}')
-      expect(explainerContent[locale].stage.canvas.legend).toHaveLength(6)
     }
+    vi.stubGlobal('IntersectionObserver', Observer)
+    vi.stubGlobal('ResizeObserver', Observer)
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({
+        matches: false,
+        addEventListener() {},
+        removeEventListener() {},
+        addListener() {},
+        removeListener() {},
+      })),
+    )
   })
+
+  for (const locale of ['de', 'en', 'cs'] as const) {
+    it(`renders all exhibits of chapters 2–8 (${locale})`, () => {
+      const content = explainerContent[locale]
+      setzeInhalt(content)
+      const exponate = Object.values(EXPONATE).flat()
+      for (const Exponat of exponate) {
+        const { container, unmount } = render(
+          <MemoryRouter>
+            <BelegProvider
+              ui={content.ui as BelegUi}
+              texte={content.quellen as QuellenTexte}
+              woerter={content.woerter as Record<string, Wort>}
+            >
+              <Exponat ui={content.ui as FrameUi} />
+            </BelegProvider>
+          </MemoryRouter>,
+        )
+        expect(container.textContent?.trim().length, Exponat.name).toBeGreaterThan(40)
+        expect(container.textContent, Exponat.name).not.toMatch(/\[\[|\]\]|{{/)
+        unmount()
+      }
+    })
+  }
 })

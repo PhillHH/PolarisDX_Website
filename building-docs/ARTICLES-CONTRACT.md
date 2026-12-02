@@ -387,3 +387,32 @@ it; only the body layout differs.
   widgets, responsive and Axe at 390/768/1440, own chunk only). The template suites now exclude
   this record where they assert the shared body template and keep it where they assert routing,
   SEO, schema, index order and sitemap.
+
+## SC-035 addendum: the interactive article in edition 3 "Lernerlebnis" (2026-12-02)
+
+Owner request of 2026-12-02 (wording in `SCOPE-CHANGELOG.md` SC-035). The SC-031 addendum still
+holds for routing, inventory, SEO, schema, breadcrumb, one H1, visible author/date/reading time,
+related links and the general-sales CTA. What changed:
+
+- **Body:** `ExplainerArticle.tsx` renders the head (guiding thought, short answer, early entry that
+  jumps to a chapter, contents, reading help with the three evidence levels), nine chapters with
+  exhibits (`components/explainer/s3/*`) and the closing (take-aways, steps, word list, source
+  list). The zoom stage became an in-page exhibit ("Reise ins Innere"); there is no pinned stage.
+- **Reading time:** `EXPLAINER_READ_MINUTES` (24) is the measured length of the visible main path,
+  not a count of every string; `data-reading-minutes` carries it.
+- **Sources:** the page names 236 studies as numbered marks at the statements they support
+  (`quellen.json`, language-neutral order) and lists them at the end; the inventory keeps the two
+  manuscript volumes as `sources` (not rendered on this page).
+- **Content:** one file per locale with all parts; the German file is the source. Structure,
+  identifiers, placeholders, source marks and word marks must match in all ten locales
+  (`explainer.test.tsx`). Exhibits read their texts through `components/explainer/inhalt.ts`, set
+  by the page before any exhibit renders (server rendering is synchronous; the browser loads one
+  locale).
+- **Truth rules:** no named reviewer and no review claim; three evidence levels shown as words;
+  benefit and epigenetic mediation are kept apart; offer facts in the "So wird gemessen" box match
+  the Epigenetics pages.
+- **Tests:** `explainer.test.tsx` (x10 structure and marks, every mark resolves, translated, no
+  open placeholders, per-locale loading, every exhibit renders in three locales),
+  `e2e/articles-explainer.spec.ts` (x10 truth-safe render, self-running exhibit that yields to
+  input, reduced motion, word card on pointing, early entry into the lab, responsive and Axe at
+  390/768/1440, own chunk only).

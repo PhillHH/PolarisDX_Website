@@ -1,0 +1,2126 @@
+[
+  {
+    "id": "vandongen2016",
+    "authors": "van Dongen J, Nivard MG, Willemsen G, et al.",
+    "title": "Genetic and environmental influences interact with age and sex in shaping the human methylome",
+    "journal": "Nature Communications",
+    "year": 2016,
+    "url": "https://doi.org/10.1038/ncomms11115",
+    "art": "zwillinge"
+  },
+  {
+    "id": "talens2012",
+    "authors": "Talens RP, Christensen K, Putter H, et al.",
+    "title": "Epigenetic variation during the adult lifespan: cross-sectional and longitudinal data on monozygotic twin pairs",
+    "journal": "Aging Cell",
+    "year": 2012,
+    "url": "https://doi.org/10.1111/j.1474-9726.2012.00835.x",
+    "art": "zwillinge"
+  },
+  {
+    "id": "joehanes2016",
+    "authors": "Joehanes R, Just AC, Marioni RE, et al.",
+    "title": "Epigenetic Signatures of Cigarette Smoking",
+    "journal": "Circulation: Cardiovascular Genetics",
+    "year": 2016,
+    "url": "https://doi.org/10.1161/CIRCGENETICS.116.001506",
+    "art": "meta"
+  },
+  {
+    "id": "roadmap2015",
+    "authors": "Roadmap Epigenomics Consortium, Kundaje A, Meuleman W, et al.",
+    "title": "Integrative analysis of 111 reference human epigenomes",
+    "journal": "Nature",
+    "year": 2015,
+    "url": "https://doi.org/10.1038/nature14248",
+    "art": "beobachtung"
+  },
+  {
+    "id": "loyfer2023",
+    "authors": "Loyfer N, Magenheim J, Peretz A, et al.",
+    "title": "A DNA methylation atlas of normal human cell types",
+    "journal": "Nature",
+    "year": 2023,
+    "url": "https://doi.org/10.1038/s41586-022-05580-6",
+    "art": "beobachtung"
+  },
+  {
+    "id": "jones2012",
+    "authors": "Jones PA.",
+    "title": "Functions of DNA methylation: islands, start sites, gene bodies and beyond",
+    "journal": "Nature Reviews Genetics",
+    "year": 2012,
+    "url": "https://doi.org/10.1038/nrg3230",
+    "art": "uebersicht"
+  },
+  {
+    "id": "kouzarides2007",
+    "authors": "Kouzarides T",
+    "title": "Chromatin modifications and their function",
+    "journal": "Cell",
+    "year": 2007,
+    "url": "https://doi.org/10.1016/j.cell.2007.02.005",
+    "art": "uebersicht"
+  },
+  {
+    "id": "bull2020",
+    "authors": "Bull FC, Al-Ansari SS, Biddle S, et al.",
+    "title": "World Health Organization 2020 guidelines on physical activity and sedentary behaviour",
+    "journal": "Br J Sports Med",
+    "year": 2020,
+    "url": "https://doi.org/10.1136/bjsports-2020-102955",
+    "art": "leitlinie"
+  },
+  {
+    "id": "karam2023",
+    "authors": "Karam G, Agarwal A, Sadeghirad B, et al.",
+    "title": "Comparison of seven popular structured dietary programmes and risk of mortality and major cardiovascular events in patients at increased cardiovascular risk: systematic review and network meta-analysis",
+    "journal": "BMJ",
+    "year": 2023,
+    "url": "https://doi.org/10.1136/bmj-2022-072003",
+    "art": "meta"
+  },
+  {
+    "id": "li2020",
+    "authors": "Li Y, Schoufour J, Wang DD, et al.",
+    "title": "Healthy lifestyle and life expectancy free of cancer, cardiovascular disease, and type 2 diabetes: prospective cohort study",
+    "journal": "BMJ",
+    "year": 2020,
+    "url": "https://doi.org/10.1136/bmj.l6669",
+    "art": "beobachtung"
+  },
+  {
+    "id": "zhang2021",
+    "authors": "Zhang YB, Pan XF, Chen J, et al.",
+    "title": "Combined lifestyle factors, all-cause mortality and cardiovascular disease: a systematic review and meta-analysis of prospective cohort studies",
+    "journal": "Journal of Epidemiology and Community Health",
+    "year": 2021,
+    "url": "https://doi.org/10.1136/jech-2020-214050",
+    "art": "meta"
+  },
+  {
+    "id": "smith2013",
+    "authors": "Smith ZD, Meissner A",
+    "title": "DNA methylation: roles in mammalian development",
+    "journal": "Nature Reviews Genetics",
+    "year": 2013,
+    "url": "https://doi.org/10.1038/nrg3354",
+    "art": "uebersicht"
+  },
+  {
+    "id": "guida2015",
+    "authors": "Guida F, Sandanger TM, Castagné R, et al.",
+    "title": "Dynamics of smoking-induced genome-wide methylation changes with time since smoking cessation",
+    "journal": "Hum Mol Genet",
+    "year": 2015,
+    "url": "https://doi.org/10.1093/hmg/ddu751",
+    "art": "ewas"
+  },
+  {
+    "id": "nyberg2020",
+    "authors": "Nyberg ST, Singh-Manoux A, Pentti J, et al.",
+    "title": "Association of Healthy Lifestyle With Years Lived Without Major Chronic Diseases",
+    "journal": "JAMA Internal Medicine",
+    "year": 2020,
+    "url": "https://doi.org/10.1001/jamainternmed.2020.0618",
+    "art": "beobachtung"
+  },
+  {
+    "id": "hannon2015",
+    "authors": "Hannon E, Lunnon K, Schalkwyk L, et al.",
+    "title": "Interindividual methylomic variation across blood, cortex, and cerebellum: implications for epigenetic studies of neurological and neuropsychiatric phenotypes",
+    "journal": "Epigenetics",
+    "year": 2015,
+    "url": "https://doi.org/10.1080/15592294.2015.1100786",
+    "art": "beobachtung"
+  },
+  {
+    "id": "boa2024",
+    "authors": "Biomarkers of Aging Consortium; Herzog CMS, Goeminne LJE, Poganik JR, et al.",
+    "title": "Challenges and recommendations for the translation of biomarkers of aging",
+    "journal": "Nature Aging",
+    "year": 2024,
+    "url": "https://doi.org/10.1038/s43587-024-00683-3",
+    "art": "uebersicht"
+  },
+  {
+    "id": "yi2026",
+    "authors": "Yi M, Li M, Li H, et al.",
+    "title": "Concordance between changes in epigenetic clocks and changes in clinical outcomes in geroscience intervention trials: A systematic review",
+    "journal": "Experimental Gerontology",
+    "year": 2026,
+    "url": "https://doi.org/10.1016/j.exger.2026.113367",
+    "art": "uebersicht_sys"
+  },
+  {
+    "id": "moore2013",
+    "authors": "Moore LD, Le T, Fan G",
+    "title": "DNA methylation and its basic function",
+    "journal": "Neuropsychopharmacology",
+    "year": 2013,
+    "url": "https://doi.org/10.1038/npp.2012.112",
+    "art": "uebersicht"
+  },
+  {
+    "id": "wu2017",
+    "authors": "Wu X, Zhang Y",
+    "title": "TET-mediated active DNA demethylation: mechanism, function and beyond",
+    "journal": "Nature Reviews Genetics",
+    "year": 2017,
+    "url": "https://doi.org/10.1038/nrg.2017.33",
+    "art": "uebersicht"
+  },
+  {
+    "id": "weber2007",
+    "authors": "Weber M, Hellmann I, Stadler MB, et al.",
+    "title": "Distribution, silencing potential and evolutionary impact of promoter DNA methylation in the human genome",
+    "journal": "Nature Genetics",
+    "year": 2007,
+    "url": "https://doi.org/10.1038/ng1990",
+    "art": "beobachtung"
+  },
+  {
+    "id": "pillon2020",
+    "authors": "Pillon NJ, Gabriel BM, Dollet L, et al.",
+    "title": "Transcriptomic profiling of skeletal muscle adaptations to exercise and inactivity",
+    "journal": "Nat Commun",
+    "year": 2020,
+    "url": "https://doi.org/10.1038/s41467-019-13869-w",
+    "art": "meta"
+  },
+  {
+    "id": "appel1997",
+    "authors": "Appel LJ, Moore TJ, Obarzanek E, et al.",
+    "title": "A clinical trial of the effects of dietary patterns on blood pressure. DASH Collaborative Research Group",
+    "journal": "The New England Journal of Medicine",
+    "year": 1997,
+    "url": "https://doi.org/10.1056/NEJM199704173361601",
+    "art": "rct"
+  },
+  {
+    "id": "reynolds2019",
+    "authors": "Reynolds A, Mann J, Cummings J, et al.",
+    "title": "Carbohydrate quality and human health: a series of systematic reviews and meta-analyses",
+    "journal": "The Lancet",
+    "year": 2019,
+    "url": "https://doi.org/10.1016/S0140-6736(18)31809-9",
+    "art": "meta"
+  },
+  {
+    "id": "mons2015",
+    "authors": "Mons U, Müezzinler A, Gellert C, et al.",
+    "title": "Impact of smoking and smoking cessation on cardiovascular events and mortality among older adults: meta-analysis of individual participant data from prospective cohort studies of the CHANCES consortium",
+    "journal": "BMJ",
+    "year": 2015,
+    "url": "https://doi.org/10.1136/bmj.h1551",
+    "art": "meta"
+  },
+  {
+    "id": "gbd2016",
+    "authors": "GBD 2016 Alcohol Collaborators",
+    "title": "Alcohol use and burden for 195 countries and territories, 1990-2016: a systematic analysis for the Global Burden of Disease Study 2016",
+    "journal": "Lancet",
+    "year": 2018,
+    "url": "https://doi.org/10.1016/S0140-6736(18)31310-2",
+    "art": "meta"
+  },
+  {
+    "id": "windred2024",
+    "authors": "Windred DP, Burns AC, Lane JM, et al.",
+    "title": "Sleep regularity is a stronger predictor of mortality risk than sleep duration: A prospective cohort study",
+    "journal": "Sleep",
+    "year": 2024,
+    "url": "https://doi.org/10.1093/sleep/zsad253",
+    "art": "beobachtung"
+  },
+  {
+    "id": "shan2015",
+    "authors": "Shan Z, Ma H, Xie M, et al.",
+    "title": "Sleep duration and risk of type 2 diabetes: a meta-analysis of prospective studies",
+    "journal": "Diabetes care",
+    "year": 2015,
+    "url": "https://doi.org/10.2337/dc14-2073",
+    "art": "meta"
+  },
+  {
+    "id": "sproul2011",
+    "authors": "Sproul D, Nestor C, Culley J, et al.",
+    "title": "Transcriptionally repressed genes become aberrantly methylated and distinguish tumors of different lineages in breast cancer",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "year": 2011,
+    "url": "https://doi.org/10.1073/pnas.1013224108",
+    "art": "zelle"
+  },
+  {
+    "id": "ball2009",
+    "authors": "Ball MP, Li JB, Gao Y, et al.",
+    "title": "Targeted and genome-scale strategies reveal gene-body methylation signatures in human cells",
+    "journal": "Nature Biotechnology",
+    "year": 2009,
+    "url": "https://doi.org/10.1038/nbt.1533",
+    "art": "zelle"
+  },
+  {
+    "id": "greenberg2019",
+    "authors": "Greenberg MVC, Bourc'his D",
+    "title": "The diverse roles of DNA methylation in mammalian development and disease",
+    "journal": "Nature Reviews Molecular Cell Biology",
+    "year": 2019,
+    "url": "https://doi.org/10.1038/s41580-019-0159-6",
+    "art": "uebersicht"
+  },
+  {
+    "id": "barres2012",
+    "authors": "Barrès R, Yan J, Egan B, et al.",
+    "title": "Acute exercise remodels promoter methylation in human skeletal muscle",
+    "journal": "Cell Metabolism",
+    "year": 2012,
+    "url": "https://doi.org/10.1016/j.cmet.2012.01.001",
+    "art": "intervention"
+  },
+  {
+    "id": "sanmiguel2018",
+    "authors": "SanMiguel JM, Bartolomei MS",
+    "title": "DNA methylation dynamics of genomic imprinting in mouse development",
+    "journal": "Biology of Reproduction",
+    "year": 2018,
+    "url": "https://doi.org/10.1093/biolre/ioy036",
+    "art": "uebersicht"
+  },
+  {
+    "id": "loda2022",
+    "authors": "Loda A, Collombet S, Heard E",
+    "title": "Gene regulation in time and space during X-chromosome inactivation",
+    "journal": "Nature Reviews Molecular Cell Biology",
+    "year": 2022,
+    "url": "https://doi.org/10.1038/s41580-021-00438-7",
+    "art": "uebersicht"
+  },
+  {
+    "id": "mohandas1981",
+    "authors": "Mohandas T, Sparkes RS, Shapiro LJ",
+    "title": "Reactivation of an inactive human X chromosome: evidence for X inactivation by DNA methylation",
+    "journal": "Science",
+    "year": 1981,
+    "url": "https://doi.org/10.1126/science.6164095",
+    "art": "zelle"
+  },
+  {
+    "id": "nunez2021",
+    "authors": "Nuñez JK, Chen J, Pommier GC, et al.",
+    "title": "Genome-wide programmable transcriptional memory by CRISPR-based epigenome editing",
+    "journal": "Cell",
+    "year": 2021,
+    "url": "https://doi.org/10.1016/j.cell.2021.03.025",
+    "art": "zelle"
+  },
+  {
+    "id": "herman1998",
+    "authors": "Herman JG, Umar A, Polyak K, et al.",
+    "title": "Incidence and functional consequences of hMLH1 promoter hypermethylation in colorectal carcinoma",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "year": 1998,
+    "url": "https://doi.org/10.1073/pnas.95.12.6870",
+    "art": "beobachtung"
+  },
+  {
+    "id": "merlo1995",
+    "authors": "Merlo A, Herman JG, Mao L, et al.",
+    "title": "5' CpG island methylation is associated with transcriptional silencing of the tumour suppressor p16/CDKN2/MTS1 in human cancers",
+    "journal": "Nature Medicine",
+    "year": 1995,
+    "url": "https://doi.org/10.1038/nm0795-686",
+    "art": "zelle"
+  },
+  {
+    "id": "jjingo2012",
+    "authors": "Jjingo D, Conley AB, Yi SV, et al.",
+    "title": "On the presence and role of human gene-body DNA methylation",
+    "journal": "Oncotarget",
+    "year": 2012,
+    "url": "https://doi.org/10.18632/oncotarget.497",
+    "art": "meta"
+  },
+  {
+    "id": "neri2017",
+    "authors": "Neri F, Rapelli S, Krepelova A, et al.",
+    "title": "Intragenic DNA methylation prevents spurious transcription initiation",
+    "journal": "Nature",
+    "year": 2017,
+    "url": "https://doi.org/10.1038/nature21373",
+    "art": "zelle"
+  },
+  {
+    "id": "schuebeler2015",
+    "authors": "Schübeler D",
+    "title": "Function and information content of DNA methylation",
+    "journal": "Nature",
+    "year": 2015,
+    "url": "https://doi.org/10.1038/nature14192",
+    "art": "uebersicht"
+  },
+  {
+    "id": "bannister2011",
+    "authors": "Bannister AJ, Kouzarides T",
+    "title": "Regulation of chromatin by histone modifications",
+    "journal": "Cell Research",
+    "year": 2011,
+    "url": "https://doi.org/10.1038/cr.2011.22",
+    "art": "uebersicht"
+  },
+  {
+    "id": "mcgee2009",
+    "authors": "McGee SL, Fairlie E, Garnham AP, et al.",
+    "title": "Exercise-induced histone modifications in human skeletal muscle",
+    "journal": "J Physiol",
+    "year": 2009,
+    "url": "https://doi.org/10.1113/jphysiol.2009.181065",
+    "art": "intervention"
+  },
+  {
+    "id": "koike2012",
+    "authors": "Koike N, Yoo SH, Huang HC, et al.",
+    "title": "Transcriptional architecture and chromatin landscape of the core circadian clock in mammals",
+    "journal": "Science (New York, N.Y.)",
+    "year": 2012,
+    "url": "https://doi.org/10.1126/science.1226339",
+    "art": "tier"
+  },
+  {
+    "id": "bartel2018",
+    "authors": "Bartel DP",
+    "title": "Metazoan MicroRNAs",
+    "journal": "Cell",
+    "year": 2018,
+    "url": "https://doi.org/10.1016/j.cell.2018.03.006",
+    "art": "uebersicht"
+  },
+  {
+    "id": "flowers2015",
+    "authors": "Flowers E, Won GY, Fukuoka Y.",
+    "title": "MicroRNAs associated with exercise and diet: a systematic review",
+    "journal": "Physiological Genomics",
+    "year": 2015,
+    "url": "https://doi.org/10.1152/physiolgenomics.00095.2014",
+    "art": "uebersicht_sys"
+  },
+  {
+    "id": "jacques2019",
+    "authors": "Jacques M, Hiam D, Craig J, et al.",
+    "title": "Epigenetic changes in healthy human skeletal muscle following exercise- a systematic review",
+    "journal": "Epigenetics",
+    "year": 2019,
+    "url": "https://doi.org/10.1080/15592294.2019.1614416",
+    "art": "uebersicht_sys"
+  },
+  {
+    "id": "egan2023",
+    "authors": "Egan B, Sharples AP.",
+    "title": "Molecular responses to acute exercise and their relevance for adaptations in skeletal muscle to exercise training",
+    "journal": "Physiol Rev",
+    "year": 2023,
+    "url": "https://doi.org/10.1152/physrev.00054.2021",
+    "art": "uebersicht"
+  },
+  {
+    "id": "lindholm2014",
+    "authors": "Lindholm ME, Marabita F, Gomez-Cabrero D, et al.",
+    "title": "An integrative analysis reveals coordinated reprogramming of the epigenome and the transcriptome in human skeletal muscle after training",
+    "journal": "Epigenetics",
+    "year": 2014,
+    "url": "https://doi.org/10.4161/15592294.2014.982445",
+    "art": "intervention"
+  },
+  {
+    "id": "bird2017",
+    "authors": "Bird SR, Hawley JA.",
+    "title": "Update on the effects of physical activity on insulin sensitivity in humans",
+    "journal": "BMJ Open Sport Exerc Med",
+    "year": 2017,
+    "url": "https://doi.org/10.1136/bmjsem-2016-000143",
+    "art": "uebersicht"
+  },
+  {
+    "id": "milanovic2015",
+    "authors": "Milanović Z, Sporiš G, Weston M.",
+    "title": "Effectiveness of High-Intensity Interval Training (HIT) and Continuous Endurance Training for VO2max Improvements: A Systematic Review and Meta-Analysis of Controlled Trials",
+    "journal": "Sports Med",
+    "year": 2015,
+    "url": "https://doi.org/10.1007/s40279-015-0365-0",
+    "art": "meta"
+  },
+  {
+    "id": "aune2015",
+    "authors": "Aune D, Norat T, Leitzmann M, et al.",
+    "title": "Physical activity and the risk of type 2 diabetes: a systematic review and dose-response meta-analysis",
+    "journal": "Eur J Epidemiol",
+    "year": 2015,
+    "url": "https://doi.org/10.1007/s10654-015-0056-z",
+    "art": "meta"
+  },
+  {
+    "id": "ekelund2019",
+    "authors": "Ekelund U, Tarp J, Steene-Johannessen J, et al.",
+    "title": "Dose-response associations between accelerometry measured physical activity and sedentary time and all cause mortality: systematic review and harmonised meta-analysis",
+    "journal": "BMJ",
+    "year": 2019,
+    "url": "https://doi.org/10.1136/bmj.l4570",
+    "art": "meta"
+  },
+  {
+    "id": "etayo2024",
+    "authors": "Etayo-Urtasun P, Sáez de Asteasu ML, Izquierdo M.",
+    "title": "Effects of Exercise on DNA Methylation: A Systematic Review of Randomized Controlled Trials",
+    "journal": "Sports Med",
+    "year": 2024,
+    "url": "https://doi.org/10.1007/s40279-024-02033-0",
+    "art": "uebersicht_sys"
+  },
+  {
+    "id": "way2016",
+    "authors": "Way KL, Hackett DA, Baker MK, et al.",
+    "title": "The Effect of Regular Exercise on Insulin Sensitivity in Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis",
+    "journal": "Diabetes Metab J",
+    "year": 2016,
+    "url": "https://doi.org/10.4093/dmj.2016.40.4.253",
+    "art": "meta"
+  },
+  {
+    "id": "ross2019",
+    "authors": "Ross R, Goodpaster BH, Koch LG, et al.",
+    "title": "Precision exercise medicine: understanding exercise response variability",
+    "journal": "Br J Sports Med",
+    "year": 2019,
+    "url": "https://doi.org/10.1136/bjsports-2018-100328",
+    "art": "uebersicht"
+  },
+  {
+    "id": "momma2022",
+    "authors": "Momma H, Kawakami R, Honda T, et al.",
+    "title": "Muscle-strengthening activities are associated with lower risk and mortality in major non-communicable diseases: a systematic review and meta-analysis of cohort studies",
+    "journal": "Br J Sports Med",
+    "year": 2022,
+    "url": "https://doi.org/10.1136/bjsports-2021-105061",
+    "art": "meta"
+  },
+  {
+    "id": "lee2012",
+    "authors": "Lee IM, Shiroma EJ, Lobelo F, et al.",
+    "title": "Effect of physical inactivity on major non-communicable diseases worldwide: an analysis of burden of disease and life expectancy",
+    "journal": "Lancet",
+    "year": 2012,
+    "url": "https://doi.org/10.1016/S0140-6736(12)61031-9",
+    "art": "beobachtung"
+  },
+  {
+    "id": "geiger2024",
+    "authors": "Geiger C, Needhamsen M, Emanuelsson EB, et al.",
+    "title": "DNA methylation of exercise-responsive genes differs between trained and untrained men",
+    "journal": "BMC Biol",
+    "year": 2024,
+    "url": "https://doi.org/10.1186/s12915-024-01938-6",
+    "art": "intervention"
+  },
+  {
+    "id": "ronn2013",
+    "authors": "Rönn T, Volkov P, Davegårdh C, et al.",
+    "title": "A six months exercise intervention influences the genome-wide DNA methylation pattern in human adipose tissue",
+    "journal": "PLoS Genet",
+    "year": 2013,
+    "url": "https://doi.org/10.1371/journal.pgen.1003572",
+    "art": "intervention"
+  },
+  {
+    "id": "shan2026",
+    "authors": "Shan J, Tay JH, Wang W, et al.",
+    "title": "Physical activity and biological age measured by DNA methylation clocks: a systematic review and meta-analysis",
+    "journal": "Lancet Healthy Longev",
+    "year": 2026,
+    "url": "https://doi.org/10.1016/j.lanhl.2026.100835",
+    "art": "meta"
+  },
+  {
+    "id": "sanchez2026",
+    "authors": "Sanchez K, Sánchez Herrera S.",
+    "title": "Do lifestyle interventions slow epigenetic aging in middle-aged and older adults? A systematic review and meta-analysis of randomized controlled trials",
+    "journal": "Archives of Gerontology and Geriatrics",
+    "year": 2026,
+    "url": "https://doi.org/10.1016/j.archger.2026.106484",
+    "art": "meta"
+  },
+  {
+    "id": "dirks2016",
+    "authors": "Dirks ML, Wall BT, van de Valk B, et al.",
+    "title": "One Week of Bed Rest Leads to Substantial Muscle Atrophy and Induces Whole-Body Insulin Resistance in the Absence of Skeletal Muscle Lipid Accumulation",
+    "journal": "Diabetes",
+    "year": 2016,
+    "url": "https://doi.org/10.2337/db15-1661",
+    "art": "intervention"
+  },
+  {
+    "id": "alibegovic2010",
+    "authors": "Alibegovic AC, Sonne MP, Højbjerre L, et al.",
+    "title": "Insulin resistance induced by physical inactivity is associated with multiple transcriptional changes in skeletal muscle in young men",
+    "journal": "Am J Physiol Endocrinol Metab",
+    "year": 2010,
+    "url": "https://doi.org/10.1152/ajpendo.00590.2009",
+    "art": "intervention"
+  },
+  {
+    "id": "estruch2018",
+    "authors": "Estruch R, Ros E, Salas-Salvadó J, et al.",
+    "title": "Primary Prevention of Cardiovascular Disease with a Mediterranean Diet Supplemented with Extra-Virgin Olive Oil or Nuts",
+    "journal": "The New England Journal of Medicine",
+    "year": 2018,
+    "url": "https://doi.org/10.1056/NEJMoa1800389",
+    "art": "rct"
+  },
+  {
+    "id": "anderson2012",
+    "authors": "Anderson OS, Sant KE, Dolinoy DC.",
+    "title": "Nutrition and epigenetics: an interplay of dietary methyl donors, one-carbon metabolism and DNA methylation",
+    "journal": "The Journal of Nutritional Biochemistry",
+    "year": 2012,
+    "url": "https://doi.org/10.1016/j.jnutbio.2012.03.003",
+    "art": "uebersicht"
+  },
+  {
+    "id": "mentch2016",
+    "authors": "Mentch SJ, Locasale JW.",
+    "title": "One-carbon metabolism and epigenetics: understanding the specificity",
+    "journal": "Annals of the New York Academy of Sciences",
+    "year": 2016,
+    "url": "https://doi.org/10.1111/nyas.12956",
+    "art": "uebersicht"
+  },
+  {
+    "id": "ma2020",
+    "authors": "Ma J, Rebholz CM, Braun KVE, et al.",
+    "title": "Whole Blood DNA Methylation Signatures of Diet Are Associated With Cardiovascular Disease Risk Factors and All-Cause Mortality",
+    "journal": "Circulation: Genomic and Precision Medicine",
+    "year": 2020,
+    "url": "https://doi.org/10.1161/CIRCGEN.119.002766",
+    "art": "ewas"
+  },
+  {
+    "id": "arpon2017",
+    "authors": "Arpón A, Milagro FI, Razquin C, et al.",
+    "title": "Impact of Consuming Extra-Virgin Olive Oil or Nuts within a Mediterranean Diet on DNA Methylation in Peripheral White Blood Cells within the PREDIMED-Navarra Randomized Controlled Trial: A Role for Dietary Lipids",
+    "journal": "Nutrients",
+    "year": 2017,
+    "url": "https://doi.org/10.3390/nu10010015",
+    "art": "rct"
+  },
+  {
+    "id": "vandijk2009",
+    "authors": "van Dijk SJ, Feskens EJ, Bos MB, et al.",
+    "title": "A saturated fatty acid-rich diet induces an obesity-linked proinflammatory gene expression profile in adipose tissue of subjects at risk of metabolic syndrome",
+    "journal": "The American Journal of Clinical Nutrition",
+    "year": 2009,
+    "url": "https://doi.org/10.3945/ajcn.2009.27792",
+    "art": "intervention"
+  },
+  {
+    "id": "castaner2013",
+    "authors": "Castañer O, Corella D, Covas MI, et al.",
+    "title": "In vivo transcriptomic profile after a Mediterranean diet in high-cardiovascular risk patients: a randomized controlled trial",
+    "journal": "The American Journal of Clinical Nutrition",
+    "year": 2013,
+    "url": "https://doi.org/10.3945/ajcn.113.060582",
+    "art": "rct"
+  },
+  {
+    "id": "shan2023",
+    "authors": "Shan Z, Wang F, Li Y, et al.",
+    "title": "Healthy Eating Patterns and Risk of Total and Cause-Specific Mortality",
+    "journal": "JAMA Internal Medicine",
+    "year": 2023,
+    "url": "https://doi.org/10.1001/jamainternmed.2022.6117",
+    "art": "beobachtung"
+  },
+  {
+    "id": "lane2024",
+    "authors": "Lane MM, Gamage E, Du S, et al.",
+    "title": "Ultra-processed food exposure and adverse health outcomes: umbrella review of epidemiological meta-analyses",
+    "journal": "BMJ",
+    "year": 2024,
+    "url": "https://doi.org/10.1136/bmj-2023-077310",
+    "art": "uebersicht_sys"
+  },
+  {
+    "id": "knowler2002",
+    "authors": "Knowler WC, Barrett-Connor E, Fowler SE, et al.",
+    "title": "Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin",
+    "journal": "The New England Journal of Medicine",
+    "year": 2002,
+    "url": "https://doi.org/10.1056/NEJMoa012512",
+    "art": "rct"
+  },
+  {
+    "id": "koelman2022",
+    "authors": "Koelman L, Egea Rodrigues C, Aleksandrova K.",
+    "title": "Effects of Dietary Patterns on Biomarkers of Inflammation and Immune Responses: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+    "journal": "Advances in Nutrition",
+    "year": 2022,
+    "url": "https://doi.org/10.1093/advances/nmab086",
+    "art": "meta"
+  },
+  {
+    "id": "amenyah2020",
+    "authors": "Amenyah SD, Hughes CF, Ward M, et al.",
+    "title": "Influence of nutrients involved in one-carbon metabolism on DNA methylation in adults-a systematic review and meta-analysis",
+    "journal": "Nutrition Reviews",
+    "year": 2020,
+    "url": "https://doi.org/10.1093/nutrit/nuz094",
+    "art": "meta"
+  },
+  {
+    "id": "ducker2017",
+    "authors": "Ducker GS, Rabinowitz JD.",
+    "title": "One-Carbon Metabolism in Health and Disease",
+    "journal": "Cell Metabolism",
+    "year": 2017,
+    "url": "https://doi.org/10.1016/j.cmet.2016.08.009",
+    "art": "uebersicht"
+  },
+  {
+    "id": "mandaviya2019",
+    "authors": "Mandaviya PR, Joehanes R, Brody J, et al.",
+    "title": "Association of dietary folate and vitamin B-12 intake with genome-wide DNA methylation in blood: a large-scale epigenome-wide association analysis in 5841 individuals",
+    "journal": "The American Journal of Clinical Nutrition",
+    "year": 2019,
+    "url": "https://doi.org/10.1093/ajcn/nqz031",
+    "art": "ewas"
+  },
+  {
+    "id": "allen2008",
+    "authors": "Allen LH.",
+    "title": "Causes of vitamin B12 and folate deficiency",
+    "journal": "Food and Nutrition Bulletin",
+    "year": 2008,
+    "url": "https://doi.org/10.1177/15648265080292S105",
+    "art": "uebersicht"
+  },
+  {
+    "id": "zeisel2009",
+    "authors": "Zeisel SH, da Costa KA.",
+    "title": "Choline: an essential nutrient for public health",
+    "journal": "Nutrition Reviews",
+    "year": 2009,
+    "url": "https://doi.org/10.1111/j.1753-4887.2009.00246.x",
+    "art": "uebersicht"
+  },
+  {
+    "id": "uspstf2023",
+    "authors": "US Preventive Services Task Force; Barry MJ, Nicholson WK, Silverstein M, et al.",
+    "title": "Folic Acid Supplementation to Prevent Neural Tube Defects: US Preventive Services Task Force Reaffirmation Recommendation Statement",
+    "journal": "JAMA",
+    "year": 2023,
+    "url": "https://doi.org/10.1001/jama.2023.12876",
+    "art": "leitlinie"
+  },
+  {
+    "id": "deregil2015",
+    "authors": "De-Regil LM, Peña-Rosas JP, Fernández-Gaxiola AC, et al.",
+    "title": "Effects and safety of periconceptional oral folate supplementation for preventing birth defects",
+    "journal": "Cochrane Database of Systematic Reviews",
+    "year": 2015,
+    "url": "https://doi.org/10.1002/14651858.CD007950.pub3",
+    "art": "meta"
+  },
+  {
+    "id": "koletzko2018",
+    "authors": "Koletzko B, Cremer M, Flothkötter M, et al.",
+    "title": "Diet and Lifestyle Before and During Pregnancy - Practical Recommendations of the Germany-wide Healthy Start - Young Family Network",
+    "journal": "Geburtshilfe und Frauenheilkunde",
+    "year": 2018,
+    "url": "https://doi.org/10.1055/a-0713-1058",
+    "art": "leitlinie"
+  },
+  {
+    "id": "rudloff2019",
+    "authors": "Rudloff S, Bührer C, Jochum F, et al.",
+    "title": "Vegetarian diets in childhood and adolescence : Position paper of the nutrition committee, German Society for Paediatric and Adolescent Medicine (DGKJ)",
+    "journal": "Molecular and Cellular Pediatrics",
+    "year": 2019,
+    "url": "https://doi.org/10.1186/s40348-019-0091-z",
+    "art": "leitlinie"
+  },
+  {
+    "id": "melina2016",
+    "authors": "Melina V, Craig W, Levin S.",
+    "title": "Position of the Academy of Nutrition and Dietetics: Vegetarian Diets",
+    "journal": "Journal of the Academy of Nutrition and Dietetics",
+    "year": 2016,
+    "url": "https://doi.org/10.1016/j.jand.2016.09.025",
+    "art": "leitlinie"
+  },
+  {
+    "id": "hall2019",
+    "authors": "Hall KD, Ayuketah A, Brychta R, et al.",
+    "title": "Ultra-Processed Diets Cause Excess Calorie Intake and Weight Gain: An Inpatient Randomized Controlled Trial of Ad Libitum Food Intake",
+    "journal": "Cell Metabolism",
+    "year": 2019,
+    "url": "https://doi.org/10.1016/j.cmet.2019.05.008",
+    "art": "rct"
+  },
+  {
+    "id": "kok2015",
+    "authors": "Kok DE, Dhonukshe-Rutten RA, Lute C, et al.",
+    "title": "The effects of long-term daily folic acid and vitamin B12 supplementation on genome-wide DNA methylation in elderly subjects",
+    "journal": "Clinical Epigenetics",
+    "year": 2015,
+    "url": "https://doi.org/10.1186/s13148-015-0154-5",
+    "art": "rct"
+  },
+  {
+    "id": "marticarvajal2017",
+    "authors": "Martí-Carvajal AJ, Solà I, Lathyris D, et al.",
+    "title": "Homocysteine-lowering interventions for preventing cardiovascular events",
+    "journal": "Cochrane Database of Systematic Reviews",
+    "year": 2017,
+    "url": "https://doi.org/10.1002/14651858.CD006612.pub5",
+    "art": "meta"
+  },
+  {
+    "id": "waterland2003",
+    "authors": "Waterland RA, Jirtle RL.",
+    "title": "Transposable elements: targets for early nutritional effects on epigenetic gene regulation",
+    "journal": "Molecular and Cellular Biology",
+    "year": 2003,
+    "url": "https://doi.org/10.1128/MCB.23.15.5293-5300.2003",
+    "art": "tier"
+  },
+  {
+    "id": "llauradopont2025",
+    "authors": "Llauradó-Pont J, Stratakis N, Fiorito G, et al.",
+    "title": "A meta-analysis of epigenome-wide association studies of ultra-processed food consumption with DNA methylation in European children",
+    "journal": "Clinical Epigenetics",
+    "year": 2025,
+    "url": "https://doi.org/10.1186/s13148-024-01782-z",
+    "art": "ewas"
+  },
+  {
+    "id": "cappuccio2011",
+    "authors": "Cappuccio FP, Cooper D, D'Elia L, et al.",
+    "title": "Sleep duration predicts cardiovascular outcomes: a systematic review and meta-analysis of prospective studies",
+    "journal": "European heart journal",
+    "year": 2011,
+    "url": "https://doi.org/10.1093/eurheartj/ehr007",
+    "art": "meta"
+  },
+  {
+    "id": "scheer2009",
+    "authors": "Scheer FA, Hilton MF, Mantzoros CS, et al.",
+    "title": "Adverse metabolic and cardiovascular consequences of circadian misalignment",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "year": 2009,
+    "url": "https://doi.org/10.1073/pnas.0808180106",
+    "art": "intervention"
+  },
+  {
+    "id": "spiegel1999",
+    "authors": "Spiegel K, Leproult R, Van Cauter E",
+    "title": "Impact of sleep debt on metabolic and endocrine function",
+    "journal": "Lancet (London, England)",
+    "year": 1999,
+    "url": "https://doi.org/10.1016/S0140-6736(99)01376-8",
+    "art": "intervention"
+  },
+  {
+    "id": "cedernaes2018",
+    "authors": "Cedernaes J, Schönke M, Westholm JO, et al.",
+    "title": "Acute sleep loss results in tissue-specific alterations in genome-wide DNA methylation state and metabolic fuel utilization in humans",
+    "journal": "Science advances",
+    "year": 2018,
+    "url": "https://doi.org/10.1126/sciadv.aar8590",
+    "art": "rct"
+  },
+  {
+    "id": "nilsson2016",
+    "authors": "Nilsson EK, Boström AE, Mwinyi J, et al.",
+    "title": "Epigenomics of Total Acute Sleep Deprivation in Relation to Genome-Wide DNA Methylation Profiles and RNA Expression",
+    "journal": "Omics : a journal of integrative biology",
+    "year": 2016,
+    "url": "https://doi.org/10.1089/omi.2016.0041",
+    "art": "rct"
+  },
+  {
+    "id": "moellerlevet2013",
+    "authors": "Möller-Levet CS, Archer SN, Bucca G, et al.",
+    "title": "Effects of insufficient sleep on circadian rhythmicity and expression amplitude of the human blood transcriptome",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "year": 2013,
+    "url": "https://doi.org/10.1073/pnas.1217154110",
+    "art": "intervention"
+  },
+  {
+    "id": "archer2014",
+    "authors": "Archer SN, Laing EE, Möller-Levet CS, et al.",
+    "title": "Mistimed sleep disrupts circadian regulation of the human transcriptome",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "year": 2014,
+    "url": "https://doi.org/10.1073/pnas.1316335111",
+    "art": "intervention"
+  },
+  {
+    "id": "depner2019",
+    "authors": "Depner CM, Melanson EL, Eckel RH, et al.",
+    "title": "Ad libitum Weekend Recovery Sleep Fails to Prevent Metabolic Dysregulation during a Repeating Pattern of Insufficient Sleep and Weekend Recovery Sleep",
+    "journal": "Current biology : CB",
+    "year": 2019,
+    "url": "https://doi.org/10.1016/j.cub.2019.01.069",
+    "art": "rct"
+  },
+  {
+    "id": "cedernaes2015",
+    "authors": "Cedernaes J, Osler ME, Voisin S, et al.",
+    "title": "Acute Sleep Loss Induces Tissue-Specific Epigenetic and Transcriptional Alterations to Circadian Clock Genes in Men",
+    "journal": "The Journal of clinical endocrinology and metabolism",
+    "year": 2015,
+    "url": "https://doi.org/10.1210/JC.2015-2284",
+    "art": "rct"
+  },
+  {
+    "id": "tasali2022",
+    "authors": "Tasali E, Wroblewski K, Kahn E, et al.",
+    "title": "Effect of Sleep Extension on Objectively Assessed Energy Intake Among Adults With Overweight in Real-life Settings: A Randomized Clinical Trial",
+    "journal": "JAMA internal medicine",
+    "year": 2022,
+    "url": "https://doi.org/10.1001/jamainternmed.2021.8098",
+    "art": "rct"
+  },
+  {
+    "id": "chang2026",
+    "authors": "Chang THC, Hicks JB, Izadi Z, et al.",
+    "title": "Circulating markers of biological aging associated with obstructive sleep apnea or insomnia in adults: A systematic review and meta-analysis",
+    "journal": "Sleep medicine reviews",
+    "year": 2026,
+    "url": "https://doi.org/10.1016/j.smrv.2026.102255",
+    "art": "meta"
+  },
+  {
+    "id": "kivimaki2012",
+    "authors": "Kivimäki M, Nyberg ST, Batty GD, et al.",
+    "title": "Job strain as a risk factor for coronary heart disease: a collaborative meta-analysis of individual participant data",
+    "journal": "Lancet",
+    "year": 2012,
+    "url": "https://doi.org/10.1016/S0140-6736(12)60994-5",
+    "art": "meta"
+  },
+  {
+    "id": "pascoe2017med",
+    "authors": "Pascoe MC, Thompson DR, Jenkins ZM, et al.",
+    "title": "Mindfulness mediates the physiological markers of stress: Systematic review and meta-analysis",
+    "journal": "J Psychiatr Res",
+    "year": 2017,
+    "url": "https://doi.org/10.1016/j.jpsychires.2017.08.004",
+    "art": "meta"
+  },
+  {
+    "id": "miller2007",
+    "authors": "Miller GE, Chen E, Zhou ES",
+    "title": "If it goes up, must it come down? Chronic stress and the hypothalamic-pituitary-adrenocortical axis in humans",
+    "journal": "Psychol Bull",
+    "year": 2007,
+    "url": "https://doi.org/10.1037/0033-2909.133.1.25",
+    "art": "meta"
+  },
+  {
+    "id": "turecki2016",
+    "authors": "Turecki G, Meaney MJ",
+    "title": "Effects of the Social Environment and Stress on Glucocorticoid Receptor Gene Methylation: A Systematic Review",
+    "journal": "Biol Psychiatry",
+    "year": 2016,
+    "url": "https://doi.org/10.1016/j.biopsych.2014.11.022",
+    "art": "uebersicht_sys"
+  },
+  {
+    "id": "watkeys2018",
+    "authors": "Watkeys OJ, Kremerskothen K, Quidé Y, et al.",
+    "title": "Glucocorticoid receptor gene (NR3C1) DNA methylation in association with trauma, psychopathology, transcript expression, or genotypic variation: A systematic review",
+    "journal": "Neurosci Biobehav Rev",
+    "year": 2018,
+    "url": "https://doi.org/10.1016/j.neubiorev.2018.08.017",
+    "art": "uebersicht_sys"
+  },
+  {
+    "id": "klengel2013",
+    "authors": "Klengel T, Mehta D, Anacker C, et al.",
+    "title": "Allele-specific FKBP5 DNA demethylation mediates gene-childhood trauma interactions",
+    "journal": "Nat Neurosci",
+    "year": 2013,
+    "url": "https://doi.org/10.1038/nn.3275",
+    "art": "beobachtung"
+  },
+  {
+    "id": "cohen2012",
+    "authors": "Cohen S, Janicki-Deverts D, Doyle WJ, et al.",
+    "title": "Chronic stress, glucocorticoid receptor resistance, inflammation, and disease risk",
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 2012,
+    "url": "https://doi.org/10.1073/pnas.1118355109",
+    "art": "beobachtung"
+  },
+  {
+    "id": "segerstrom2004",
+    "authors": "Segerstrom SC, Miller GE",
+    "title": "Psychological stress and the human immune system: a meta-analytic study of 30 years of inquiry",
+    "journal": "Psychol Bull",
+    "year": 2004,
+    "url": "https://doi.org/10.1037/0033-2909.130.4.601",
+    "art": "meta"
+  },
+  {
+    "id": "balfour2026",
+    "authors": "Balfour D, Kleinig Z, Mittinty M, et al.",
+    "title": "Human DNA methylation and the cortisol response to an acute psychological stressor: A systematic review and meta-analysis",
+    "journal": "Prog Neuropsychopharmacol Biol Psychiatry",
+    "year": 2026,
+    "url": "https://doi.org/10.1016/j.pnpbp.2026.111708",
+    "art": "meta"
+  },
+  {
+    "id": "kivimaki2018",
+    "authors": "Kivimäki M, Steptoe A",
+    "title": "Effects of stress on the development and progression of cardiovascular disease",
+    "journal": "Nat Rev Cardiol",
+    "year": 2018,
+    "url": "https://doi.org/10.1038/nrcardio.2017.189",
+    "art": "uebersicht"
+  },
+  {
+    "id": "pascoe2017yoga",
+    "authors": "Pascoe MC, Thompson DR, Ski CF",
+    "title": "Yoga, mindfulness-based stress reduction and stress-related physiological measures: A meta-analysis",
+    "journal": "Psychoneuroendocrinology",
+    "year": 2017,
+    "url": "https://doi.org/10.1016/j.psyneuen.2017.08.008",
+    "art": "meta"
+  },
+  {
+    "id": "black2016",
+    "authors": "Black DS, Slavich GM",
+    "title": "Mindfulness meditation and the immune system: a systematic review of randomized controlled trials",
+    "journal": "Ann N Y Acad Sci",
+    "year": 2016,
+    "url": "https://doi.org/10.1111/nyas.12998",
+    "art": "uebersicht_sys"
+  },
+  {
+    "id": "richardson2012",
+    "authors": "Richardson S, Shaffer JA, Falzon L, et al.",
+    "title": "Meta-analysis of perceived stress and its association with incident coronary heart disease",
+    "journal": "Am J Cardiol",
+    "year": 2012,
+    "url": "https://doi.org/10.1016/j.amjcard.2012.08.004",
+    "art": "meta"
+  },
+  {
+    "id": "kaliman2014",
+    "authors": "Kaliman P, Alvarez-López MJ, Cosín-Tomás M, et al.",
+    "title": "Rapid changes in histone deacetylases and inflammatory gene expression in expert meditators",
+    "journal": "Psychoneuroendocrinology",
+    "year": 2014,
+    "url": "https://doi.org/10.1016/j.psyneuen.2013.11.004",
+    "art": "intervention"
+  },
+  {
+    "id": "weaver2004",
+    "authors": "Weaver IC, Cervoni N, Champagne FA, et al.",
+    "title": "Epigenetic programming by maternal behavior",
+    "journal": "Nat Neurosci",
+    "year": 2004,
+    "url": "https://doi.org/10.1038/nn1276",
+    "art": "tier"
+  },
+  {
+    "id": "buric2017",
+    "authors": "Buric I, Farias M, Jong J, et al.",
+    "title": "What Is the Molecular Signature of Mind-Body Interventions? A Systematic Review of Gene Expression Changes Induced by Meditation and Related Practices",
+    "journal": "Front Immunol",
+    "year": 2017,
+    "url": "https://doi.org/10.3389/fimmu.2017.00670",
+    "art": "uebersicht_sys"
+  },
+  {
+    "id": "chaix2017",
+    "authors": "Chaix R, Alvarez-López MJ, Fagny M, et al.",
+    "title": "Epigenetic clock analysis in long-term meditators",
+    "journal": "Psychoneuroendocrinology",
+    "year": 2017,
+    "url": "https://doi.org/10.1016/j.psyneuen.2017.08.016",
+    "art": "beobachtung"
+  },
+  {
+    "id": "shields2020",
+    "authors": "Shields GS, Spahr CM, Slavich GM",
+    "title": "Psychosocial Interventions and Immune System Function: A Systematic Review and Meta-analysis of Randomized Clinical Trials",
+    "journal": "JAMA Psychiatry",
+    "year": 2020,
+    "url": "https://doi.org/10.1001/jamapsychiatry.2020.0431",
+    "art": "meta"
+  },
+  {
+    "id": "noetel2024",
+    "authors": "Noetel M, Sanders T, Gallardo-Gómez D, et al.",
+    "title": "Effect of exercise for depression: systematic review and network meta-analysis of randomised controlled trials",
+    "journal": "BMJ",
+    "year": 2024,
+    "url": "https://doi.org/10.1136/bmj-2023-075847",
+    "art": "meta"
+  },
+  {
+    "id": "sg2020",
+    "authors": "U.S. Department of Health and Human Services, Office of the Surgeon General; Office on Smoking and Health",
+    "title": "Smoking Cessation: A Report of the Surgeon General",
+    "journal": "Publications and Reports of the Surgeon General (NCBI Bookshelf NBK555591)",
+    "year": 2020,
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK555591/",
+    "art": "leitlinie"
+  },
+  {
+    "id": "jha2013",
+    "authors": "Jha P, Ramasundarahettige C, Landsman V, et al.",
+    "title": "21st-century hazards of smoking and benefits of cessation in the United States",
+    "journal": "N Engl J Med",
+    "year": 2013,
+    "url": "https://doi.org/10.1056/NEJMsa1211128",
+    "art": "beobachtung"
+  },
+  {
+    "id": "stueve2017",
+    "authors": "Stueve TR, Li WQ, Shi J, et al.",
+    "title": "Epigenome-wide analysis of DNA methylation in lung tissue shows concordance with blood studies and identifies tobacco smoke-inducible enhancers",
+    "journal": "Hum Mol Genet",
+    "year": 2017,
+    "url": "https://doi.org/10.1093/hmg/ddx188",
+    "art": "ewas"
+  },
+  {
+    "id": "zeilinger2013",
+    "authors": "Zeilinger S, Kühnel B, Klopp N, et al.",
+    "title": "Tobacco smoking leads to extensive genome-wide changes in DNA methylation",
+    "journal": "PLoS One",
+    "year": 2013,
+    "url": "https://doi.org/10.1371/journal.pone.0063812",
+    "art": "ewas"
+  },
+  {
+    "id": "gao2015",
+    "authors": "Gao X, Jia M, Zhang Y, et al.",
+    "title": "DNA methylation changes of whole blood cells in response to active smoking exposure in adults: a systematic review of DNA methylation studies",
+    "journal": "Clin Epigenetics",
+    "year": 2015,
+    "url": "https://doi.org/10.1186/s13148-015-0148-3",
+    "art": "uebersicht_sys"
+  },
+  {
+    "id": "monick2012",
+    "authors": "Monick MM, Beach SR, Plume J, et al.",
+    "title": "Coordinated changes in AHRR methylation in lymphoblasts and pulmonary macrophages from smokers",
+    "journal": "Am J Med Genet B Neuropsychiatr Genet",
+    "year": 2012,
+    "url": "https://doi.org/10.1002/ajmg.b.32021",
+    "art": "beobachtung"
+  },
+  {
+    "id": "battram2019",
+    "authors": "Battram T, Richmond RC, Baglietto L, et al.",
+    "title": "Appraising the causal relevance of DNA methylation for risk of lung cancer",
+    "journal": "Int J Epidemiol",
+    "year": 2019,
+    "url": "https://doi.org/10.1093/ije/dyz190",
+    "art": "meta"
+  },
+  {
+    "id": "fasanelli2015",
+    "authors": "Fasanelli F, Baglietto L, Ponzi E, et al.",
+    "title": "Hypomethylation of smoking-related genes is associated with future lung cancer in four prospective cohorts",
+    "journal": "Nat Commun",
+    "year": 2015,
+    "url": "https://doi.org/10.1038/ncomms10192",
+    "art": "ewas"
+  },
+  {
+    "id": "mccartney2018",
+    "authors": "McCartney DL, Stevenson AJ, Hillary RF, et al.",
+    "title": "Epigenetic signatures of starting and stopping smoking",
+    "journal": "EBioMedicine",
+    "year": 2018,
+    "url": "https://doi.org/10.1016/j.ebiom.2018.10.051",
+    "art": "beobachtung"
+  },
+  {
+    "id": "pirie2013",
+    "authors": "Pirie K, Peto R, Reeves GK, et al.",
+    "title": "The 21st century hazards of smoking and benefits of stopping: a prospective study of one million women in the UK",
+    "journal": "Lancet",
+    "year": 2013,
+    "url": "https://doi.org/10.1016/S0140-6736(12)61720-6",
+    "art": "beobachtung"
+  },
+  {
+    "id": "bojesen2017",
+    "authors": "Bojesen SE, Timpson N, Relton C, et al.",
+    "title": "AHRR (cg05575921) hypomethylation marks smoking behaviour, morbidity and mortality",
+    "journal": "Thorax",
+    "year": 2017,
+    "url": "https://doi.org/10.1136/thoraxjnl-2016-208789",
+    "art": "beobachtung"
+  },
+  {
+    "id": "su2016",
+    "authors": "Su D, Wang X, Campbell MR, et al.",
+    "title": "Distinct Epigenetic Effects of Tobacco Smoking in Whole Blood and among Leukocyte Subtypes",
+    "journal": "PLoS One",
+    "year": 2016,
+    "url": "https://doi.org/10.1371/journal.pone.0166486",
+    "art": "beobachtung"
+  },
+  {
+    "id": "freijah2026",
+    "authors": "Freijah I, Jones KA, Coleman T, et al.",
+    "title": "Psychosocial interventions for supporting women to stop smoking in pregnancy",
+    "journal": "The Cochrane database of systematic reviews",
+    "year": 2026,
+    "url": "https://doi.org/10.1002/14651858.CD001055.pub6",
+    "art": "meta"
+  },
+  {
+    "id": "millwood2019",
+    "authors": "Millwood IY, Walters RG, Mei XW, et al.",
+    "title": "Conventional and genetic evidence on alcohol and vascular disease aetiology: a prospective study of 500 000 men and women in China",
+    "journal": "Lancet",
+    "year": 2019,
+    "url": "https://doi.org/10.1016/S0140-6736(18)31772-0",
+    "art": "beobachtung"
+  },
+  {
+    "id": "wood2018",
+    "authors": "Wood AM, Kaptoge S, Butterworth AS, et al.",
+    "title": "Risk thresholds for alcohol consumption: combined analysis of individual-participant data for 599 912 current drinkers in 83 prospective studies",
+    "journal": "Lancet",
+    "year": 2018,
+    "url": "https://doi.org/10.1016/S0140-6736(18)30134-X",
+    "art": "meta"
+  },
+  {
+    "id": "zakhari2013",
+    "authors": "Zakhari S",
+    "title": "Alcohol metabolism and epigenetics changes",
+    "journal": "Alcohol Res",
+    "year": 2013,
+    "url": "https://doi.org/10.35946/arcr.v35.1.02",
+    "art": "uebersicht"
+  },
+  {
+    "id": "liu2018",
+    "authors": "Liu C, Marioni RE, Hedman ÅK, et al.",
+    "title": "A DNA methylation biomarker of alcohol consumption",
+    "journal": "Mol Psychiatry",
+    "year": 2018,
+    "url": "https://doi.org/10.1038/mp.2016.192",
+    "art": "ewas"
+  },
+  {
+    "id": "dugue2021",
+    "authors": "Dugué PA, Wilson R, Lehne B, et al.",
+    "title": "Alcohol consumption is associated with widespread changes in blood DNA methylation: Analysis of cross-sectional and longitudinal data",
+    "journal": "Addict Biol",
+    "year": 2021,
+    "url": "https://doi.org/10.1111/adb.12855",
+    "art": "ewas"
+  },
+  {
+    "id": "zhao2023",
+    "authors": "Zhao J, Stockwell T, Naimi T, et al.",
+    "title": "Association Between Daily Alcohol Intake and Risk of All-Cause Mortality: A Systematic Review and Meta-analyses",
+    "journal": "JAMA Netw Open",
+    "year": 2023,
+    "url": "https://doi.org/10.1001/jamanetworkopen.2023.6185",
+    "art": "meta"
+  },
+  {
+    "id": "rosen2018",
+    "authors": "Rosen AD, Robertson KD, Hlady RA, et al.",
+    "title": "DNA methylation age is accelerated in alcohol dependence",
+    "journal": "Transl Psychiatry",
+    "year": 2018,
+    "url": "https://doi.org/10.1038/s41398-018-0233-4",
+    "art": "beobachtung"
+  },
+  {
+    "id": "gbd2020",
+    "authors": "GBD 2020 Alcohol Collaborators",
+    "title": "Population-level risks of alcohol consumption by amount, geography, age, sex, and year: a systematic analysis for the Global Burden of Disease Study 2020",
+    "journal": "Lancet",
+    "year": 2022,
+    "url": "https://doi.org/10.1016/S0140-6736(22)00847-9",
+    "art": "meta"
+  },
+  {
+    "id": "philibert2014",
+    "authors": "Philibert RA, Penaluna B, White T, et al.",
+    "title": "A pilot examination of the genome-wide DNA methylation signatures of subjects entering and exiting short-term alcohol dependence treatment programs",
+    "journal": "Epigenetics",
+    "year": 2014,
+    "url": "https://doi.org/10.4161/epi.32252",
+    "art": "beobachtung"
+  },
+  {
+    "id": "chenhoek2020",
+    "authors": "Chen J, Hoek G",
+    "title": "Long-term exposure to PM and all-cause and cause-specific mortality: A systematic review and meta-analysis",
+    "journal": "Environment international",
+    "year": 2020,
+    "url": "https://doi.org/10.1016/j.envint.2020.105974",
+    "art": "meta"
+  },
+  {
+    "id": "chen2015",
+    "authors": "Chen R, Zhao A, Chen H, et al.",
+    "title": "Cardiopulmonary benefits of reducing indoor particles of outdoor origin: a randomized, double-blind crossover trial of air purifiers",
+    "journal": "Journal of the American College of Cardiology",
+    "year": 2015,
+    "url": "https://doi.org/10.1016/j.jacc.2015.03.553",
+    "art": "rct"
+  },
+  {
+    "id": "liu2025",
+    "authors": "Liu Q, Xu F, Zhang P, et al.",
+    "title": "Effects of PM2.5 Reduction Interventions on Cardiovascular Indicators: A Meta-analysis",
+    "journal": "Cardiovascular toxicology",
+    "year": 2025,
+    "url": "https://doi.org/10.1007/s12012-025-10064-w",
+    "art": "meta"
+  },
+  {
+    "id": "rider2019",
+    "authors": "Rider CF, Carlsten C",
+    "title": "Air pollution and DNA methylation: effects of exposure in humans",
+    "journal": "Clinical epigenetics",
+    "year": 2019,
+    "url": "https://doi.org/10.1186/s13148-019-0713-2",
+    "art": "uebersicht"
+  },
+  {
+    "id": "gruzieva2019",
+    "authors": "Gruzieva O, Xu CJ, Yousefi P, et al.",
+    "title": "Prenatal Particulate Air Pollution and DNA Methylation in Newborns: An Epigenome-Wide Meta-Analysis",
+    "journal": "Environmental health perspectives",
+    "year": 2019,
+    "url": "https://doi.org/10.1289/EHP4522",
+    "art": "meta"
+  },
+  {
+    "id": "cosintomas2025",
+    "authors": "Cosin-Tomas M, Hoang T, Qi C, et al.",
+    "title": "Association of exposure to second-hand smoke during childhood with blood DNA methylation",
+    "journal": "Environment international",
+    "year": 2025,
+    "url": "https://doi.org/10.1016/j.envint.2024.109204",
+    "art": "ewas"
+  },
+  {
+    "id": "been2014",
+    "authors": "Been JV, Nurmatov UB, Cox B, et al.",
+    "title": "Effect of smoke-free legislation on perinatal and child health: a systematic review and meta-analysis",
+    "journal": "Lancet (London, England)",
+    "year": 2014,
+    "url": "https://doi.org/10.1016/S0140-6736(14)60082-9",
+    "art": "meta"
+  },
+  {
+    "id": "hoang2026",
+    "authors": "Hoang TT, Cosin-Tomas M, Lee Y, et al.",
+    "title": "Prenatal Smoking Exposures and Epigenome-Wide Methylation in Newborn Blood",
+    "journal": "Environmental health perspectives",
+    "year": 2026,
+    "url": "https://doi.org/10.1021/ehp.6c00142",
+    "art": "meta"
+  },
+  {
+    "id": "joubert2016",
+    "authors": "Joubert BR, Felix JF, Yousefi P, et al.",
+    "title": "DNA Methylation in Newborns and Maternal Smoking in Pregnancy: Genome-wide Consortium Meta-analysis",
+    "journal": "American journal of human genetics",
+    "year": 2016,
+    "url": "https://doi.org/10.1016/j.ajhg.2016.02.019",
+    "art": "meta"
+  },
+  {
+    "id": "kupers2015",
+    "authors": "Küpers LK, Xu X, Jankipersadsing SA, et al.",
+    "title": "DNA methylation mediates the effect of maternal smoking during pregnancy on birthweight of the offspring",
+    "journal": "International journal of epidemiology",
+    "year": 2015,
+    "url": "https://doi.org/10.1093/ije/dyv048",
+    "art": "beobachtung"
+  },
+  {
+    "id": "ruizhernandez2015",
+    "authors": "Ruiz-Hernandez A, Kuo CC, Rentero-Garrido P, et al.",
+    "title": "Environmental chemicals and DNA methylation in adults: a systematic review of the epidemiologic evidence",
+    "journal": "Clinical epigenetics",
+    "year": 2015,
+    "url": "https://doi.org/10.1186/s13148-015-0055-7",
+    "art": "uebersicht_sys"
+  },
+  {
+    "id": "janjua2021",
+    "authors": "Janjua S, Powell P, Atkinson R, et al.",
+    "title": "Individual-level interventions to reduce personal exposure to outdoor air pollution and their effects on people with long-term respiratory conditions",
+    "journal": "The Cochrane database of systematic reviews",
+    "year": 2021,
+    "url": "https://doi.org/10.1002/14651858.CD013441.pub2",
+    "art": "uebersicht_sys"
+  },
+  {
+    "id": "ku2025",
+    "authors": "Ku PW, Steptoe A, Hamer M, et al.",
+    "title": "Does ambient PM(2.5) reduce the protective association of leisure-time physical activity with mortality? A systematic review, meta-analysis, and individual-level pooled analysis of cohort studies involving 1.5 million adults",
+    "journal": "BMC medicine",
+    "year": 2025,
+    "url": "https://doi.org/10.1186/s12916-025-04496-y",
+    "art": "meta"
+  },
+  {
+    "id": "hughes2013",
+    "authors": "Hughes MC, Williams GM, Baker P, et al.",
+    "title": "Sunscreen and prevention of skin aging: a randomized trial",
+    "journal": "Annals of internal medicine",
+    "year": 2013,
+    "url": "https://doi.org/10.7326/0003-4819-158-11-201306040-00002",
+    "art": "rct"
+  },
+  {
+    "id": "holtlunstad2015",
+    "authors": "Holt-Lunstad J, Smith TB, Baker M, et al.",
+    "title": "Loneliness and social isolation as risk factors for mortality: a meta-analytic review",
+    "journal": "Perspect Psychol Sci",
+    "year": 2015,
+    "url": "https://doi.org/10.1177/1745691614568352",
+    "art": "meta"
+  },
+  {
+    "id": "wang2023",
+    "authors": "Wang F, Gao Y, Han Z, et al.",
+    "title": "A systematic review and meta-analysis of 90 cohort studies of social isolation, loneliness and mortality",
+    "journal": "Nat Hum Behav",
+    "year": 2023,
+    "url": "https://doi.org/10.1038/s41562-023-01617-6",
+    "art": "meta"
+  },
+  {
+    "id": "cole2015",
+    "authors": "Cole SW, Capitanio JP, Chun K, et al.",
+    "title": "Myeloid differentiation architecture of leukocyte transcriptome dynamics in perceived social isolation",
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 2015,
+    "url": "https://doi.org/10.1073/pnas.1514249112",
+    "art": "beobachtung"
+  },
+  {
+    "id": "rentscher2023",
+    "authors": "Rentscher KE, Klopack ET, Crimmins EM, et al.",
+    "title": "Social relationships and epigenetic aging in older adulthood: Results from the Health and Retirement Study",
+    "journal": "Brain Behav Immun",
+    "year": 2023,
+    "url": "https://doi.org/10.1016/j.bbi.2023.09.001",
+    "art": "beobachtung"
+  },
+  {
+    "id": "freilich2024",
+    "authors": "Freilich CD, Markon KE, Cole SW, et al.",
+    "title": "Loneliness, epigenetic age acceleration, and chronic health conditions",
+    "journal": "Psychol Aging",
+    "year": 2024,
+    "url": "https://doi.org/10.1037/pag0000822",
+    "art": "beobachtung"
+  },
+  {
+    "id": "guo2026",
+    "authors": "Guo J, Shan J, Ye KX, et al.",
+    "title": "Psychological adversities and epigenetic ageing in midlife and older age: A systematic review and meta-analysis",
+    "journal": "J Prev Alzheimers Dis",
+    "year": 2026,
+    "url": "https://doi.org/10.1016/j.tjpad.2026.100650",
+    "art": "meta"
+  },
+  {
+    "id": "beam2024",
+    "authors": "Beam CR, Bakulski KM, Zandi E, et al.",
+    "title": "Epigenome-wide association study of loneliness in a sample of U.S. middle-aged twins",
+    "journal": "Epigenetics",
+    "year": 2024,
+    "url": "https://doi.org/10.1080/15592294.2024.2427999",
+    "art": "ewas"
+  },
+  {
+    "id": "cole2007",
+    "authors": "Cole SW, Hawkley LC, Arevalo JM, et al.",
+    "title": "Social regulation of gene expression in human leukocytes",
+    "journal": "Genome Biol",
+    "year": 2007,
+    "url": "https://doi.org/10.1186/gb-2007-8-9-r189",
+    "art": "beobachtung"
+  },
+  {
+    "id": "liang2024",
+    "authors": "Liang YY, Zhou M, He Y, et al.",
+    "title": "Observational and genetic evidence disagree on the association between loneliness and risk of multiple diseases",
+    "journal": "Nat Hum Behav",
+    "year": 2024,
+    "url": "https://doi.org/10.1038/s41562-024-01970-0",
+    "art": "beobachtung"
+  },
+  {
+    "id": "holtlunstad2010",
+    "authors": "Holt-Lunstad J, Smith TB, Layton JB",
+    "title": "Social relationships and mortality risk: a meta-analytic review",
+    "journal": "PLoS Med",
+    "year": 2010,
+    "url": "https://doi.org/10.1371/journal.pmed.1000316",
+    "art": "meta"
+  },
+  {
+    "id": "cole2014",
+    "authors": "Cole SW",
+    "title": "Human social genomics",
+    "journal": "PLoS Genet",
+    "year": 2014,
+    "url": "https://doi.org/10.1371/journal.pgen.1004601",
+    "art": "uebersicht"
+  },
+  {
+    "id": "masi2011",
+    "authors": "Masi CM, Chen HY, Hawkley LC, et al.",
+    "title": "A meta-analysis of interventions to reduce loneliness",
+    "journal": "Pers Soc Psychol Rev",
+    "year": 2011,
+    "url": "https://doi.org/10.1177/1088868310377394",
+    "art": "meta"
+  },
+  {
+    "id": "creswell2012",
+    "authors": "Creswell JD, Irwin MR, Burklund LJ, et al.",
+    "title": "Mindfulness-Based Stress Reduction training reduces loneliness and pro-inflammatory gene expression in older adults: a small randomized controlled trial",
+    "journal": "Brain Behav Immun",
+    "year": 2012,
+    "url": "https://doi.org/10.1016/j.bbi.2012.07.006",
+    "art": "rct"
+  },
+  {
+    "id": "valtorta2016",
+    "authors": "Valtorta NK, Kanaan M, Gilbody S, et al.",
+    "title": "Loneliness and social isolation as risk factors for coronary heart disease and stroke: systematic review and meta-analysis of longitudinal observational studies",
+    "journal": "Heart",
+    "year": 2016,
+    "url": "https://doi.org/10.1136/heartjnl-2015-308790",
+    "art": "meta"
+  },
+  {
+    "id": "snydermackler2016",
+    "authors": "Snyder-Mackler N, Sanz J, Kohn JN, et al.",
+    "title": "Social status alters immune regulation and response to infection in macaques",
+    "journal": "Science",
+    "year": 2016,
+    "url": "https://doi.org/10.1126/science.aah3580",
+    "art": "tier"
+  },
+  {
+    "id": "seaborne2018",
+    "authors": "Seaborne RA, Strauss J, Cocks M, et al.",
+    "title": "Human Skeletal Muscle Possesses an Epigenetic Memory of Hypertrophy",
+    "journal": "Sci Rep",
+    "year": 2018,
+    "url": "https://doi.org/10.1038/s41598-018-20287-3",
+    "art": "intervention"
+  },
+  {
+    "id": "pilotto2025",
+    "authors": "Pilotto AM, Turner DC, Mazzolari R, et al.",
+    "title": "Human skeletal muscle possesses an epigenetic memory of high-intensity interval training",
+    "journal": "Am J Physiol Cell Physiol",
+    "year": 2025,
+    "url": "https://doi.org/10.1152/ajpcell.00423.2024",
+    "art": "intervention"
+  },
+  {
+    "id": "psilander2019",
+    "authors": "Psilander N, Eftestøl E, Cumming KT, et al.",
+    "title": "Effects of training, detraining, and retraining on strength, hypertrophy, and myonuclear number in human skeletal muscle",
+    "journal": "J Appl Physiol (1985)",
+    "year": 2019,
+    "url": "https://doi.org/10.1152/japplphysiol.00917.2018",
+    "art": "intervention"
+  },
+  {
+    "id": "cumming2024",
+    "authors": "Cumming KT, Reitzner SM, Hanslien M, et al.",
+    "title": "Muscle memory in humans: evidence for myonuclear permanence and long-term transcriptional regulation after strength training",
+    "journal": "J Physiol",
+    "year": 2024,
+    "url": "https://doi.org/10.1113/JP285675",
+    "art": "intervention"
+  },
+  {
+    "id": "rahmati2022",
+    "authors": "Rahmati M, McCarthy JJ, Malakoutinia F.",
+    "title": "Myonuclear permanence in skeletal muscle memory: a systematic review and meta-analysis of human and animal studies",
+    "journal": "J Cachexia Sarcopenia Muscle",
+    "year": 2022,
+    "url": "https://doi.org/10.1002/jcsm.13043",
+    "art": "meta"
+  },
+  {
+    "id": "steensberg2000",
+    "authors": "Steensberg A, van Hall G, Osada T, et al.",
+    "title": "Production of interleukin-6 in contracting human skeletal muscles can account for the exercise-induced increase in plasma interleukin-6",
+    "journal": "J Physiol",
+    "year": 2000,
+    "url": "https://doi.org/10.1111/j.1469-7793.2000.00237.x",
+    "art": "intervention"
+  },
+  {
+    "id": "chow2022",
+    "authors": "Chow LS, Gerszten RE, Taylor JM, et al.",
+    "title": "Exerkines in health, resilience and disease",
+    "journal": "Nat Rev Endocrinol",
+    "year": 2022,
+    "url": "https://doi.org/10.1038/s41574-022-00641-2",
+    "art": "uebersicht"
+  },
+  {
+    "id": "hansen2015",
+    "authors": "Hansen JS, Clemmesen JO, Secher NH, et al.",
+    "title": "Glucagon-to-insulin ratio is pivotal for splanchnic regulation of FGF-21 in humans",
+    "journal": "Mol Metab",
+    "year": 2015,
+    "url": "https://doi.org/10.1016/j.molmet.2015.06.001",
+    "art": "intervention"
+  },
+  {
+    "id": "starkie2003",
+    "authors": "Starkie R, Ostrowski SR, Jauffred S, et al.",
+    "title": "Exercise and IL-6 infusion inhibit endotoxin-induced TNF-alpha production in humans",
+    "journal": "FASEB J",
+    "year": 2003,
+    "url": "https://doi.org/10.1096/fj.02-0670fje",
+    "art": "intervention"
+  },
+  {
+    "id": "szuhany2015",
+    "authors": "Szuhany KL, Bugatti M, Otto MW.",
+    "title": "A meta-analytic review of the effects of exercise on brain-derived neurotrophic factor",
+    "journal": "J Psychiatr Res",
+    "year": 2015,
+    "url": "https://doi.org/10.1016/j.jpsychires.2014.10.003",
+    "art": "meta"
+  },
+  {
+    "id": "bostrom2012",
+    "authors": "Boström P, Wu J, Jedrychowski MP, et al.",
+    "title": "A PGC1-α-dependent myokine that drives brown-fat-like development of white fat and thermogenesis",
+    "journal": "Nature",
+    "year": 2012,
+    "url": "https://doi.org/10.1038/nature10777",
+    "art": "tier"
+  },
+  {
+    "id": "albrecht2015",
+    "authors": "Albrecht E, Norheim F, Thiede B, et al.",
+    "title": "Irisin - a myth rather than an exercise-inducible myokine",
+    "journal": "Sci Rep",
+    "year": 2015,
+    "url": "https://doi.org/10.1038/srep08889",
+    "art": "zelle"
+  },
+  {
+    "id": "jedrychowski2015",
+    "authors": "Jedrychowski MP, Wrann CD, Paulo JA, et al.",
+    "title": "Detection and Quantitation of Circulating Human Irisin by Tandem Mass Spectrometry",
+    "journal": "Cell Metab",
+    "year": 2015,
+    "url": "https://doi.org/10.1016/j.cmet.2015.08.001",
+    "art": "beobachtung"
+  },
+  {
+    "id": "zannas2016",
+    "authors": "Zannas AS, Wiechmann T, Gassen NC, et al.",
+    "title": "Gene-Stress-Epigenetic Regulation of FKBP5: Clinical and Translational Implications",
+    "journal": "Neuropsychopharmacology",
+    "year": 2016,
+    "url": "https://doi.org/10.1038/npp.2015.235",
+    "art": "uebersicht"
+  },
+  {
+    "id": "wilson2017",
+    "authors": "Wilson R, Wahl S, Pfeiffer L, et al.",
+    "title": "The dynamics of smoking-related disturbed methylation: a two time-point study of methylation change in smokers, non-smokers and former smokers",
+    "journal": "BMC Genomics",
+    "year": 2017,
+    "url": "https://doi.org/10.1186/s12864-017-4198-0",
+    "art": "beobachtung"
+  },
+  {
+    "id": "fedewa2017",
+    "authors": "Fedewa MV, Hathaway ED, Ward-Ritacco CL",
+    "title": "Effect of exercise training on C reactive protein: a systematic review and meta-analysis of randomised and non-randomised controlled trials",
+    "journal": "British journal of sports medicine",
+    "year": 2017,
+    "url": "https://doi.org/10.1136/bjsports-2016-095999",
+    "art": "meta"
+  },
+  {
+    "id": "ligthart2016",
+    "authors": "Ligthart S, Marzi C, Aslibekyan S, et al.",
+    "title": "DNA methylation signatures of chronic low-grade inflammation are associated with complex diseases",
+    "journal": "Genome biology",
+    "year": 2016,
+    "url": "https://doi.org/10.1186/s13059-016-1119-5",
+    "art": "ewas"
+  },
+  {
+    "id": "wielscher2022",
+    "authors": "Wielscher M, Mandaviya PR, Kuehnel B, et al.",
+    "title": "DNA methylation signature of chronic low-grade inflammation and its role in cardio-respiratory diseases",
+    "journal": "Nature communications",
+    "year": 2022,
+    "url": "https://doi.org/10.1038/s41467-022-29792-6",
+    "art": "ewas"
+  },
+  {
+    "id": "chastin2021",
+    "authors": "Chastin SFM, Abaraogu U, Bourgois JG, et al.",
+    "title": "Effects of Regular Physical Activity on the Immune System, Vaccination and Risk of Community-Acquired Infectious Disease in the General Population: Systematic Review and Meta-Analysis",
+    "journal": "Sports medicine (Auckland, N.Z.)",
+    "year": 2021,
+    "url": "https://doi.org/10.1007/s40279-021-01466-1",
+    "art": "meta"
+  },
+  {
+    "id": "spiegel2023",
+    "authors": "Spiegel K, Rey AE, Cheylus A, et al.",
+    "title": "A meta-analysis of the associations between insufficient sleep duration and antibody response to vaccination",
+    "journal": "Current biology : CB",
+    "year": 2023,
+    "url": "https://doi.org/10.1016/j.cub.2023.02.017",
+    "art": "meta"
+  },
+  {
+    "id": "arts2018",
+    "authors": "Arts RJW, Moorlag SJCFM, Novakovic B, et al.",
+    "title": "BCG Vaccination Protects against Experimental Viral Infection in Humans through the Induction of Cytokines Associated with Trained Immunity",
+    "journal": "Cell host & microbe",
+    "year": 2018,
+    "url": "https://doi.org/10.1016/j.chom.2017.12.010",
+    "art": "rct"
+  },
+  {
+    "id": "netea2020",
+    "authors": "Netea MG, Domínguez-Andrés J, Barreiro LB, et al.",
+    "title": "Defining trained immunity and its role in health and disease",
+    "journal": "Nature reviews. Immunology",
+    "year": 2020,
+    "url": "https://doi.org/10.1038/s41577-020-0285-6",
+    "art": "uebersicht"
+  },
+  {
+    "id": "ngandu2015",
+    "authors": "Ngandu T, Lehtisalo J, Solomon A, et al.",
+    "title": "A 2 year multidomain intervention of diet, exercise, cognitive training, and vascular risk monitoring versus control to prevent cognitive decline in at-risk elderly people (FINGER): a randomised controlled trial",
+    "journal": "Lancet (London, England)",
+    "year": 2015,
+    "url": "https://doi.org/10.1016/S0140-6736(15)60461-5",
+    "art": "rct"
+  },
+  {
+    "id": "northey2018",
+    "authors": "Northey JM, Cherbuin N, Pumpa KL, et al.",
+    "title": "Exercise interventions for cognitive function in adults older than 50: a systematic review with meta-analysis",
+    "journal": "British journal of sports medicine",
+    "year": 2018,
+    "url": "https://doi.org/10.1136/bjsports-2016-096587",
+    "art": "meta"
+  },
+  {
+    "id": "young2015",
+    "authors": "Young J, Angevaren M, Rusted J, et al.",
+    "title": "Aerobic exercise to improve cognitive function in older people without known cognitive impairment",
+    "journal": "The Cochrane database of systematic reviews",
+    "year": 2015,
+    "url": "https://doi.org/10.1002/14651858.CD005381.pub4",
+    "art": "uebersicht_sys"
+  },
+  {
+    "id": "graeff2012",
+    "authors": "Gräff J, Rei D, Guan JS, et al.",
+    "title": "An epigenetic blockade of cognitive functions in the neurodegenerating brain",
+    "journal": "Nature",
+    "year": 2012,
+    "url": "https://doi.org/10.1038/nature10849",
+    "art": "tier"
+  },
+  {
+    "id": "dejager2014",
+    "authors": "De Jager PL, Srivastava G, Lunnon K, et al.",
+    "title": "Alzheimer's disease: early alterations in brain DNA methylation at ANK1, BIN1, RHBDF2 and other loci",
+    "journal": "Nature neuroscience",
+    "year": 2014,
+    "url": "https://doi.org/10.1038/nn.3786",
+    "art": "ewas"
+  },
+  {
+    "id": "liu2009",
+    "authors": "Liu CJ, Latham NK",
+    "title": "Progressive resistance strength training for improving physical function in older adults",
+    "journal": "The Cochrane database of systematic reviews",
+    "year": 2009,
+    "url": "https://doi.org/10.1002/14651858.CD002759.pub2",
+    "art": "uebersicht_sys"
+  },
+  {
+    "id": "agha2019",
+    "authors": "Agha G, Mendelson MM, Ward-Caviness CK, et al.",
+    "title": "Blood Leukocyte DNA Methylation Predicts Risk of Future Myocardial Infarction and Coronary Heart Disease",
+    "journal": "Circulation",
+    "year": 2019,
+    "url": "https://doi.org/10.1161/CIRCULATIONAHA.118.039357",
+    "art": "ewas"
+  },
+  {
+    "id": "horvath2013",
+    "authors": "Horvath S.",
+    "title": "DNA methylation age of human tissues and cell types",
+    "journal": "Genome Biology",
+    "year": 2013,
+    "url": "https://doi.org/10.1186/gb-2013-14-10-r115",
+    "art": "ewas"
+  },
+  {
+    "id": "kim2022",
+    "authors": "Kim Y, Huan T, Joehanes R, et al.",
+    "title": "Higher diet quality relates to decelerated epigenetic aging",
+    "journal": "The American Journal of Clinical Nutrition",
+    "year": 2022,
+    "url": "https://doi.org/10.1093/ajcn/nqab201",
+    "art": "beobachtung"
+  },
+  {
+    "id": "ying2024",
+    "authors": "Ying K, Liu H, Tarkhov AE, et al.",
+    "title": "Causality-enriched epigenetic age uncouples damage and adaptation",
+    "journal": "Nature Aging",
+    "year": 2024,
+    "url": "https://doi.org/10.1038/s43587-023-00557-0",
+    "art": "beobachtung"
+  },
+  {
+    "id": "lopezotin2023",
+    "authors": "López-Otín C, Blasco MA, Partridge L, et al.",
+    "title": "Hallmarks of aging: An expanding universe",
+    "journal": "Cell",
+    "year": 2023,
+    "url": "https://doi.org/10.1016/j.cell.2022.11.001",
+    "art": "uebersicht"
+  },
+  {
+    "id": "khera2016",
+    "authors": "Khera AV, Emdin CA, Drake I, et al.",
+    "title": "Genetic Risk, Adherence to a Healthy Lifestyle, and Coronary Disease",
+    "journal": "The New England Journal of Medicine",
+    "year": 2016,
+    "url": "https://doi.org/10.1056/NEJMoa1605086",
+    "art": "beobachtung"
+  },
+  {
+    "id": "wahl2017",
+    "authors": "Wahl S, Drong A, Lehne B, et al.",
+    "title": "Epigenome-wide association study of body mass index, and the adverse outcomes of adiposity",
+    "journal": "Nature",
+    "year": 2017,
+    "url": "https://doi.org/10.1038/nature20784",
+    "art": "ewas"
+  },
+  {
+    "id": "sun2019",
+    "authors": "Sun D, Zhang T, Su S, et al.",
+    "title": "Body Mass Index Drives Changes in DNA Methylation: A Longitudinal Study",
+    "journal": "Circulation Research",
+    "year": 2019,
+    "url": "https://doi.org/10.1161/CIRCRESAHA.119.315397",
+    "art": "ewas"
+  },
+  {
+    "id": "relton2012",
+    "authors": "Relton CL, Davey Smith G.",
+    "title": "Two-step epigenetic Mendelian randomization: a strategy for establishing the causal role of epigenetic processes in pathways to disease",
+    "journal": "International Journal of Epidemiology",
+    "year": 2012,
+    "url": "https://doi.org/10.1093/ije/dyr233",
+    "art": "uebersicht"
+  },
+  {
+    "id": "fraga2005",
+    "authors": "Fraga MF, Ballestar E, Paz MF, et al.",
+    "title": "Epigenetic differences arise during the lifetime of monozygotic twins",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "year": 2005,
+    "url": "https://doi.org/10.1073/pnas.0500398102",
+    "art": "zwillinge"
+  },
+  {
+    "id": "heijmans2008",
+    "authors": "Heijmans BT, Tobi EW, Stein AD, et al.",
+    "title": "Persistent epigenetic differences associated with prenatal exposure to famine in humans",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "year": 2008,
+    "url": "https://doi.org/10.1073/pnas.0806560105",
+    "art": "beobachtung"
+  },
+  {
+    "id": "tobi2018selection",
+    "authors": "Tobi EW, van den Heuvel J, Zwaan BJ, et al.",
+    "title": "Selective Survival of Embryos Can Explain DNA Methylation Signatures of Adverse Prenatal Environments",
+    "journal": "Cell Reports",
+    "year": 2018,
+    "url": "https://doi.org/10.1016/j.celrep.2018.11.023",
+    "art": "beobachtung"
+  },
+  {
+    "id": "horsthemke2018",
+    "authors": "Horsthemke B.",
+    "title": "A critical view on transgenerational epigenetic inheritance in humans",
+    "journal": "Nature Communications",
+    "year": 2018,
+    "url": "https://doi.org/10.1038/s41467-018-05445-5",
+    "art": "uebersicht"
+  },
+  {
+    "id": "nakamura2021",
+    "authors": "Nakamura M, Gao Y, Dominguez AA, et al.",
+    "title": "CRISPR technologies for precise epigenome editing",
+    "journal": "Nature Cell Biology",
+    "year": 2021,
+    "url": "https://doi.org/10.1038/s41556-020-00620-7",
+    "art": "uebersicht"
+  },
+  {
+    "id": "cappelluti2024",
+    "authors": "Cappelluti MA, Mollica Poeta V, Valsoni S, et al.",
+    "title": "Durable and efficient gene silencing in vivo by hit-and-run epigenome editing",
+    "journal": "Nature",
+    "year": 2024,
+    "url": "https://doi.org/10.1038/s41586-024-07087-8",
+    "art": "tier"
+  },
+  {
+    "id": "choi2026",
+    "authors": "Choi I, Kim S, Baek I",
+    "title": "Advances and clinical potential of epigenome editing",
+    "journal": "Cellular and Molecular Life Sciences",
+    "year": 2026,
+    "url": "https://doi.org/10.1007/s00018-026-06311-0",
+    "art": "uebersicht"
+  },
+  {
+    "id": "moqri2023",
+    "authors": "Moqri M, Herzog C, Poganik JR, et al.",
+    "title": "Biomarkers of aging for the identification and evaluation of longevity interventions",
+    "journal": "Cell",
+    "year": 2023,
+    "url": "https://doi.org/10.1016/j.cell.2023.08.003",
+    "art": "uebersicht"
+  },
+  {
+    "id": "jylhava2017",
+    "authors": "Jylhävä J, Pedersen NL, Hägg S.",
+    "title": "Biological Age Predictors",
+    "journal": "EBioMedicine",
+    "year": 2017,
+    "url": "https://doi.org/10.1016/j.ebiom.2017.03.046",
+    "art": "uebersicht"
+  },
+  {
+    "id": "higginschen2022",
+    "authors": "Higgins-Chen AT, Thrush KL, Wang Y, et al.",
+    "title": "A computational solution for bolstering reliability of epigenetic clocks: Implications for clinical trials and longitudinal tracking",
+    "journal": "Nature Aging",
+    "year": 2022,
+    "url": "https://doi.org/10.1038/s43587-022-00248-2",
+    "art": "beobachtung"
+  },
+  {
+    "id": "garmany2024",
+    "authors": "Garmany A, Terzic A.",
+    "title": "Global Healthspan-Lifespan Gaps Among 183 World Health Organization Member States",
+    "journal": "JAMA Network Open",
+    "year": 2024,
+    "url": "https://doi.org/10.1001/jamanetworkopen.2024.50241",
+    "art": "beobachtung"
+  },
+  {
+    "id": "garmany2021",
+    "authors": "Garmany A, Yamada S, Terzic A.",
+    "title": "Longevity leap: mind the healthspan gap",
+    "journal": "NPJ Regenerative Medicine",
+    "year": 2021,
+    "url": "https://doi.org/10.1038/s41536-021-00169-5",
+    "art": "uebersicht"
+  },
+  {
+    "id": "hannum2013",
+    "authors": "Hannum G, Guinney J, Zhao L, et al.",
+    "title": "Genome-wide methylation profiles reveal quantitative views of human aging rates",
+    "journal": "Molecular Cell",
+    "year": 2013,
+    "url": "https://doi.org/10.1016/j.molcel.2012.10.016",
+    "art": "ewas"
+  },
+  {
+    "id": "yang2023",
+    "authors": "Yang JH, Hayano M, Griffin PT, et al.",
+    "title": "Loss of epigenetic information as a cause of mammalian aging",
+    "journal": "Cell",
+    "year": 2023,
+    "url": "https://doi.org/10.1016/j.cell.2022.12.027",
+    "art": "tier"
+  },
+  {
+    "id": "apsley2025",
+    "authors": "Apsley AT, Ye Q, Caspi A, et al.",
+    "title": "Cross-tissue comparison of epigenetic aging clocks in humans",
+    "journal": "Aging Cell",
+    "year": 2025,
+    "url": "https://doi.org/10.1111/acel.14451",
+    "art": "beobachtung"
+  },
+  {
+    "id": "tomusiak2024",
+    "authors": "Tomusiak A, Floro A, Tiwari R, et al.",
+    "title": "Development of an epigenetic clock resistant to changes in immune cell composition",
+    "journal": "Communications Biology",
+    "year": 2024,
+    "url": "https://doi.org/10.1038/s42003-024-06609-4",
+    "art": "zelle"
+  },
+  {
+    "id": "levine2018",
+    "authors": "Levine ME, Lu AT, Quach A, et al.",
+    "title": "An epigenetic biomarker of aging for lifespan and healthspan",
+    "journal": "Aging (Albany NY)",
+    "year": 2018,
+    "url": "https://doi.org/10.18632/aging.101414",
+    "art": "ewas"
+  },
+  {
+    "id": "belsky2022",
+    "authors": "Belsky DW, Caspi A, Corcoran DL, et al.",
+    "title": "DunedinPACE, a DNA methylation biomarker of the pace of aging",
+    "journal": "eLife",
+    "year": 2022,
+    "url": "https://doi.org/10.7554/eLife.73420",
+    "art": "ewas"
+  },
+  {
+    "id": "oblak2021",
+    "authors": "Oblak L, van der Zaag J, Higgins-Chen AT, et al.",
+    "title": "A systematic review of biological, social and environmental factors associated with epigenetic clock acceleration",
+    "journal": "Ageing Research Reviews",
+    "year": 2021,
+    "url": "https://doi.org/10.1016/j.arr.2021.101348",
+    "art": "uebersicht_sys"
+  },
+  {
+    "id": "mccrory2021",
+    "authors": "McCrory C, Fiorito G, Hernandez B, et al.",
+    "title": "GrimAge Outperforms Other Epigenetic Clocks in the Prediction of Age-Related Clinical Phenotypes and All-Cause Mortality",
+    "journal": "Journals of Gerontology, Series A: Biological Sciences and Medical Sciences",
+    "year": 2021,
+    "url": "https://doi.org/10.1093/gerona/glaa286",
+    "art": "beobachtung"
+  },
+  {
+    "id": "chen2016",
+    "authors": "Chen BH, Marioni RE, Colicino E, et al.",
+    "title": "DNA methylation-based measures of biological age: meta-analysis predicting time to death",
+    "journal": "Aging (Albany NY)",
+    "year": 2016,
+    "url": "https://doi.org/10.18632/aging.101020",
+    "art": "meta"
+  },
+  {
+    "id": "lu2019",
+    "authors": "Lu AT, Quach A, Wilson JG, et al.",
+    "title": "DNA methylation GrimAge strongly predicts lifespan and healthspan",
+    "journal": "Aging (Albany NY)",
+    "year": 2019,
+    "url": "https://doi.org/10.18632/aging.101684",
+    "art": "ewas"
+  },
+  {
+    "id": "bell2019",
+    "authors": "Bell CG, Lowe R, Adams PD, et al.",
+    "title": "DNA methylation aging clocks: challenges and recommendations",
+    "journal": "Genome Biology",
+    "year": 2019,
+    "url": "https://doi.org/10.1186/s13059-019-1824-y",
+    "art": "uebersicht"
+  },
+  {
+    "id": "marioni2015",
+    "authors": "Marioni RE, Shah S, McRae AF, et al.",
+    "title": "DNA methylation age of blood predicts all-cause mortality in later life",
+    "journal": "Genome Biology",
+    "year": 2015,
+    "url": "https://doi.org/10.1186/s13059-015-0584-6",
+    "art": "beobachtung"
+  },
+  {
+    "id": "moqri2024",
+    "authors": "Moqri M, Herzog C, Poganik JR, et al.",
+    "title": "Validation of biomarkers of aging",
+    "journal": "Nature Medicine",
+    "year": 2024,
+    "url": "https://doi.org/10.1038/s41591-023-02784-9",
+    "art": "uebersicht"
+  },
+  {
+    "id": "waziry2023",
+    "authors": "Waziry R, Ryan CP, Corcoran DL, et al.",
+    "title": "Effect of long-term caloric restriction on DNA methylation measures of biological aging in healthy adults from the CALERIE trial",
+    "journal": "Nature Aging",
+    "year": 2023,
+    "url": "https://doi.org/10.1038/s43587-022-00357-y",
+    "art": "rct"
+  },
+  {
+    "id": "fitzgerald2021",
+    "authors": "Fitzgerald KN, Hodges R, Hanes D, et al.",
+    "title": "Potential reversal of epigenetic age using a diet and lifestyle intervention: a pilot randomized clinical trial",
+    "journal": "Aging (Albany NY)",
+    "year": 2021,
+    "url": "https://doi.org/10.18632/aging.202913",
+    "art": "rct"
+  },
+  {
+    "id": "fahy2019",
+    "authors": "Fahy GM, Brooke RT, Watson JP, et al.",
+    "title": "Reversal of epigenetic aging and immunosenescent trends in humans",
+    "journal": "Aging Cell",
+    "year": 2019,
+    "url": "https://doi.org/10.1111/acel.13028",
+    "art": "intervention"
+  },
+  {
+    "id": "sugden2020",
+    "authors": "Sugden K, Hannon EJ, Arseneault L, et al.",
+    "title": "Patterns of Reliability: Assessing the Reproducibility and Integrity of DNA Methylation Measurement",
+    "journal": "Patterns (N Y)",
+    "year": 2020,
+    "url": "https://doi.org/10.1016/j.patter.2020.100014",
+    "art": "beobachtung"
+  }
+]

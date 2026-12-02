@@ -24,14 +24,16 @@ const articleContentDocument = (slug: string) =>
 
 /**
  * SC-031 (Owner 2026-11-18): der interaktive Artikel „Was ist Epigenetik?" hat einen eigenen
- * Seitenaufbau. Seine Texte liegen je Sprache in `content/articles/was-ist-epigenetik/`, er nennt
- * zwei Quellen und trägt kein Titelbild. Alle übrigen Artikel folgen der gemeinsamen Vorlage.
+ * Seitenaufbau (seit SC-035 Fassung 3 „Lernerlebnis"). Seine Texte liegen je Sprache in
+ * `content/articles/was-ist-epigenetik/`; im Inventar stehen die zwei Fachbände des Manuskripts, die
+ * Seite selbst nennt ihre Studien direkt am Text. Er trägt kein Titelbild. Alle übrigen Artikel
+ * folgen der gemeinsamen Vorlage.
  */
 const INTERACTIVE_ID = 'what_is_epigenetics'
 const templateArticles = articles.filter(({ id }) => id !== INTERACTIVE_ID)
 const interactiveDocument = (slug: string, locale: string) =>
   JSON.parse(readFileSync(`src/content/articles/${slug}/${locale}.json`, 'utf8')) as {
-    chapters: { long: string[] }[]
+    seite: { kapitel: { frage: string; antwort: string }[] }
   }
 
 describe('PT17.1 article inventory and published index contract', () => {
@@ -123,7 +125,7 @@ describe('PT17.1 article inventory and published index contract', () => {
     }
   })
 
-  it('localizes the interactive article in all ten locales (SC-031)', () => {
+  it('localizes the interactive article in all ten locales (SC-031, SC-035)', () => {
     const interactive = articles.find(({ id }) => id === INTERACTIVE_ID)
     expect(interactive?.slug).toBe('was-ist-epigenetik')
     const documents = SUPPORTED_LANGUAGES.map((locale) => {
@@ -131,8 +133,8 @@ describe('PT17.1 article inventory and published index contract', () => {
       expect(metadata?.title?.trim(), `${locale}: title`).toBeTruthy()
       expect(metadata?.excerpt?.trim(), `${locale}: excerpt`).toBeTruthy()
       const body = interactiveDocument('was-ist-epigenetik', locale)
-      expect(body.chapters, `${locale}: eight chapters`).toHaveLength(8)
-      expect(body.chapters.every(({ long }) => long.length > 0)).toBe(true)
+      expect(body.seite.kapitel, `${locale}: eight chapters`).toHaveLength(8)
+      expect(body.seite.kapitel.every(({ antwort }) => antwort.trim().length > 0)).toBe(true)
       return JSON.stringify({ metadata, body })
     })
     expect(new Set(documents).size, 'no exact DE/EN fallback').toBe(SUPPORTED_LANGUAGES.length)

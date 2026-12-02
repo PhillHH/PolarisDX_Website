@@ -86,15 +86,16 @@ export const articleInventory: Article[] = [
   },
   {
     // SC-031 (Owner 2026-11-18): interaktiver Artikel mit eigenem Seitenaufbau
-    // (components/explainer/ExplainerArticle.tsx). Ohne Titelbild: die Zeichnung der Seite
-    // entsteht erst im Browser, ein erfundenes Foto gibt es nicht.
+    // (components/explainer/ExplainerArticle.tsx), seit SC-035 (Owner 2026-12-02) in Fassung 3
+    // „Lernerlebnis" mit eigener Quellenliste (Studien direkt am Text). Ohne Titelbild: die
+    // Zeichnung der Seite entsteht erst im Browser, ein erfundenes Foto gibt es nicht.
     id: 'what_is_epigenetics',
     slug: 'was-ist-epigenetik',
     status: 'PUBLISHED_LAUNCH',
     category: 'Health Article',
     author: 'PolarisDX Team',
-    datePublished: '2026-11-18',
-    readTime: '7 min read',
+    datePublished: '2026-12-02',
+    readTime: '24 min read',
     sources: [
       {
         title:

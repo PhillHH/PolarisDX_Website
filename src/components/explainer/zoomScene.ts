@@ -28,6 +28,10 @@ type SceneOptions = {
 }
 
 const SEQUENCE = 'ATGCCGTACGATCGGATT'
+/** Stellen, an denen in SEQUENCE ein C direkt vor einem G steht. */
+const CPG = [...SEQUENCE].flatMap((letter, index) =>
+  letter === 'C' && SEQUENCE[index + 1] === 'G' ? [index] : [],
+)
 /** Welches Bild zu welchem der sieben Zustände gehört. */
 const SCENE_OF_STATE = [0, 0, 1, 2, 3, 4, 4]
 const TAU = Math.PI * 2
@@ -69,7 +73,7 @@ export function createZoomScene(canvas: HTMLCanvasElement, options: SceneOptions
     align: CanvasTextAlign,
     color: (alpha: number) => string,
   ) => {
-    ctx.font = '500 11px "Inter Variable", Inter, system-ui, sans-serif'
+    ctx.font = '500 13px "Inter Variable", Inter, system-ui, sans-serif'
     ctx.textAlign = align
     ctx.textBaseline = 'middle'
     ctx.fillStyle = color(alpha)
@@ -327,8 +331,10 @@ export function createZoomScene(canvas: HTMLCanvasElement, options: SceneOptions
         ctx.fillStyle = white(letters * (0.3 + 0.7 * Math.abs(sine)))
         ctx.fillText(SEQUENCE[i], x1 + (outward * 26) / zoom, y)
       }
-      if (marks > 0 && i % 3 === 1) {
-        const grown = clamp(marks * 7 - (i - 1) / 3)
+      // Runde 6: Methylgruppen sitzen beim Menschen fast immer an einem C vor einem G (CpG) —
+      // in der gezeigten Folge an den Stellen 5, 9 und 13.
+      if (marks > 0 && CPG.includes(i)) {
+        const grown = clamp(marks * 7 - CPG.indexOf(i) * 2.5)
         if (grown > 0) {
           ctx.save()
           ctx.shadowColor = light(0.95)
@@ -432,7 +438,7 @@ export function createZoomScene(canvas: HTMLCanvasElement, options: SceneOptions
       ctx.font = `500 ${size}px ${face}`
       const room = compact ? width - 40 : radius * 2.6
       const wide = ctx.measureText(caption).width
-      if (wide > room) size = Math.max(11, Math.floor((size * room) / wide))
+      if (wide > room) size = Math.max(12, Math.floor((size * room) / wide))
       ctx.font = `500 ${size}px ${face}`
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
