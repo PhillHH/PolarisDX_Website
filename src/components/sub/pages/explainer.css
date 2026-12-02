@@ -8070,3 +8070,30 @@ html {
 .sc028:has(> .s7) > .sc028-trace {
   display: none;
 }
+
+/* SC-035: Lebensstil-Labor unter 560 px in zwei Spalten, Bildzeichen links. Vier Spalten waren für
+   Kurznamen wie „Beziehungen", „Environnement" oder „Alimentazione" zu schmal (Text lief in den
+   Nachbarknopf). Notfalls trennt der Name, nie ragt er hinaus. */
+@container (max-width: 560px) {
+  .b7-labor-knoepfe {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .b7-labor-knopf {
+    min-height: 48px;
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 8px;
+    gap: 8px;
+    text-align: left;
+  }
+  .b6 .b7-labor-knopf svg.b6-icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+  .b7-labor-knopf .b7-labor-k-kurz {
+    min-width: 0;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+}
