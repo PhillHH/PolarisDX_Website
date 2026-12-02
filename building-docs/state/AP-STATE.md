@@ -10,6 +10,18 @@ kein `work-packages/APxx-STATE.md`).
 
 <!-- AP34 (SC-002, 2026-10-15): Design-AP vor AP28. -->
 
+**Stand 2026-12-02 (SC-035, Preview `0ef616a4179d`, Branch `release/sc035-epigenetik`):** Artikel „Was ist
+Epigenetik?" in Fassung 3 „Lernerlebnis", zehn Sprachen (ersetzt den Aufbau aus SC-031/SC-033). Das Release
+nimmt SC-032 (Polaris-One-Film v2) zurück: Startseite und Medien sind gleich dem Live-Stand `aad6afa`; SC-032
+bleibt auf `perf/hero-film-v3`. Gates: tsc -b, eslint (0 Fehler), prettier (eigene Dateien; rot bleibt
+`public/plrsone/index.html` aus dem Flyer-Commit), Guards, Claims, Vitest unit+component 693/696 (rot nur die
+zwei datumsabhängigen Header-Tests, 1 übersprungen), E2E Artikel 29/29 + Sitemap/Startseite (41 Tests im
+Lauf davor grün), Byte-Budget 851/852 (rot wie zuvor nur `igloo-pro routeJsGzip`), Seitenprüfung auf der
+Preview Handy/Desktop in de/en/cs/fr/it ohne Skriptfehler, Überlauf, offene Marken oder kaputte Sprungmarken.
+Nicht geprüft: echte Geräte, Safari/Firefox, Vorleseprogramm. Offen beim Owner: fachliche Durchsicht der
+Inhalte und der neun maschinellen Übersetzungen (Hinweise der Gegenleser in der Werkstatt:
+`r6/berichte/uebersetzung-offen-*.json`). Details: `SCOPE-CHANGELOG.md` SC-035.
+
 **Stand 2026-11-20 (SC-033, nur Preview):** Artikel „Was ist Epigenetik?" nach dem Owner-Entwurf
 „Geführt": Bausteine führen Schritt für Schritt (`useCoach.ts`, `CoachHost`/`WidgetFrame` in
 `widgetParts.tsx`; je Baustein Handgriffe und `done` aus dem eigenen Zustand), die Bühne läuft von selbst
