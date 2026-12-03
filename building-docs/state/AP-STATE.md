@@ -10,6 +10,13 @@ kein `work-packages/APxx-STATE.md`).
 
 <!-- AP34 (SC-002, 2026-10-15): Design-AP vor AP28. -->
 
+**Stand 2026-12-03 (SC-036, nur Preview `36e075b1a812`, Branch `feat/sc036-epigenetik-ci` auf `release/sc035-epigenetik`):**
+Epigenetik-Artikel im Raster der Website: Bühne (SubStage) mit Zeichnung der Reise ins Innere und Eckdaten,
+Abschnitte mit Kennzeile und großer dünner Überschrift, Spalten mit Linie und Nummer, Lichtlinie an.
+Gates: tsc, eslint, prettier, Farb-Guard, Vitest explainer+articles 16/16, Artikel-/Sitemap-E2E 30/30 (Axe
+390/768/1440), Byte-Budget 851/852 (rot wie zuvor nur `igloo-pro routeJsGzip`); Preview-Prüfung de/en/cs
+Handy/Desktop ohne Fehler und Überlauf. Produktion unverändert `0ef616a4179d`. Details: `SCOPE-CHANGELOG.md` SC-036.
+
 **Stand 2026-12-02 (SC-035, LIVE seit 14:56 UTC und Preview `0ef616a4179d`, Branch `release/sc035-epigenetik`; vorher live `aad6afa64d4d`, Rückweg `./deploy.sh rollback`):** Artikel „Was ist
 Epigenetik?" in Fassung 3 „Lernerlebnis", zehn Sprachen (ersetzt den Aufbau aus SC-031/SC-033). Das Release
 nimmt SC-032 (Polaris-One-Film v2) zurück: Startseite und Medien sind gleich dem Live-Stand `aad6afa`; SC-032
