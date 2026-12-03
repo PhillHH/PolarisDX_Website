@@ -23,28 +23,43 @@ export const Kapitel = ({ nr, t, faden, fuenfLabels, ui, children }: Props) => {
   const labels = t.fuenfLabel3 ? { ...fuenfLabels, [EBENEN[2]]: t.fuenfLabel3 } : fuenfLabels
   const leuchtet = t.faden.map((station) => faden.stationen[station])
   return (
-    <section className="s6-ch s7-ch" id={t.id} data-kapitel={nr} aria-labelledby={`s7-h-${nr}`}>
-      <div className="s6-inner">
-        <p className="s6-k">{fill(ui.kapitelK, { n: nr })}</p>
-        <h2 id={`s7-h-${nr}`}>{t.frage}</h2>
-        {t.faden.length ? (
-          <div className="s6-ort">
-            <Faden t={faden} aktiv={t.faden} />
-            <span>
-              <b>{faden.hier}:</b> {leuchtet.join(' · ')}
-            </span>
+    <section
+      className="s7-ch"
+      id={t.id}
+      data-kapitel={nr}
+      data-sub-section
+      aria-labelledby={`s7-h-${nr}`}
+    >
+      {/* SC-036: Kopf im Raster der Website — Kennzeile, große dünne Frage, Antwort rechts. */}
+      <div className="sc025-inner s7-ch-kopf">
+        <div className="sc025-head">
+          <span className="sc025-kicker">
+            {fill(ui.kapitelK, { n: String(nr).padStart(2, '0') })} · {t.kurz}
+          </span>
+          <h2 id={`s7-h-${nr}`} className="sc025-h2">
+            {t.frage}
+          </h2>
+          <div className="s7-ch-lead">
+            <p>
+              <Text>{t.antwort}</Text>
+            </p>
+            {t.faden.length ? (
+              <div className="s6-ort">
+                <Faden t={faden} aktiv={t.faden} />
+                <span>
+                  <b>{faden.hier}:</b> {leuchtet.join(' · ')}
+                </span>
+              </div>
+            ) : null}
           </div>
-        ) : null}
-        <p className="s6-answer">
-          <Text>{t.antwort}</Text>
-        </p>
+        </div>
       </div>
       {children ? (
         <div className="sc025-dark xp-lab s6-lab" role="group" aria-label={ui.labK}>
-          <div className="s6-inner">{children}</div>
+          <div className="sc025-inner">{children}</div>
         </div>
       ) : null}
-      <div className="s6-inner">
+      <div className="sc025-inner s7-ch-fuss">
         {t.nachher?.map((absatz) => (
           <p key={absatz} className="s7-nachher">
             <Text>{absatz}</Text>
@@ -57,7 +72,7 @@ export const Kapitel = ({ nr, t, faden, fuenfLabels, ui, children }: Props) => {
           </>
         ) : null}
         {t.ueberleitung ? <p className="s7-weiter">{t.ueberleitung}</p> : null}
-        <a className="s6-up" href="#inhalt">
+        <a className="s6-up" href="#inhalt-liste">
           <span aria-hidden="true">↑</span> {ui.toToc}
         </a>
       </div>

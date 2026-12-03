@@ -379,6 +379,12 @@
       "motionOff": "Zatrzymaj animację",
       "motionOn": "Odtwórz animację",
       "woerterFach": "Termin fachowy"
+    },
+    "hero": {
+      "kapitel": "rozdziałów",
+      "woerter": "wyjaśnionych pojęć",
+      "studien": "badań w tekście",
+      "minuten": "minut czytania"
     }
   },
   "haken": {

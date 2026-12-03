@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { ArrowDown, ArrowRight } from 'lucide-react'
 import { SEOHead, createArticleSchema, createBreadcrumbSchema } from '../seo'
 import PageTransition from '../ui/PageTransition'
 import SubPage from '../sub/SubPage'
-import { StageCrumbs } from '../sub/SubStage'
+import SubStage from '../sub/SubStage'
 import type { SubSheet } from '../sub/styles'
 import explainerCss from '../sub/pages/explainer.css?url'
 import { Icon, type FrameUi, type IconName } from './frame'
@@ -20,6 +21,8 @@ import { Faden, type FadenTexte } from './faden'
 import type { Ebene } from './fuenf'
 import { Text } from './text'
 import { ZoomReise } from './zoomreise'
+import { HeroBild } from './heroBild'
+import { LISTE } from './quellen'
 import type { ZoomLabels } from './zoomScene'
 import { Kapitel } from './s3/kapitel'
 import { EXPONATE } from './s3/exponate'
@@ -135,6 +138,7 @@ const ExplainerArticle = ({ contentByLocale }: { contentByLocale: ExplainerConte
   const url = `/articles/${article.slug}`
   const lesezeit = { lesen: EXPLAINER_READ_MINUTES, gesamt: EXPLAINER_READ_MINUTES }
   const sprache = normalizeLanguage(i18n.resolvedLanguage)
+  const category = t(`common:category.${article.category}`, article.category)
 
   return (
     <PageTransition>
@@ -174,29 +178,32 @@ const ExplainerArticle = ({ contentByLocale }: { contentByLocale: ExplainerConte
           woerter={woerter}
         >
           <article className="xp s6 s7" data-article-template={article.slug}>
-            {/* ------------------------------------------------------------ Kopf */}
-            <div className="s6-top is-first" id="inhalt">
-              <div className="s6-inner">
-                {/* Pfad aus SubStage (wie im SC-031-Aufbau): So bleiben Rahmen und Bühne der
-                    Unterseiten ein Chunk — sonst trennt Rollup sie und jede Unterseite lädt mehr. */}
-                <StageCrumbs
-                  variant="light"
-                  className="s6-crumbs"
-                  items={[
-                    { label: crumbHome, href: '/' },
-                    { label: crumbArticles, href: '/articles' },
-                    { label: title },
-                  ]}
-                />
-                <h1>{title}</h1>
-                <p className="s7-leit">{seite.leitgedanke}</p>
-                <div className="s6-quick s7-kurz">
-                  <b>{seite.kurzK}</b>
-                  <p>{seite.kurz}</p>
-                </div>
-                <Einstieg haken={haken} />
+            {/* ------------------------------------------------------------ Bühne (SC-036) */}
+            <SubStage
+              titleId="xp-h1"
+              breadcrumbs={[
+                { label: crumbHome, href: '/' },
+                { label: crumbArticles, href: '/articles' },
+                { label: title },
+              ]}
+              eyebrow={`${category} · ${t('articles:detail.longread', 'Long-Read')}`}
+              title={title}
+              lead={<p>{seite.leitgedanke}</p>}
+              actions={
+                <>
+                  <a href={`#${seite.kapitel[0].id}`} className="sc025-button">
+                    {seite.reise.k}
+                    <ArrowDown aria-hidden="true" />
+                  </a>
+                  <a href="#inhalt-liste" className="sc025-underlink">
+                    <span>{seite.inhaltK}</span>
+                    <ArrowRight aria-hidden="true" />
+                  </a>
+                </>
+              }
+              note={
                 <p
-                  className="sc028-mag-meta s7-meta"
+                  className="sc028-mag-meta"
                   aria-label={t('articles:detail.vc_date_label', 'Veröffentlicht')}
                 >
                   <span>{article.author}</span>
@@ -209,56 +216,102 @@ const ExplainerArticle = ({ contentByLocale }: { contentByLocale: ExplainerConte
                     {t('articles:detail.read_time', { minutes: EXPLAINER_READ_MINUTES })}
                   </span>
                 </p>
-                {/* Vertrauenszeile; die Zeile mit der Lesezeit ersetzt die Meta-Zeile der Artikelvorlage darüber. */}
-                <ul className="s6-meta s7-vertrauen">
-                  {seite.vertrauen
-                    .filter((zeile) => !zeile.includes('{{lesen}}'))
-                    .map((zeile) => (
-                      <li key={zeile}>{fill(zeile, lesezeit)}</li>
-                    ))}
-                </ul>
-                <nav className="s6-toc" aria-labelledby="s7-toc-k">
-                  <h2 id="s7-toc-k">{seite.inhaltK}</h2>
-                  <p>{seite.inhaltLead}</p>
-                  <ol>
-                    {[...seite.kapitel, seite.schluss].map((kapitel) => (
-                      <li key={kapitel.id}>
-                        <a href={`#${kapitel.id}`} aria-label={kapitel.frage}>
-                          <span className="s7-toc-lang">{kapitel.frage}</span>
-                          <span className="s7-toc-kurz" aria-hidden="true">
-                            {kapitel.kurz}
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
-                <section className="s7-lesen" aria-labelledby="s7-lesen-k">
-                  <h2 id="s7-lesen-k">{seite.lesenK}</h2>
-                  <div className="s7-lesen-g">
-                    {seite.lesen.map((block, index) => (
-                      <div key={block.k}>
-                        <h3>{block.k}</h3>
-                        {block.zeilen.map((zeile) => (
-                          <p key={zeile}>
-                            <Text>{zeile}</Text>
-                          </p>
-                        ))}
-                        {index === 0 ? (
-                          <BewegungSchalter off={seite.ui.motionOff} on={seite.ui.motionOn} />
-                        ) : null}
-                        {index === 1 ? (
-                          <p className="s7-stufen">
-                            <StufeMarke stufe="belegt" /> <StufeMarke stufe="hinweise" />{' '}
-                            <StufeMarke stufe="forschung" />
-                          </p>
-                        ) : null}
-                      </div>
-                    ))}
-                  </div>
-                </section>
+              }
+              facts={[
+                { label: seite.hero.kapitel, value: String(seite.kapitel.length + 1) },
+                { label: seite.hero.woerter, value: String(Object.keys(woerter).length) },
+                { label: seite.hero.studien, value: String(LISTE.length) },
+                { label: seite.hero.minuten, value: String(EXPLAINER_READ_MINUTES) },
+              ]}
+              factsLabel={seite.ui.fuenfK}
+              aside={<HeroBild labels={canvas} />}
+              data={{ 'data-explainer-hero': true }}
+            />
+
+            {/* ------------------------------------------------------------ Kurz gesagt + Einstieg */}
+            <section
+              className="sc025-s s7-s s7-intro"
+              id="inhalt"
+              data-sub-section
+              aria-labelledby="s7-kurz-k"
+            >
+              <div className="sc025-inner s7-intro-g">
+                <div>
+                  <h2 id="s7-kurz-k" className="sc025-kicker">
+                    {seite.kurzK}
+                  </h2>
+                  <p className="sc025-mid s7-kurz">{seite.kurz}</p>
+                  {/* Vertrauenszeile; die Lesezeit steht schon in der Bühne. */}
+                  <ul className="s7-vertrauen">
+                    {seite.vertrauen
+                      .filter((zeile) => !zeile.includes('{{lesen}}'))
+                      .map((zeile) => (
+                        <li key={zeile}>{fill(zeile, lesezeit)}</li>
+                      ))}
+                  </ul>
+                </div>
+                <Einstieg haken={haken} />
               </div>
-            </div>
+            </section>
+
+            {/* ------------------------------------------------------------ Inhalt + Lesehilfe */}
+            <section
+              className="sc025-s sc025-tint s7-s"
+              id="inhalt-liste"
+              data-sub-section
+              aria-labelledby="s7-toc-k"
+            >
+              <div className="sc025-inner">
+                <div className="sc025-head">
+                  <span className="sc025-kicker">{seite.inhaltK}</span>
+                  <h2 id="s7-toc-k" className="sc025-h2">
+                    {seite.inhaltLead}
+                  </h2>
+                </div>
+                <ol className="s7-toc-g">
+                  {[...seite.kapitel, seite.schluss].map((kapitel, index) => (
+                    <li key={kapitel.id}>
+                      <a href={`#${kapitel.id}`} aria-label={kapitel.frage}>
+                        <span className="sc028-n" aria-hidden="true">
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <span className="s7-toc-lang">{kapitel.frage}</span>
+                        <span className="s7-toc-kurz" aria-hidden="true">
+                          {kapitel.kurz}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+                <h2 id="s7-lesen-k" className="sc025-mid s7-lesen-k">
+                  {seite.lesenK}
+                </h2>
+                <div className="sc025-cols3 s7-lesen-g">
+                  {seite.lesen.map((block, index) => (
+                    <div key={block.k}>
+                      <span className="sc028-n" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <h3>{block.k}</h3>
+                      {block.zeilen.map((zeile) => (
+                        <p key={zeile} className="sc025-text">
+                          <Text>{zeile}</Text>
+                        </p>
+                      ))}
+                      {index === 0 ? (
+                        <BewegungSchalter off={seite.ui.motionOff} on={seite.ui.motionOn} />
+                      ) : null}
+                      {index === 1 ? (
+                        <p className="s7-stufen">
+                          <StufeMarke stufe="belegt" /> <StufeMarke stufe="hinweise" />{' '}
+                          <StufeMarke stufe="forschung" />
+                        </p>
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
 
             {/* ------------------------------------------------------------ Kapitel 1: Reise */}
             <Kapitel
@@ -303,53 +356,88 @@ const ExplainerArticle = ({ contentByLocale }: { contentByLocale: ExplainerConte
             })}
 
             {/* ------------------------------------------------------------ Kapitel 9: Schluss */}
-            <section className="s6-end s7-schluss" id={seite.schluss.id} aria-labelledby="s7-end-k">
-              <div className="s6-inner">
-                <p className="s6-k">{fill(seite.ui.kapitelK, { n: 9 })}</p>
-                <h2 id="s7-end-k">{seite.schluss.frage}</h2>
-                <h3>{seite.schluss.dreiK}</h3>
-                <ol className="s7-drei">
-                  {seite.schluss.drei.map((satz) => (
+            <section
+              className="s7-ch s7-schluss"
+              id={seite.schluss.id}
+              data-sub-section
+              aria-labelledby="s7-end-k"
+            >
+              <div className="sc025-inner s7-ch-kopf">
+                <div className="sc025-head">
+                  <span className="sc025-kicker">
+                    {fill(seite.ui.kapitelK, { n: '09' })} · {seite.schluss.kurz}
+                  </span>
+                  <h2 id="s7-end-k" className="sc025-h2">
+                    {seite.schluss.frage}
+                  </h2>
+                </div>
+                <h3 className="s7-k3">{seite.schluss.dreiK}</h3>
+                <ol className="sc025-cols3 s7-drei">
+                  {seite.schluss.drei.map((satz, index) => (
                     <li key={satz}>
-                      <Text>{satz}</Text>
+                      <span className="sc028-n" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <p>
+                        <Text>{satz}</Text>
+                      </p>
                     </li>
                   ))}
                 </ol>
-                <div className="s7-leit-ende">
-                  <b>{seite.schluss.leitK}</b>
-                  <p>{seite.leitgedanke}</p>
+                <div className="s7-faden-gross">
+                  <Faden t={fadenTexte} gross />
                 </div>
-                <Faden t={fadenTexte} gross />
-                <h3>{seite.schluss.schrittK}</h3>
-                <p>{seite.schluss.schrittLead}</p>
-                <ol className="s7-schritte">
-                  {seite.schluss.schritte.map((schritt) => (
+              </div>
+              <div className="sc025-dark s7-leit-band">
+                <div className="sc025-inner">
+                  <span className="sc025-kicker">{seite.schluss.leitK}</span>
+                  <p className="s7-leit-gross">{seite.leitgedanke}</p>
+                </div>
+              </div>
+              <div className="sc025-inner s7-schritte-s">
+                <h3 className="s7-k3">{seite.schluss.schrittK}</h3>
+                <p className="sc025-text s7-schritte-lead">{seite.schluss.schrittLead}</p>
+                <ol className="sc028-cols s7-schritte">
+                  {seite.schluss.schritte.map((schritt, index) => (
                     <li key={schritt.titel}>
-                      <b>{schritt.titel}</b>
-                      <span>
+                      <span className="sc028-n" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <h4>{schritt.titel}</h4>
+                      <p className="sc025-text">
                         <Text>{schritt.text}</Text>
-                      </span>
-                      <span className="s7-start">
+                      </p>
+                      <p className="s7-start">
                         <Text>{schritt.start}</Text>
-                      </span>
+                      </p>
                     </li>
                   ))}
                 </ol>
               </div>
             </section>
 
-            <section className="s6-next" id="weiter" aria-labelledby="s7-wege-k">
-              <div className="s6-inner">
-                <h2 id="s7-wege-k">{seite.schluss.wegeK}</h2>
-                <div className="s6-next-g">
+            <section
+              className="sc025-s s7-s s7-wege"
+              id="weiter"
+              data-sub-section
+              aria-labelledby="s7-wege-k"
+            >
+              <div className="sc025-inner">
+                <div className="sc025-head">
+                  <h2 id="s7-wege-k" className="sc025-h2">
+                    {seite.schluss.wegeK}
+                  </h2>
+                </div>
+                <div className="sc028-cols s7-wege-g">
                   {seite.schluss.wege.map((weg) => (
                     <div key={weg.k}>
                       <h3>{weg.k}</h3>
-                      <p>
+                      <p className="sc025-text">
                         <Text>{weg.text}</Text>
                       </p>
-                      <Link to={weg.href}>
-                        {weg.link} <span aria-hidden="true">→</span>
+                      <Link to={weg.href} className="sc025-underlink">
+                        <span>{weg.link}</span>
+                        <ArrowRight aria-hidden="true" />
                       </Link>
                     </div>
                   ))}
@@ -357,10 +445,19 @@ const ExplainerArticle = ({ contentByLocale }: { contentByLocale: ExplainerConte
               </div>
             </section>
 
-            <section className="s6-src s7-woerter" id="woerter" aria-labelledby="s7-woerter-k">
-              <div className="s6-inner">
-                <h2 id="s7-woerter-k">{seite.schluss.woerterK}</h2>
-                <p>{seite.schluss.woerterLead}</p>
+            <section
+              className="sc025-s sc025-tint s7-s s7-woerter"
+              id="woerter"
+              data-sub-section
+              aria-labelledby="s7-woerter-k"
+            >
+              <div className="sc025-inner">
+                <div className="sc025-head">
+                  <h2 id="s7-woerter-k" className="sc025-h2">
+                    {seite.schluss.woerterK}
+                  </h2>
+                  <p>{seite.schluss.woerterLead}</p>
+                </div>
                 <dl>
                   {Object.entries(woerter)
                     .sort((a, b) => a[1].word.localeCompare(b[1].word, sprache))
@@ -381,21 +478,32 @@ const ExplainerArticle = ({ contentByLocale }: { contentByLocale: ExplainerConte
               </div>
             </section>
 
-            <section className="s6-src" id="quellen" aria-labelledby="s7-src-k">
-              <div className="s6-inner">
-                <h2 id="s7-src-k">{seite.schluss.quellenK}</h2>
-                <p>{seite.schluss.quellenLead}</p>
+            <section
+              className="sc025-s s7-s s7-quellen"
+              id="quellen"
+              data-sub-section
+              aria-labelledby="s7-src-k"
+            >
+              <div className="sc025-inner">
+                <div className="sc025-head">
+                  <h2 id="s7-src-k" className="sc025-h2">
+                    {seite.schluss.quellenK}
+                  </h2>
+                  <p>{seite.schluss.quellenLead}</p>
+                </div>
                 <Quellenliste />
-                <h2>{seite.schluss.hinweiseK}</h2>
+                <h3 className="s7-k3">{seite.schluss.hinweiseK}</h3>
                 {seite.schluss.hinweise.map((hinweis) => (
-                  <p key={hinweis}>{hinweis}</p>
+                  <p key={hinweis} className="sc025-text">
+                    {hinweis}
+                  </p>
                 ))}
               </div>
             </section>
 
             {/* Verweise und Schlussaufforderung wie die Artikelvorlage. */}
-            <section className="xp-src">
-              <div className="s6-inner">
+            <section className="xp-src" data-sub-section>
+              <div className="sc025-inner">
                 {relatedServices.length > 0 || epigeneticsRoute ? (
                   <div className="xp-blk">
                     <h2>{t('articles:detail.related_services', 'Passende Diagnostik')}</h2>

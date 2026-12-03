@@ -966,26 +966,19 @@ html {
   width: min(100% - 32px, 900px);
   margin-inline: auto;
 }
-.s6 h1 {
-  margin-top: 10px;
-  font-size: clamp(34px, 6vw, 56px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
-}
-.s6 h2:where(:not(.xp-src *)) {
-  font-size: clamp(24px, 3.6vw, 34px);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-}
-/* SC-035: nicht im Verweis-Bereich der Artikelvorlage (.xp-src: Karten und Schaltfläche der Website). */
-.s6 a:where(:not(.xp-src *)) {
+/* SC-035/036: nur Links im Fließtext; Bühne, Schaltflächen, Verweis-Bereich und Raster-Links der Website behalten ihren Stil. */
+.s6
+  a:where(
+    :not(.xp-src *, .sc028-stage *, .sc025-button, .sc025-underlink, .s7-toc-g a, .s7-haken a)
+  ) {
   color: #15589a;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.s6 a:where(:not(.xp-src *)):hover {
+.s6
+  a:where(
+    :not(.xp-src *, .sc028-stage *, .sc025-button, .sc025-underlink, .s7-toc-g a, .s7-haken a)
+  ):hover {
   color: #083358;
 }
 .s6 :focus-visible {
@@ -8065,12 +8058,6 @@ html {
   margin-top: 6px;
 }
 
-/* SC-035: Diese Seite führt mit dem roten Faden und den Kapitelmarken; die Lichtlinie der Unterseiten
-   (SubTrace) hätte ohne Bühne keinen Rand, in dem sie laufen kann, und kreuzte den Text. */
-.sc028:has(> .s7) > .sc028-trace {
-  display: none;
-}
-
 /* SC-035: Lebensstil-Labor unter 560 px in zwei Spalten, Bildzeichen links. Vier Spalten waren für
    Kurznamen wie „Beziehungen", „Environnement" oder „Alimentazione" zu schmal (Text lief in den
    Nachbarknopf). Notfalls trennt der Name, nie ragt er hinaus. */
@@ -8095,5 +8082,376 @@ html {
     min-width: 0;
     hyphens: auto;
     overflow-wrap: anywhere;
+  }
+}
+
+/* ===================================================================================================
+   SC-036 (Owner 2026-12-03: „keine sinnvolle Hero", „passt sich nicht genug in die CI ein"):
+   Seitenaufbau im Raster der Website — Bühne (SubStage) mit Bild, Abschnitte mit Kennzeile und großer
+   dünner Überschrift, Spalten mit Linie und Nummer, Lichtlinie durch die Seite. Die Exponate bleiben.
+   =================================================================================================== */
+.s7-hero-bild {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 540px;
+}
+.s7-hero-bild canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 900px) {
+  .s7-hero-bild {
+    max-width: 460px;
+    aspect-ratio: 4 / 3;
+    margin-inline: auto;
+  }
+}
+.s7 .sc028-stage .sc025-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Abschnitte */
+.s7 .s7-s {
+  padding-block: clamp(72px, 10vw, 136px);
+}
+.s7-intro-g {
+  display: grid;
+  align-items: start;
+  gap: clamp(36px, 6vw, 96px);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+}
+.s7 .s7-intro .sc025-kicker {
+  font-size: 11px;
+}
+.s7 p.s7-kurz {
+  max-width: 24em;
+  margin-top: 24px;
+  color: #083358;
+}
+.s7 .s7-vertrauen {
+  display: grid;
+  margin-top: 28px;
+  padding: 0;
+  color: #5e6a78;
+  font-size: 14px;
+  gap: 4px;
+  list-style: none;
+}
+.s7 .s7-haken {
+  margin-top: 0;
+  padding-top: 18px;
+  border-top: 1px solid #9fb6cc;
+}
+.s7 .s7-haken h2 {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.s7 .s7-haken p {
+  margin-top: 6px;
+  color: #5e6a78;
+  font-size: 15.5px;
+}
+.s7 .s7-haken ul {
+  display: grid;
+  margin-top: 18px;
+  gap: 8px;
+}
+.s7 .s7-haken a {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  padding: 0 16px;
+  border: 1px solid #9fb6cc;
+  border-radius: 0;
+  background: #fff;
+  color: #083358;
+  font-size: 16px;
+  font-weight: 400;
+  gap: 12px;
+  text-decoration: none;
+}
+.s7 .s7-haken a:hover,
+.s7 .s7-haken a:focus-visible {
+  border-color: #1b67b1;
+  background: #e8eef5;
+}
+
+/* Inhalt: Spalten mit Linie und Nummer */
+.s7 .s7-toc-g {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 0 48px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+}
+.s7 .s7-toc-g li {
+  border-top: 1px solid #9fb6cc;
+}
+.s7 .s7-toc-g a {
+  display: block;
+  min-height: 44px;
+  padding: 18px 0 30px;
+  color: #083358;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.s7 .s7-toc-g a:hover .s7-toc-lang,
+.s7 .s7-toc-g a:hover .s7-toc-kurz {
+  color: #1b67b1;
+}
+.s7 .s7-toc-g .sc028-n {
+  margin-bottom: 10px;
+}
+.s7 .s7-toc-kurz {
+  display: none;
+}
+.s7 .s7-lesen-k {
+  margin: clamp(64px, 8vw, 112px) 0 clamp(28px, 4vw, 44px);
+  color: #083358;
+}
+.s7 .s7-lesen-g p {
+  margin-top: 8px;
+}
+.s7 .s7-lesen-g .s7-motion {
+  margin-top: 16px;
+  border-color: #9fb6cc;
+  color: #083358;
+}
+.s7 .s7-stufen {
+  display: flex;
+  margin-top: 14px;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Kapitel */
+.s7 .s7-ch-kopf {
+  padding-top: clamp(88px, 11vw, 152px);
+}
+.s7 .s7-ch-kopf .sc025-head {
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+.s7 .s7-ch-lead {
+  max-width: 46ch;
+  justify-self: end;
+}
+.s7 .s7-ch-lead > p {
+  color: #083358;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.s7 .s7-ch-lead .s6-ort {
+  margin-top: 20px;
+}
+.s7 .s6-lab {
+  padding-block: clamp(44px, 6vw, 80px);
+}
+.s7 .s7-ch-fuss {
+  padding-top: clamp(32px, 4vw, 56px);
+}
+.s7 .s7-nachher {
+  max-width: 44em;
+  color: #083358;
+}
+.s7 h3.s7-fuenf-k {
+  display: flex;
+  align-items: center;
+  margin-top: clamp(40px, 5vw, 64px);
+  color: #1b67b1;
+  font-size: 11px;
+  font-weight: 500;
+  gap: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.s7 h3.s7-fuenf-k::before {
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  content: '';
+}
+.s7 .s6-five {
+  margin-top: 18px;
+  border: 0;
+  background: none;
+}
+.s7 .s6-five > div,
+.s7 .s6-five > div + div {
+  padding: 16px 0;
+  border-top: 1px solid #9fb6cc;
+  grid-template-columns: minmax(200px, 28%) minmax(0, 1fr);
+}
+.s7 .s6-five > .is-wissenschaft {
+  background: none;
+}
+.s7 .s6-five dt {
+  font-weight: 500;
+}
+.s7 .s7-weiter {
+  max-width: 30em;
+  margin-top: clamp(40px, 5vw, 64px);
+  color: #083358;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.s7 .s6-up {
+  margin-top: 24px;
+  color: #15589a;
+  font-size: 14.5px;
+}
+
+/* Schluss */
+.s7 .s7-k3 {
+  margin: clamp(44px, 6vw, 72px) 0 24px;
+  color: #083358;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.s7 .s7-ch-kopf .sc025-head + .s7-k3 {
+  margin-top: 0;
+}
+.s7 ol.s7-drei {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+  gap: 48px;
+  list-style: none;
+}
+.s7 .s7-drei p {
+  color: #083358;
+  font-size: 19px;
+  line-height: 1.45;
+}
+.s7 .s7-faden-gross {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+.s7 .s7-leit-band {
+  margin-top: clamp(64px, 8vw, 112px);
+  padding-block: clamp(72px, 10vw, 136px);
+}
+.s7 .s7-leit-gross {
+  max-width: 21em;
+  margin-top: 24px;
+  color: #fff;
+  font-size: clamp(28px, 3.8vw, 50px);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.s7 .s7-schritte-s {
+  padding-bottom: clamp(16px, 3vw, 32px);
+}
+.s7 .s7-schritte-s .s7-k3 {
+  margin-top: clamp(72px, 9vw, 120px);
+  margin-bottom: 8px;
+}
+.s7 .s7-schritte-lead {
+  max-width: 60ch;
+  margin-bottom: 32px;
+}
+.s7 ol.s7-schritte {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 40px 48px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+}
+.s7 .s7-schritte li {
+  display: block;
+  padding: 18px 0 0;
+  border: 0;
+  border-top: 1px solid #9fb6cc;
+  background: none;
+}
+.s7 .s7-schritte h4 {
+  margin-bottom: 8px;
+  color: #083358;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.s7 .s7-schritte .s7-start {
+  margin-top: 10px;
+  color: #15589a;
+  font-size: 14.5px;
+}
+.s7 .s7-wege-g {
+  display: grid;
+  gap: 40px 48px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.s7 .s7-wege-g h3 {
+  margin-bottom: 10px;
+  color: #083358;
+  font-size: 22px;
+  font-weight: 400;
+}
+.s7 .s7-wege-g .sc025-underlink {
+  margin-top: 14px;
+  color: #083358;
+}
+.s7 .s7-woerter dl {
+  margin-top: 0;
+}
+.s7 .s7-woerter dt {
+  font-weight: 500;
+}
+.s7 .s7-quellen .s7-k3 {
+  margin-top: clamp(48px, 6vw, 72px);
+}
+.s7 .s7-quellen .sc025-text + .sc025-text {
+  margin-top: 6px;
+}
+.s7 .xp-src {
+  padding-top: clamp(24px, 4vw, 48px);
+}
+
+@media (max-width: 900px) {
+  .s7-intro-g,
+  .s7 .s7-wege-g {
+    grid-template-columns: 1fr;
+  }
+  .s7 .s7-toc-g,
+  .s7 ol.s7-schritte {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .s7 .s7-ch-lead {
+    justify-self: start;
+  }
+}
+@media (max-width: 640px) {
+  .s7 .s7-toc-g {
+    gap: 0 16px;
+  }
+  .s7 .s7-toc-g a {
+    padding-bottom: 20px;
+    font-size: 17px;
+  }
+  .s7 .s7-toc-lang {
+    display: none;
+  }
+  .s7 .s7-toc-kurz {
+    display: block;
+  }
+  .s7 ol.s7-schritte {
+    grid-template-columns: 1fr;
+  }
+  .s7 .s6-five > div,
+  .s7 .s6-five > div + div {
+    grid-template-columns: 1fr;
   }
 }

@@ -48,6 +48,8 @@ export type SeiteTexte = {
   inhaltLead: string
   lesenK: string
   lesen: Array<{ k: string; zeilen: string[] }>
+  /** SC-036: Beschriftungen der Eckdaten unter der Bühne (Werte kommen aus den Daten). */
+  hero: { kapitel: string; woerter: string; studien: string; minuten: string }
   /** Kapitel 1 bis 8 (Index 0 = Kapitel 1). Kapitel 9 ist `schluss`. */
   kapitel: KapitelTexte[]
   /** „Die Reise ins Innere" (Kapitel 1). */

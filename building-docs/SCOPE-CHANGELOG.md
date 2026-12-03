@@ -122,6 +122,20 @@ Widersprechen sich zwei kanonische Quellen und ist kein `ACCEPTED`-Change vorhan
 
 ## 6. Änderungshistorie
 
+### SC-036 — Artikel „Was ist Epigenetik?" im Raster der Website: Bühne, Abschnitte, Lichtlinie
+
+- **Datum:** 2026-12-03
+- **Status:** ACCEPTED (Owner-Auftrag); Ausrollen über die Preview, live nur auf Owner-Go
+- **Betroffene IDs:** SC-035 (Artikel Fassung 3), SC-028 (Unterseiten im Stil der Startseite), AP17, AP24, AP25, AP27
+- **Vorheriger Zustand:** SC-035 begann weiß mit Pfad, fetter Überschrift und Kästen in einer schmalen Mittelspalte; Kapitelköpfe klein und fett; keine Bühne, keine Lichtlinie.
+- **Neuer Zustand:** Kopf ist die Bühne der Unterseiten (`SubStage`): Pfad, Kennzeile (Kategorie · Long-Read), große dünne H1, Leitgedanke, Schaltfläche „Die Reise ins Innere" und Link „Inhalt", Artikeldaten, rechts die Zeichnung der Reise ins Innere als langsame Schleife (Körper bis Klebezettel, Zier, steht bei „Bewegung reduzieren"), darunter Eckdaten an der Lichtlinie (Kapitel, erklärte Wörter, Studien am Text, Minuten Lesezeit — Werte aus den Daten). Danach im Raster der Website: „Kurz gesagt" groß und dünn mit frühem Einstieg rechts; Inhalt als Spalten mit Linie und Nummer 01–09; Lesehilfe als drei Spalten; jedes Kapitel mit Kennzeile „Kapitel 0n · Stichwort", großer dünner Frage und Antwort rechts; „Auf einen Blick" als Zeilen mit Linie; Schluss mit drei Spalten, rotem Faden, Leitgedanke auf dunklem Band, Schritte und Wege als Spalten; Wörter und Quellen als eigene Abschnitte. Lichtlinie der Unterseiten wieder an. Exponate unverändert.
+- **Begründung:** Owner wörtlich am 03.12.2026 zur Live-Seite: „okay, aber keine sinnvolle Hero und so", dann „Das passt sich nicht genug in die CI ein".
+- **Bestätigende menschliche Entscheidung:** Projekt-Owner, 2026-12-03, Werkstatt-Sitzung. Live erst nach Prüfung der Preview auf Owner-Wort.
+- **Auswirkung auf Scope:** Nur dieser Artikel. Neue Texte: vier Beschriftungen der Eckdaten (`seite.hero`) in zehn Sprachen; sonst vorhandene, übersetzte Texte (Kategorie und „Long-Read" aus der Artikelvorlage).
+- **Auswirkung auf Abhängigkeiten:** Keine neue Bibliothek, keine Bilddatei, keine neuen Farb-Tokens. Neu `src/components/explainer/heroBild.tsx` (nutzt `zoomScene.ts`). Seiten-CSS: fette `h1`/`h2`-Regeln der Fassung 3 entfernt, Link-Regel schließt Bühne, Schaltflächen und Raster-Links aus.
+- **Auswirkung auf Gates:** tsc, eslint, prettier, Farb-Guard grün; Vitest explainer+articles 16/16; Artikel-/Sitemap-E2E 30/30 (inkl. Axe 390/768/1440); Byte-Budget 851/852 (rot wie zuvor nur `igloo-pro routeJsGzip`).
+- **Aktualisierte kanonische Dokumente:** `building-docs/state/AP-STATE.md`.
+
 ### SC-035 — Artikel „Was ist Epigenetik?" in Fassung 3 „Lernerlebnis", zehn Sprachen
 
 - **Datum:** 2026-12-02

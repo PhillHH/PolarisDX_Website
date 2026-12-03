@@ -379,6 +379,12 @@
       "motionOff": "Animatie pauzeren",
       "motionOn": "Animatie afspelen",
       "woerterFach": "Vakterm"
+    },
+    "hero": {
+      "kapitel": "hoofdstukken",
+      "woerter": "woorden uitgelegd",
+      "studien": "studies in de tekst",
+      "minuten": "minuten leestijd"
     }
   },
   "haken": {

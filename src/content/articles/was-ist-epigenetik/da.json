@@ -379,6 +379,12 @@
       "motionOff": "Stop bevægelsen",
       "motionOn": "Afspil bevægelsen",
       "woerterFach": "Fagord"
+    },
+    "hero": {
+      "kapitel": "kapitler",
+      "woerter": "ord forklaret",
+      "studien": "studier i teksten",
+      "minuten": "minutters læsning"
     }
   },
   "haken": {

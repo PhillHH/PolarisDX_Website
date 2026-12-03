@@ -379,6 +379,12 @@
       "motionOff": "Bewegung anhalten",
       "motionOn": "Bewegung abspielen",
       "woerterFach": "Fachwort"
+    },
+    "hero": {
+      "kapitel": "Kapitel",
+      "woerter": "Wörter erklärt",
+      "studien": "Studien am Text",
+      "minuten": "Minuten Lesezeit"
     }
   },
   "haken": {

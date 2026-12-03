@@ -379,6 +379,12 @@
       "motionOff": "Parar a animação",
       "motionOn": "Reproduzir a animação",
       "woerterFach": "Termo técnico"
+    },
+    "hero": {
+      "kapitel": "capítulos",
+      "woerter": "palavras explicadas",
+      "studien": "estudos citados no texto",
+      "minuten": "minutos de leitura"
     }
   },
   "haken": {

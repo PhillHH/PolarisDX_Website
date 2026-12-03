@@ -379,6 +379,12 @@
       "motionOff": "Pause animation",
       "motionOn": "Play animation",
       "woerterFach": "Technical term"
+    },
+    "hero": {
+      "kapitel": "chapters",
+      "woerter": "words explained",
+      "studien": "studies cited in the text",
+      "minuten": "minutes to read"
     }
   },
   "haken": {
