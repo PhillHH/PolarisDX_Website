@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Espray sublingual de Vitamina D3+K2 para consultas",
-    "description": "Espray sublingual de Vitamina D3+K2, 2.000 UI con biodisponibilidad duplicada (Tiny). Vegano, Made in Germany, mediante su consulta."
+    "description": "Espray sublingual de Vitamina D3+K2, 1.000 UI con biodisponibilidad duplicada (Tiny). Vegano, Made in Germany, mediante su consulta."
   },
   "hero": {
     "breadcrumb_home": "PolarisDX",
@@ -9,7 +9,7 @@
     "breadcrumb_current": "Espray de Vitamina D3+K2",
     "caption": "Complemento alimenticio para su consulta",
     "title": "Espray sublingual de Vitamina D3+K2",
-    "subtitle": "2.000 UI por pulverización: biodisponibilidad duplicada gracias a la tecnología Tiny. En exclusiva a través del canal de distribución médica.",
+    "subtitle": "1.000 UI por pulverización: biodisponibilidad duplicada gracias a la tecnología Tiny. En exclusiva a través del canal de distribución médica.",
     "cta": "Pedir ahora",
     "download": "Descargar el folleto del producto (EN)"
   },
@@ -20,7 +20,7 @@
   },
   "usp": {
     "title": "Biodisponibilidad duplicada gracias a la tecnología Tiny",
-    "text": "Nuestro espray sublingual utiliza la innovadora tecnología Tiny para lograr una biodisponibilidad duplicada frente a los preparados convencionales: por ello, 2.000 UI por pulverización, absorbidas de forma eficaz a través de la mucosa oral.",
+    "text": "Nuestro espray sublingual utiliza la innovadora tecnología Tiny para lograr una biodisponibilidad duplicada frente a los preparados convencionales: 1.000 UI por pulverización, absorbidas de forma eficaz a través de la mucosa oral.",
     "dosing_label": "Recomendación de consumo",
     "dosing_text": "1 pulverización al día según la indicación del fabricante.",
     "dosing_note": "Una dosis superior debe consultarse individualmente con usted como médico responsable del tratamiento."
@@ -28,7 +28,7 @@
   "product": {
     "title": "Resumen del producto",
     "composition_label": "Composición por pulverización",
-    "composition_value": "50 µg de Vitamina D3 (2.000 UI) + 15 µg de Vitamina K2 (MK-7)",
+    "composition_value": "25 µg de Vitamina D3 (1.000 UI) + 15 µg de Vitamina K2 (MK-7)",
     "form_label": "Forma de administración",
     "form_value": "Espray sublingual, sabor a naranja",
     "dosing_label": "Recomendación de consumo",
@@ -77,6 +77,11 @@
       "48": "48 esprays",
       "100": "Más de 100 esprays – pedido al por mayor"
     },
+    "price_unit_label": "Precio por frasco (neto)",
+    "price_total_label": "Total (neto)",
+    "price_tax_note": "IVA y envío no incluidos",
+    "price_savings": "Ahorra {{amount}}",
+    "price_on_request": "Pedido al por mayor: oferta individual – desde {{price}} por frasco",
     "address_heading": "Dirección de facturación y entrega",
     "practice_label": "Consulta / Empresa",
     "practice_placeholder": "Clínica dental de ejemplo",
@@ -139,7 +144,7 @@
   },
   "hero_stats": [
     {
-      "value": "2.000 UI",
+      "value": "1.000 UI",
       "label": "por pulverización"
     },
     {
@@ -153,7 +158,7 @@
   ],
   "visual_chips": [
     {
-      "value": "2.000 UI",
+      "value": "1.000 UI",
       "label": "Vitamina D3"
     },
     {
@@ -167,7 +172,7 @@
   ],
   "stats": [
     {
-      "value": "2.000 UI",
+      "value": "1.000 UI",
       "label": "Vitamina D3 por pulverización"
     },
     {

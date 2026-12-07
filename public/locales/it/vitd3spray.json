@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Spray sublinguale Vitamina D3+K2 per studi",
-    "description": "Spray sublinguale Vitamina D3+K2, 2.000 UI per erogazione con doppia biodisponibilità (Tiny). Vegano, Made in Germany, tramite il tuo studio."
+    "description": "Spray sublinguale Vitamina D3+K2, 1.000 UI per erogazione con doppia biodisponibilità (Tiny). Vegano, Made in Germany, tramite il tuo studio."
   },
   "hero": {
     "breadcrumb_home": "PolarisDX",
@@ -9,7 +9,7 @@
     "breadcrumb_current": "Spray Vitamina D3+K2",
     "caption": "Integratore alimentare per il tuo studio",
     "title": "Spray sublinguale Vitamina D3+K2",
-    "subtitle": "2.000 UI per erogazione – doppia biodisponibilità grazie alla tecnologia Tiny. In esclusiva attraverso il canale di distribuzione medico.",
+    "subtitle": "1.000 UI per erogazione – doppia biodisponibilità grazie alla tecnologia Tiny. In esclusiva attraverso il canale di distribuzione medico.",
     "cta": "Ordina ora",
     "download": "Scarica il flyer del prodotto (EN)"
   },
@@ -20,7 +20,7 @@
   },
   "usp": {
     "title": "Doppia biodisponibilità grazie alla tecnologia Tiny",
-    "text": "Il nostro spray sublinguale sfrutta l'innovativa tecnologia Tiny per una biodisponibilità doppia rispetto ai preparati tradizionali, fornendo 2.000 UI per erogazione, assorbite in modo efficace attraverso la mucosa orale.",
+    "text": "Il nostro spray sublinguale sfrutta l'innovativa tecnologia Tiny per una biodisponibilità doppia rispetto ai preparati tradizionali, con 1.000 UI per erogazione, assorbite in modo efficace attraverso la mucosa orale.",
     "dosing_label": "Modalità d'uso",
     "dosing_text": "1 erogazione al giorno secondo le indicazioni del produttore.",
     "dosing_note": "Un dosaggio più elevato va concordato individualmente con te, in qualità di medico curante."
@@ -28,7 +28,7 @@
   "product": {
     "title": "Panoramica del prodotto",
     "composition_label": "Composizione per erogazione",
-    "composition_value": "50µg Vitamina D3 (2.000 UI) + 15µg Vitamina K2 (MK-7)",
+    "composition_value": "25µg Vitamina D3 (1.000 UI) + 15µg Vitamina K2 (MK-7)",
     "form_label": "Forma",
     "form_value": "Spray sublinguale, gusto arancia",
     "dosing_label": "Modalità d'uso",
@@ -77,6 +77,11 @@
       "48": "48 spray",
       "100": "100+ spray – ordine in grandi quantità"
     },
+    "price_unit_label": "Prezzo per flacone (netto)",
+    "price_total_label": "Totale (netto)",
+    "price_tax_note": "IVA e spedizione escluse",
+    "price_savings": "Risparmia {{amount}}",
+    "price_on_request": "Ordine in grandi quantità: offerta personalizzata – da {{price}} per flacone",
     "address_heading": "Indirizzo di fatturazione e consegna",
     "practice_label": "Studio / Azienda",
     "practice_placeholder": "Studio odontoiatrico Esempio",
@@ -139,7 +144,7 @@
   },
   "hero_stats": [
     {
-      "value": "2.000 UI",
+      "value": "1.000 UI",
       "label": "per erogazione"
     },
     {
@@ -153,7 +158,7 @@
   ],
   "visual_chips": [
     {
-      "value": "2.000 UI",
+      "value": "1.000 UI",
       "label": "Vitamina D3"
     },
     {
@@ -167,7 +172,7 @@
   ],
   "stats": [
     {
-      "value": "2.000 UI",
+      "value": "1.000 UI",
       "label": "Vitamina D3 per erogazione"
     },
     {

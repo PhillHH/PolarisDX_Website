@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Vitamin D3+K2 Sublingual Spray for Practices",
-    "description": "Vitamin D3+K2 sublingual spray, 2,000 IU per spray with double bioavailability via Tiny technology. Vegan, made in Germany, through your practice."
+    "description": "Vitamin D3+K2 sublingual spray, 1,000 IU per spray with double bioavailability via Tiny technology. Vegan, made in Germany, through your practice."
   },
   "hero": {
     "breadcrumb_home": "PolarisDX",
@@ -9,7 +9,7 @@
     "breadcrumb_current": "Vitamin D3+K2 Spray",
     "caption": "Dietary Supplement for Your Practice",
     "title": "Vitamin D3+K2 Sublingual Spray",
-    "subtitle": "2,000 IU per spray – double bioavailability through Tiny Technology. Exclusively through medical distribution.",
+    "subtitle": "1,000 IU per spray – double bioavailability through Tiny Technology. Exclusively through medical distribution.",
     "cta": "Order Now",
     "download": "Download Product Flyer"
   },
@@ -20,7 +20,7 @@
   },
   "usp": {
     "title": "Double Bioavailability Through Tiny Technology",
-    "text": "Our sublingual spray uses innovative Tiny Technology for double bioavailability compared to conventional supplements – delivering 2,000 IU per spray, effectively absorbed through the oral mucosa.",
+    "text": "Our sublingual spray uses innovative Tiny Technology for double bioavailability compared to conventional supplements – 1,000 IU per spray, effectively absorbed through the oral mucosa.",
     "dosing_label": "Recommended Intake",
     "dosing_text": "1 spray daily as per manufacturer recommendation.",
     "dosing_note": "A higher dosage should be discussed individually with you as the treating physician."
@@ -28,7 +28,7 @@
   "product": {
     "title": "Product Overview",
     "composition_label": "Composition per Spray",
-    "composition_value": "50µg Vitamin D3 (2,000 IU) + 15µg Vitamin K2 (MK-7)",
+    "composition_value": "25µg Vitamin D3 (1,000 IU) + 15µg Vitamin K2 (MK-7)",
     "form_label": "Delivery Form",
     "form_value": "Sublingual spray, orange flavour",
     "dosing_label": "Recommended Intake",
@@ -77,6 +77,11 @@
       "48": "48 Sprays",
       "100": "100+ Sprays – Bulk Order"
     },
+    "price_unit_label": "Price per bottle (net)",
+    "price_total_label": "Total (net)",
+    "price_tax_note": "plus VAT and shipping",
+    "price_savings": "You save {{amount}}",
+    "price_on_request": "Bulk order: individual quote – from {{price}} per bottle",
     "address_heading": "Billing & Delivery Address",
     "practice_label": "Practice / Company",
     "practice_placeholder": "Dental Practice Example",
@@ -139,7 +144,7 @@
   },
   "hero_stats": [
     {
-      "value": "2,000 IU",
+      "value": "1,000 IU",
       "label": "per spray"
     },
     {
@@ -153,7 +158,7 @@
   ],
   "visual_chips": [
     {
-      "value": "2,000 IU",
+      "value": "1,000 IU",
       "label": "Vitamin D3"
     },
     {
@@ -167,7 +172,7 @@
   ],
   "stats": [
     {
-      "value": "2,000 IU",
+      "value": "1,000 IU",
       "label": "Vitamin D3 per spray"
     },
     {

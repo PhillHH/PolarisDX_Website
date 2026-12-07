@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Vitamin D3+K2 sublinguale spray voor praktijken",
-    "description": "Vitamin D3+K2 sublinguale spray, 2.000 IE per sproeistoot met dubbele biologische beschikbaarheid (Tiny). Veganistisch, Made in Germany, via uw praktijk."
+    "description": "Vitamin D3+K2 sublinguale spray, 1.000 IE per sproeistoot met dubbele biologische beschikbaarheid (Tiny). Veganistisch, Made in Germany, via uw praktijk."
   },
   "hero": {
     "breadcrumb_home": "PolarisDX",
@@ -9,7 +9,7 @@
     "breadcrumb_current": "Vitamin D3+K2 spray",
     "caption": "Voedingssupplement voor uw praktijk",
     "title": "Vitamin D3+K2 sublinguale spray",
-    "subtitle": "2.000 IE per sproeistoot – dubbele biologische beschikbaarheid dankzij Tiny-technologie. Exclusief via het medische distributiekanaal.",
+    "subtitle": "1.000 IE per sproeistoot – dubbele biologische beschikbaarheid dankzij Tiny-technologie. Exclusief via het medische distributiekanaal.",
     "cta": "Nu bestellen",
     "download": "Productflyer downloaden (EN)"
   },
@@ -20,7 +20,7 @@
   },
   "usp": {
     "title": "Dubbele biologische beschikbaarheid dankzij Tiny-technologie",
-    "text": "Onze sublinguale spray maakt gebruik van de innovatieve Tiny-technologie voor een dubbele biologische beschikbaarheid ten opzichte van conventionele preparaten – daardoor 2.000 IE per sproeistoot, effectief opgenomen via het mondslijmvlies.",
+    "text": "Onze sublinguale spray maakt gebruik van de innovatieve Tiny-technologie voor een dubbele biologische beschikbaarheid ten opzichte van conventionele preparaten – 1.000 IE per sproeistoot, effectief opgenomen via het mondslijmvlies.",
     "dosing_label": "Aanbevolen gebruik",
     "dosing_text": "1 sproeistoot per dag volgens de aanwijzingen van de fabrikant.",
     "dosing_note": "Een hogere dosering dient individueel met u als behandelend arts te worden afgesproken."
@@ -28,7 +28,7 @@
   "product": {
     "title": "Productoverzicht",
     "composition_label": "Samenstelling per sproeistoot",
-    "composition_value": "50µg vitamine D3 (2.000 IE) + 15µg vitamine K2 (MK-7)",
+    "composition_value": "25µg vitamine D3 (1.000 IE) + 15µg vitamine K2 (MK-7)",
     "form_label": "Toedieningsvorm",
     "form_value": "Sublinguale spray, sinaasappelsmaak",
     "dosing_label": "Aanbevolen gebruik",
@@ -77,6 +77,11 @@
       "48": "48 sprays",
       "100": "100+ sprays – grote bestelling"
     },
+    "price_unit_label": "Prijs per flesje (netto)",
+    "price_total_label": "Totaal (netto)",
+    "price_tax_note": "excl. btw en verzending",
+    "price_savings": "U bespaart {{amount}}",
+    "price_on_request": "Grote bestelling: offerte op maat – vanaf {{price}} per flesje",
     "address_heading": "Factuur- & afleveradres",
     "practice_label": "Praktijk / bedrijf",
     "practice_placeholder": "Tandartspraktijk Voorbeeld",
@@ -139,7 +144,7 @@
   },
   "hero_stats": [
     {
-      "value": "2.000 IE",
+      "value": "1.000 IE",
       "label": "per sproeistoot"
     },
     {
@@ -153,7 +158,7 @@
   ],
   "visual_chips": [
     {
-      "value": "2.000 IE",
+      "value": "1.000 IE",
       "label": "Vitamine D3"
     },
     {
@@ -167,7 +172,7 @@
   ],
   "stats": [
     {
-      "value": "2.000 IE",
+      "value": "1.000 IE",
       "label": "Vitamine D3 per sproeistoot"
     },
     {

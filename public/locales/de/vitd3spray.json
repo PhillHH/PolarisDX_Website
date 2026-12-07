@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Vitamin D3+K2 Sublingualspray für Praxen",
-    "description": "Vitamin D3+K2 Sublingualspray, 2.000 IE pro Sprühstoß mit doppelter Bioverfügbarkeit (Tiny-Technologie). Vegan, Made in Germany, über Ihre Praxis."
+    "description": "Vitamin D3+K2 Sublingualspray, 1.000 IE pro Sprühstoß mit doppelter Bioverfügbarkeit (Tiny-Technologie). Vegan, Made in Germany, über Ihre Praxis."
   },
   "hero": {
     "breadcrumb_home": "PolarisDX",
@@ -9,7 +9,7 @@
     "breadcrumb_current": "Vitamin D3+K2 Spray",
     "caption": "Nahrungsergänzungsmittel für Ihre Praxis",
     "title": "Vitamin D3+K2 Sublingualspray",
-    "subtitle": "2.000 IE pro Sprühstoß – doppelte Bioverfügbarkeit durch Tiny-Technologie. Exklusiv über den ärztlichen Bezugsweg.",
+    "subtitle": "1.000 IE pro Sprühstoß – doppelte Bioverfügbarkeit durch Tiny-Technologie. Exklusiv über den ärztlichen Bezugsweg.",
     "cta": "Jetzt bestellen",
     "download": "Produktflyer herunterladen"
   },
@@ -20,7 +20,7 @@
   },
   "usp": {
     "title": "Doppelte Bioverfügbarkeit durch Tiny-Technologie",
-    "text": "Unser Sublingualspray nutzt die innovative Tiny-Technologie für eine doppelte Bioverfügbarkeit gegenüber herkömmlichen Präparaten – daher 2.000 IE pro Sprühstoß, effektiv über die Mundschleimhaut aufgenommen.",
+    "text": "Unser Sublingualspray nutzt die innovative Tiny-Technologie für eine doppelte Bioverfügbarkeit gegenüber herkömmlichen Präparaten – 1.000 IE pro Sprühstoß, effektiv über die Mundschleimhaut aufgenommen.",
     "dosing_label": "Verzehrempfehlung",
     "dosing_text": "1 Sprühstoß täglich laut Herstellerangabe.",
     "dosing_note": "Eine höhere Dosierung ist individuell mit Ihnen als behandelndem Arzt abzusprechen."
@@ -28,7 +28,7 @@
   "product": {
     "title": "Produktübersicht",
     "composition_label": "Zusammensetzung pro Sprühstoß",
-    "composition_value": "50µg Vitamin D3 (2.000 IE) + 15µg Vitamin K2 (MK-7)",
+    "composition_value": "25µg Vitamin D3 (1.000 IE) + 15µg Vitamin K2 (MK-7)",
     "form_label": "Darreichung",
     "form_value": "Sublingualspray, Orangengeschmack",
     "dosing_label": "Verzehrempfehlung",
@@ -77,6 +77,11 @@
       "48": "48 Sprays",
       "100": "100+ Sprays – Großbestellung"
     },
+    "price_unit_label": "Preis je Flasche (netto)",
+    "price_total_label": "Gesamt (netto)",
+    "price_tax_note": "zzgl. MwSt. und Versand",
+    "price_savings": "Sie sparen {{amount}}",
+    "price_on_request": "Großbestellung: individuelles Angebot – ab {{price}} je Flasche",
     "address_heading": "Rechnungs- & Lieferadresse",
     "practice_label": "Praxis / Firma",
     "practice_placeholder": "Zahnarztpraxis Musterpraxis",
@@ -139,7 +144,7 @@
   },
   "hero_stats": [
     {
-      "value": "2.000 IE",
+      "value": "1.000 IE",
       "label": "pro Sprühstoß"
     },
     {
@@ -153,7 +158,7 @@
   ],
   "visual_chips": [
     {
-      "value": "2.000 IE",
+      "value": "1.000 IE",
       "label": "Vitamin D3"
     },
     {
@@ -167,7 +172,7 @@
   ],
   "stats": [
     {
-      "value": "2.000 IE",
+      "value": "1.000 IE",
       "label": "Vitamin D3 pro Sprühstoß"
     },
     {

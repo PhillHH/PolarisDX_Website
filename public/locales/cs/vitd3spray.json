@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Sublingvální sprej Vitamin D3+K2 pro ordinace",
-    "description": "Sublingvální sprej Vitamin D3+K2, 2 000 IU na vstřik s dvojnásobnou biologickou dostupností (Tiny). Veganský, Made in Germany, přes vaši ordinaci."
+    "description": "Sublingvální sprej Vitamin D3+K2, 1 000 IU na vstřik s dvojnásobnou biologickou dostupností (Tiny). Veganský, Made in Germany, přes vaši ordinaci."
   },
   "hero": {
     "breadcrumb_home": "PolarisDX",
@@ -9,7 +9,7 @@
     "breadcrumb_current": "Sprej Vitamin D3+K2",
     "caption": "Doplněk stravy pro vaši ordinaci",
     "title": "Sublingvální sprej Vitamin D3+K2",
-    "subtitle": "2 000 IU na vstřik – dvojnásobná biologická dostupnost díky technologii Tiny. Výhradně prostřednictvím lékařského distribučního kanálu.",
+    "subtitle": "1 000 IU na vstřik – dvojnásobná biologická dostupnost díky technologii Tiny. Výhradně prostřednictvím lékařského distribučního kanálu.",
     "cta": "Objednat nyní",
     "download": "Stáhnout produktový leták (EN)"
   },
@@ -20,7 +20,7 @@
   },
   "usp": {
     "title": "Dvojnásobná biologická dostupnost díky technologii Tiny",
-    "text": "Náš sublingvální sprej využívá inovativní technologii Tiny pro dvojnásobnou biologickou dostupnost oproti běžným přípravkům – proto 2 000 IU na vstřik, účinně vstřebávaných přes ústní sliznici.",
+    "text": "Náš sublingvální sprej využívá inovativní technologii Tiny pro dvojnásobnou biologickou dostupnost oproti běžným přípravkům – 1 000 IU na vstřik, účinně vstřebávaných přes ústní sliznici.",
     "dosing_label": "Doporučené dávkování",
     "dosing_text": "1 vstřik denně dle doporučení výrobce.",
     "dosing_note": "Vyšší dávkování je třeba individuálně projednat s vámi jako ošetřujícím lékařem."
@@ -28,7 +28,7 @@
   "product": {
     "title": "Přehled produktu",
     "composition_label": "Složení na jeden vstřik",
-    "composition_value": "50µg vitaminu D3 (2 000 IU) + 15µg vitaminu K2 (MK-7)",
+    "composition_value": "25µg vitaminu D3 (1 000 IU) + 15µg vitaminu K2 (MK-7)",
     "form_label": "Forma podání",
     "form_value": "Sublingvální sprej, pomerančová příchuť",
     "dosing_label": "Doporučené dávkování",
@@ -77,6 +77,11 @@
       "48": "48 sprejů",
       "100": "100+ sprejů – velkoobjednávka"
     },
+    "price_unit_label": "Cena za lahvičku (bez DPH)",
+    "price_total_label": "Celkem (bez DPH)",
+    "price_tax_note": "plus DPH a doprava",
+    "price_savings": "Ušetříte {{amount}}",
+    "price_on_request": "Velkoobjednávka: individuální nabídka – od {{price}} za lahvičku",
     "address_heading": "Fakturační a dodací adresa",
     "practice_label": "Ordinace / firma",
     "practice_placeholder": "Zubní ordinace Vzorová ordinace",
@@ -139,7 +144,7 @@
   },
   "hero_stats": [
     {
-      "value": "2 000 IU",
+      "value": "1 000 IU",
       "label": "na vstřik"
     },
     {
@@ -153,7 +158,7 @@
   ],
   "visual_chips": [
     {
-      "value": "2 000 IU",
+      "value": "1 000 IU",
       "label": "Vitamin D3"
     },
     {
@@ -167,7 +172,7 @@
   ],
   "stats": [
     {
-      "value": "2 000 IU",
+      "value": "1 000 IU",
       "label": "Vitamin D3 na vstřik"
     },
     {
