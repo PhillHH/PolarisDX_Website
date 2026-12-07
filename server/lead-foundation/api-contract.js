@@ -69,6 +69,14 @@ const ERROR_CATALOG = Object.freeze({
   ATTACHMENT_TRAVERSAL: { status: 400, retryable: false },
   ATTACHMENT_TYPE: { status: 400, retryable: false },
   IDEMPOTENCY_CONFLICT: { status: 409, retryable: false },
+  // SC-037 (Owner 2026-12-07) — Vorbestellung Polaris One. `OFFER_CHANGED`: der
+  // Browser nennt eine Preisliste oder Erklaerungsfassung, die nicht mehr gilt;
+  // dieselbe Anfrage ist nie annehmbar, die Seite muss neu geladen werden.
+  // `PREORDER_CLOSED`: nach dem Bestellschluss (Ende 31.03.2027, Berlin) gibt
+  // es das Angebot nicht mehr — 410 statt 409, damit es nicht mit einem
+  // Idempotenz-Konflikt verwechselt wird.
+  OFFER_CHANGED: { status: 409, retryable: false },
+  PREORDER_CLOSED: { status: 410, retryable: false },
   RATE_LIMITED: { status: 429, retryable: true },
   JOURNEY_UNAVAILABLE: { status: 500, retryable: true },
 })

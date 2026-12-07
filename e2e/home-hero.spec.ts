@@ -13,18 +13,24 @@ type HomeResource = {
     cuts: string[]
     chapters: Array<{ label: string; title: string; text: string }>
     log: Array<{ title: string; text: string }>
-    price: { amount: string; deposit: string }
+    price: { badge: string; delivery: string; amount: string; list: string; toggle: string }
     controls: { timeline: string }
   }
 }
+type ProductsResource = {
+  polaris_one_preorder: {
+    prices: { title: string; close: string }
+    dialog: { title: string; close: string }
+  }
+}
+const read = <T>(locale: string, namespace: string): T => {
+  const path = resolve(process.cwd(), `public/locales/${locale}/${namespace}.json`)
+  return JSON.parse(readFileSync(path, 'utf8')) as T
+}
 const resources = Object.fromEntries(
-  SUPPORTED_LANGUAGES.map((locale) => [
-    locale,
-    JSON.parse(
-      readFileSync(resolve(process.cwd(), `public/locales/${locale}/home.json`), 'utf8'),
-    ) as HomeResource,
-  ]),
+  SUPPORTED_LANGUAGES.map((locale) => [locale, read<HomeResource>(locale, 'home')]),
 ) as Record<(typeof SUPPORTED_LANGUAGES)[number], HomeResource>
+const preorder = read<ProductsResource>('de', 'products').polaris_one_preorder
 
 for (const locale of SUPPORTED_LANGUAGES) {
   test(`SC-030 ${locale} Polaris One stage keeps the full H1, price and pre-order target`, async ({
@@ -44,21 +50,67 @@ for (const locale of SUPPORTED_LANGUAGES) {
     expect(copy.log).toHaveLength(7)
     const gate = stage.locator('[data-polaris-gate]')
     await expect(gate).toContainText(copy.name)
+    // SC-037 (Owner 2026-12-07): Vorbestellung mit Liefertermin, „ab 790 €" und Listenpreis.
+    await expect(gate).toContainText(copy.price.badge)
+    await expect(gate).toContainText(copy.price.delivery)
     await expect(gate).toContainText(copy.price.amount)
-    await expect(gate).toContainText(copy.price.deposit)
+    await expect(gate).toContainText(copy.price.list)
 
     const action = gate.getByRole('link', { name: copy.preorder })
     await expect(action).toBeVisible()
-    // Owner 2026-11-18: Vorbestellung per E-Mail an die drei genannten Postfächer.
-    await expect(action).toHaveAttribute(
-      'href',
-      /^mailto:ulrikes@polarisdx\.net,adrianoz@polarisdx\.net,danielaj@polarisdx\.net\?subject=/,
-    )
+    // Kein mailto mehr: ohne Skript führt der Knopf zum Kontaktformular, mit Skript öffnet er
+    // das Popup.
+    await expect(action).toHaveAttribute('href', `/${locale}/contact`)
+    await expect(action).toHaveAttribute('aria-haspopup', 'dialog')
     await expect(action).toHaveAttribute('data-home-hero-cta')
     await expect(action).not.toHaveAttribute('data-cta-intent')
+    await expect(page.locator('#home-page a[href^="mailto:"]')).toHaveCount(0)
+    await expect(gate.getByRole('button', { name: copy.price.toggle })).toHaveAttribute(
+      'aria-controls',
+      'polaris-one-prices',
+    )
     await expect(stage.locator('.p1s-ticks button')).toHaveCount(5)
   })
 }
+
+test('SC-037 the price toggle opens the seven pre-sale tiers below the stage', async ({ page }) => {
+  await page.goto('/de/', { waitUntil: 'load' })
+  const toggle = page.getByRole('button', { name: resources.de.polaris_one.price.toggle })
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  const prices = page.locator('#polaris-one-prices')
+  await expect(prices).toBeHidden()
+
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  await expect(prices).toBeVisible()
+  await expect(prices.getByRole('heading', { level: 2 })).toHaveText(preorder.prices.title)
+  await expect(prices.locator('tbody tr')).toHaveCount(7)
+  // Der Bereich liegt direkt unter der Bühne, nicht in ihr.
+  expect(await prices.evaluate((section) => section.previousElementSibling?.id ?? '')).toBe('hero')
+
+  await prices.getByRole('button', { name: preorder.prices.close }).click()
+  await expect(toggle).toBeFocused()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  await expect(prices).toBeHidden()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})
+
+test('SC-037 pre-order opens a dialog on the page, not a mail program', async ({ page }) => {
+  await page.goto('/de/', { waitUntil: 'load' })
+  const gate = page.locator('[data-polaris-gate]')
+  const action = gate.getByRole('link', { name: resources.de.polaris_one.preorder })
+  await expect(action).toHaveAttribute('aria-haspopup', 'dialog')
+
+  await action.click()
+  const dialog = page.getByRole('dialog', { name: preorder.dialog.title })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('radio')).toHaveCount(7)
+  expect(new URL(page.url()).pathname).toBe('/de/')
+
+  await dialog.getByRole('button', { name: preorder.dialog.close }).click()
+  await expect(dialog).toBeHidden()
+  await expect(action).toBeFocused()
+})
 
 test('SC-030 the film is fetched after load, starts on request and shows its controls', async ({
   page,

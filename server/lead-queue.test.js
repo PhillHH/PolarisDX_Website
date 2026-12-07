@@ -569,7 +569,7 @@ describe('PT22.4 · DRY_RUN im Hintergrundlauf', () => {
   })
 })
 
-describe('PT22.4 · alle sieben Journeys', () => {
+describe('PT22.4 · alle acht Journeys', () => {
   it('kann jede Journey einzeln zustellen, ohne die anderen anzufassen', async () => {
     const repository = new LeadRepository(openLeadDatabase({ filename: ':memory:' }))
     for (const journey of LEAD_JOURNEYS) seed(repository, journey, journey)
@@ -592,6 +592,6 @@ describe('PT22.4 · alle sieben Journeys', () => {
       // Und der Worker findet danach nichts mehr — er greift nichts Fremdes.
       expect(await worker.processNext(), `${journey}: nichts Fremdes`).toBeNull()
     }
-    expect(repository.collectQueueMetrics().leads.DELIVERED).toBe(7)
+    expect(repository.collectQueueMetrics().leads.DELIVERED).toBe(8)
   })
 })

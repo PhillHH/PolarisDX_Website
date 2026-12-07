@@ -16,6 +16,7 @@ import { createRequire } from 'node:module'
  */
 
 const require = createRequire(import.meta.url)
+const { BINDING_TEXT_VERSION, PRICE_LIST_VERSION } = require('./polaris-one-preorder.js')
 const FAKE_KEY = 'SG.pt264-preview-fake-key-not-real'
 const CONSENT = { processingConsent: true, consentAcceptedAt: '2026-09-15T09:00:00.000Z' }
 
@@ -78,6 +79,13 @@ beforeAll(async () => {
     return originalSetApiKey(key)
   }
 
+  // SC-037: feste Uhr vor dem Bestellschluss der Vorbestellung — dieselbe Naht wie
+  // `pt15.7-e2e-server.js`. Gemessen wird der Trockenlauf, nicht der Kalender.
+  const preorder = require('./polaris-one-preorder.js')
+  const runtimePreorder = preorder.getRuntimePolarisOnePreorderService
+  preorder.getRuntimePolarisOnePreorderService = (options) =>
+    runtimePreorder({ ...options, clock: () => new Date('2027-01-15T10:00:00.000Z') })
+
   const { app } = require('./server.js')
   await new Promise((resolve) => {
     server = app.listen(0, '127.0.0.1', resolve)
@@ -132,16 +140,40 @@ describe('PT26.4 — Preview-Isolation mit Produktions-aehnlichem Schluessel', (
         },
         'pt264-preview-epigenetics',
       ),
+      await post(
+        '/api/polaris-one-preorder',
+        {
+          tier: 3,
+          quantity: 1,
+          organization: 'Praxis',
+          name: 'Dr. Preview',
+          email: 'preview@praxis.example',
+          street: 'Weg 1',
+          postcode: '20095',
+          city: 'Hamburg',
+          country: 'Deutschland',
+          locale: 'de',
+          section: 'hero',
+          priceListVersion: PRICE_LIST_VERSION,
+          bindingTextVersion: BINDING_TEXT_VERSION,
+          bindingConfirmation: true,
+          bindingAcceptedAt: '2026-09-15T09:00:00.000Z',
+          ...CONSENT,
+        },
+        'pt264-preview-polaris-one-preorder',
+      ),
     ]
     for (const result of results) {
       expect(result.status, JSON.stringify(result.json.code)).toBe(202)
       expect(result.json.state).not.toBe('DELIVERED')
     }
+    // Die Vorbestellung sagt dem Browser ehrlich: keine Eingangsbestaetigung verschickt.
+    expect(results[3].json.data.confirmationMail).toBe('NOT_SENT')
 
     const Database = require('better-sqlite3')
     db = new Database(process.env.LEAD_DB_PATH, { readonly: true, fileMustExist: true })
     const rows = db.prepare('SELECT journey, status, last_error_class FROM leads').all()
-    expect(rows).toHaveLength(3)
+    expect(rows).toHaveLength(4)
     for (const row of rows) {
       expect(row.status, row.journey).not.toBe('DELIVERED')
       expect(row.last_error_class, row.journey).toBe('DRY_RUN')

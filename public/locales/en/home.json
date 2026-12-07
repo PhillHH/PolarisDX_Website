@@ -399,12 +399,14 @@
       "Two values."
     ],
     "price": {
-      "amount": "€990",
-      "label": "Early Bird",
+      "badge": "Pre-order",
+      "delivery": "Delivery expected from early Q2 2027",
+      "from": "from",
+      "amount": "€790",
+      "list": "List price €1,490",
       "vat": "plus VAT",
-      "deposit": "€495 deposit",
-      "deposit_note": "with your pre-order · delivery from Q2 2027",
-      "short": "Early Bird €990 plus VAT · €495 deposit · from Q2 2027"
+      "toggle": "All pre-sale prices",
+      "short": "Pre-order · from €790 plus VAT · delivery expected from early Q2 2027"
     },
     "start": "Play film with sound",
     "preorder": "Pre-order now",
@@ -476,9 +478,9 @@
       "fullscreen_exit": "Exit full screen"
     },
     "end": {
-      "eyebrow": "Pre-order · from Q2 2027",
-      "title": "Early Bird €990.",
-      "deposit_note": "with your pre-order",
+      "eyebrow": "Pre-order · delivery expected from early Q2 2027",
+      "title": "From €790.",
+      "note": "List price €1,490 · plus VAT · pre-sale prices for orders until 31 March 2027",
       "again": "Watch again"
     },
     "hotspots": [
@@ -497,12 +499,8 @@
     ],
     "log_title": "Measurement log",
     "log_note": "Sequence and values from the film · demo values",
-    "mail": {
-      "subject": "Pre-order Polaris One",
-      "body": "Hello,\n\nI would like to pre-order the Polaris One.\n\nPractice / company:\nContact person:\nAddress:\nPhone:\nNumber of devices:\n"
-    },
     "bridge": {
-      "note": "Polaris One · delivery from Q2 2027",
+      "note": "Polaris One · Pre-orders until 31 March 2027",
       "today": "Available today: IglooPro"
     }
   }

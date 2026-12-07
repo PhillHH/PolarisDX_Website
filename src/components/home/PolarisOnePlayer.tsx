@@ -1,11 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent, RefObject } from 'react'
-import { ArrowRight, Maximize, Minimize } from 'lucide-react'
+import { createPortal } from 'react-dom'
+import { ArrowRight, ChevronDown, Maximize, Minimize } from 'lucide-react'
+import { useHref } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import type { PreorderSection } from '../../api/polarisOnePreorder'
+import { HOME_TARGETS } from './homeTargets'
+import { prefersReducedMotion } from './motion'
 import PolarisOneBridge from './PolarisOneBridge'
 import PolarisOneRegie from './PolarisOneRegie'
-import { CHAPTER_STARTS, preorderHref } from './polarisOneOrder'
-import type { PolarisOneMode } from './PolarisOneStage'
+import { CHAPTER_STARTS } from './polarisOneOrder'
+import type { PolarisOneMode, PolarisOneOrder } from './PolarisOneStage'
 
 type Chapter = { label: string; title: string; text: string }
 type Note = { title: string; text: string }
@@ -14,7 +19,18 @@ type Props = {
   frameRef: RefObject<HTMLDivElement | null>
   mode: PolarisOneMode
   onMode: (mode: PolarisOneMode) => void
+  /** Öffnet das Vorbestell-Popup (Filmleiste bzw. Schlusskarte). */
+  order: (section: PreorderSection) => void
 }
+
+// SC-037: Klappbereich und Popup sind eigene Nachlade-Teile mit eigenem Blatt. Sie werden erst
+// beim Klick geholt (vorgeladen höchstens bei pointerenter/focus), nie mit dem Seitenaufbau.
+const loadPrices = () => import('./PolarisOnePrices')
+const loadDialog = () => import('./PolarisOnePreorderDialog')
+const PolarisOnePrices = lazy(loadPrices)
+const PolarisOnePreorderDialog = lazy(loadDialog)
+/** Leere Hülle nach #hero (SSR) – Ziel von `aria-controls` und Ort des Klappbereichs. */
+const PRICES_ID = 'polaris-one-prices'
 
 const END = 35.7
 const LOG_STARTS = [0.6, 7, 11.6, 15, 20, 21.6, 26.2]
@@ -42,8 +58,10 @@ type WebkitVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void }
  * das Messprotokoll als eine Zeile mit dem aktuellen Schritt, Vollbild,
  * Zeitleiste mit Kapiteln, Ton, und am Ende das Standbild mit Vorbestell-Karte und drei Punkten.
  * Wird von `PolarisOneStage` nachgeladen, sobald der Besucher den Film startet.
+ * SC-037 (Owner 2026-12-07): „Jetzt vorbestellen" öffnet in Filmleiste und Schlusskarte das
+ * Popup statt eines E-Mail-Programms.
  */
-const PolarisOnePlayer = ({ videoRef, frameRef, mode, onMode }: Props) => {
+const PolarisOnePlayer = ({ videoRef, frameRef, mode, onMode, order }: Props) => {
   const { t } = useTranslation('home')
   const list = <T,>(key: string): T[] => {
     const value = t(key, { returnObjects: true }) as T[] | string
@@ -52,7 +70,6 @@ const PolarisOnePlayer = ({ videoRef, frameRef, mode, onMode }: Props) => {
   const chapters = list<Chapter>('polaris_one.chapters')
   const log = list<Note>('polaris_one.log')
   const hotspots = list<Note>('polaris_one.hotspots')
-  const orderHref = preorderHref(t('polaris_one.mail.subject'), t('polaris_one.mail.body'))
 
   const fillRef = useRef<HTMLElement>(null)
   const headRef = useRef<HTMLElement>(null)
@@ -274,10 +291,15 @@ const PolarisOnePlayer = ({ videoRef, frameRef, mode, onMode }: Props) => {
       <div className="p1s-top">
         <strong>{t('polaris_one.name')}</strong>
         <span className="p1s-top-price">{t('polaris_one.price.short')}</span>
-        <a href={orderHref} className="p1s-btn p1s-btn-order p1s-btn-sm">
+        <button
+          type="button"
+          className="p1s-btn p1s-btn-order p1s-btn-sm"
+          aria-haspopup="dialog"
+          onClick={() => order('film')}
+        >
           {t('polaris_one.preorder')}
           <ArrowRight aria-hidden="true" />
-        </a>
+        </button>
         <span className="p1s-dev">{t('polaris_one.dev_note')}</span>
       </div>
 
@@ -371,15 +393,17 @@ const PolarisOnePlayer = ({ videoRef, frameRef, mode, onMode }: Props) => {
           <div className="p1s-card" ref={cardRef}>
             <span className="p1s-eye">{t('polaris_one.end.eyebrow')}</span>
             <p className="p1s-card-title">{t('polaris_one.end.title')}</p>
-            <p className="p1s-deposit">
-              {t('polaris_one.price.vat')} · <b>{t('polaris_one.price.deposit')}</b>{' '}
-              {t('polaris_one.end.deposit_note')}
-            </p>
+            <p className="p1s-note">{t('polaris_one.end.note')}</p>
             <div className="p1s-actions">
-              <a href={orderHref} className="p1s-btn p1s-btn-order">
+              <button
+                type="button"
+                className="p1s-btn p1s-btn-order"
+                aria-haspopup="dialog"
+                onClick={() => order('endcard')}
+              >
                 {t('polaris_one.preorder')}
                 <ArrowRight aria-hidden="true" />
-              </a>
+              </button>
               <button type="button" className="p1s-btn p1s-btn-line" onClick={again}>
                 <span aria-hidden="true">↺</span>
                 {t('polaris_one.end.again')}
@@ -414,19 +438,152 @@ const PolarisOnePlayer = ({ videoRef, frameRef, mode, onMode }: Props) => {
   )
 }
 
-type OverlayProps = Props & {
+type OverlayProps = Omit<Props, 'order'> & {
   cut: number
   slot: HTMLElement | null
   onStart: (from: number) => void
-  onOrder: (href: string) => void
+  /** Meldet der Bühne den Öffner des Popups; ihr Knopf öffnet es dann statt zum Kontakt zu führen. */
+  onOrder: (order: PolarisOneOrder | undefined) => void
 }
 
-/** Vor dem Start die Regie-Einblendungen, danach Steuerung und Standbild. */
-const PolarisOneOverlay = ({ cut, slot, onStart, onOrder, ...player }: OverlayProps) =>
-  player.mode === 'gate' ? (
-    <PolarisOneRegie cut={cut} slot={slot} onStart={onStart} onOrder={onOrder} />
-  ) : (
-    <PolarisOnePlayer {...player} />
+/**
+ * Vor dem Start die Regie-Einblendungen, danach Steuerung und Standbild.
+ *
+ * SC-037 (Owner 2026-12-07, Entwurf 1 „Kompakt mit Aufklappen"): Das Overlay hält außerdem die
+ * Zustände „Preise offen" und „Popup offen" – die Bühne im Startpaket trägt nur Preisfeld,
+ * Platzhalter und den Öffner. Der Klappknopf kommt per Portal in den Platzhalter fester Höhe im
+ * Preisfeld (kein Layoutsprung), der Klappbereich in die leere Hülle nach #hero. Vor jedem Rendern
+ * sind Nachlade-Teil und Namespace `products` geladen.
+ */
+const PolarisOneOverlay = ({ cut, slot, onStart, onOrder, ...player }: OverlayProps) => {
+  const { t, i18n } = useTranslation('home')
+  const { videoRef, mode } = player
+  // SC-037: Rückfall wie ohne Skript, falls das Popup nicht nachladbar ist (etwa nach einem
+  // Release, wenn die alte Datei fehlt) – sonst bliebe der Klick auf „Jetzt vorbestellen" stumm.
+  const contactHref = useHref(HOME_TARGETS.contact)
+  // Der Platzhalter steht nur im Gate (SSR); nach dem Filmstart gibt es keinen Klappknopf mehr.
+  const [more] = useState(() => document.querySelector<HTMLElement>('#hero .p1s-more'))
+  const [host, setHost] = useState<HTMLElement | null>(null)
+  const [prices, setPrices] = useState(false)
+  const [dialog, setDialog] = useState<PreorderSection | null>(null)
+  const [status, setStatus] = useState('')
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const resumeRef = useRef(false)
+
+  const openOrder = useCallback(
+    (section: PreorderSection) => {
+      // Das Popup hängt an `body`: zuerst das Vollbild verlassen und den Film anhalten. Es
+      // erscheint erst, wenn das Vollbild verlassen ist – sonst stünde es unsichtbar dahinter.
+      const leave = document.fullscreenElement
+        ? document.exitFullscreen().catch(() => undefined)
+        : undefined
+      const video = videoRef.current
+      resumeRef.current = Boolean(video?.loop && !video.paused)
+      video?.pause()
+      void Promise.all([leave, loadDialog(), i18n.loadNamespaces?.('products')]).then(
+        () => setDialog(section),
+        () => window.location.assign(contactHref),
+      )
+    },
+    [videoRef, i18n, contactHref],
   )
+
+  useEffect(() => {
+    onOrder({ open: openOrder })
+    return () => onOrder(undefined)
+  }, [onOrder, openOrder])
+
+  const closeOrder = () => {
+    setDialog(null)
+    // Nur der stumme Trailer im Gate läuft weiter; den Film startet der Besucher selbst.
+    if (resumeRef.current) void videoRef.current?.play()?.catch(() => undefined)
+    resumeRef.current = false
+  }
+
+  const prefetch = (load: () => Promise<unknown>) => () => {
+    void Promise.all([load(), i18n.loadNamespaces?.('products')]).catch(() => undefined)
+  }
+  const togglePrices = () => {
+    if (prices) {
+      setPrices(false)
+      setStatus(t('products:polaris_one_preorder.prices.closed'))
+      return
+    }
+    const target = document.getElementById(PRICES_ID)
+    void Promise.all([loadPrices(), i18n.loadNamespaces?.('products')]).then(
+      () => {
+        setHost(target)
+        setPrices(true)
+        setStatus(t('products:polaris_one_preorder.prices.opened'))
+      },
+      () => undefined,
+    )
+  }
+  const closePrices = () => {
+    // Fokus zurück an den Klappknopf; die Bühne ruhig ins Bild holen, falls er außer Sicht ist.
+    // Nach dem Filmstart gibt es den Klappknopf nicht mehr – dann „Jetzt vorbestellen" im Film.
+    const toggle = toggleRef.current ?? document.querySelector<HTMLElement>('#hero .p1s-btn-order')
+    if (toggle) {
+      toggle.focus({ preventScroll: true })
+      const box = toggle.getBoundingClientRect()
+      if (box.top < 96 || box.bottom > window.innerHeight - 24) {
+        toggle.scrollIntoView?.({
+          block: 'center',
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        })
+      }
+    }
+    setPrices(false)
+    setStatus(t('products:polaris_one_preorder.prices.closed'))
+  }
+
+  return (
+    <>
+      {mode === 'gate' ? (
+        <PolarisOneRegie cut={cut} slot={slot} onStart={onStart} />
+      ) : (
+        <PolarisOnePlayer {...player} order={openOrder} />
+      )}
+      {more &&
+        mode === 'gate' &&
+        createPortal(
+          <button
+            ref={toggleRef}
+            type="button"
+            className="p1s-toggle"
+            aria-expanded={prices}
+            aria-controls={PRICES_ID}
+            onClick={togglePrices}
+            onPointerEnter={prefetch(loadPrices)}
+            onFocus={prefetch(loadPrices)}
+          >
+            <span>{t('polaris_one.price.toggle')}</span>
+            <ChevronDown aria-hidden="true" />
+          </button>,
+          more,
+        )}
+      <span className="sr-only" role="status">
+        {status}
+      </span>
+      {host &&
+        createPortal(
+          <Suspense fallback={null}>
+            <PolarisOnePrices
+              open={prices}
+              onOrder={() => openOrder('prices')}
+              onClose={closePrices}
+              onPrefetchOrder={prefetch(loadDialog)}
+            />
+          </Suspense>,
+          host,
+        )}
+      {dialog && (
+        <Suspense fallback={null}>
+          <PolarisOnePreorderDialog section={dialog} onClose={closeOrder} />
+        </Suspense>
+      )}
+    </>
+  )
+}
 
 export default PolarisOneOverlay

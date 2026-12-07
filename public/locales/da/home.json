@@ -399,12 +399,14 @@
       "To værdier."
     ],
     "price": {
-      "amount": "990 €",
-      "label": "Early Bird",
+      "badge": "Forudbestilling",
+      "delivery": "Forventet levering fra begyndelsen af 2. kvartal 2027",
+      "from": "fra",
+      "amount": "790 €",
+      "list": "Listepris 1.490 €",
       "vat": "ekskl. moms",
-      "deposit": "495 € i depositum",
-      "deposit_note": "ved forudbestilling · levering fra 2. kvartal 2027",
-      "short": "Early Bird 990 € ekskl. moms · 495 € i depositum · fra 2. kvartal 2027"
+      "toggle": "Alle forsalgspriser",
+      "short": "Forudbestilling · fra 790 € ekskl. moms · forventet levering fra begyndelsen af 2. kvartal 2027"
     },
     "start": "Afspil filmen med lyd",
     "preorder": "Forudbestil nu",
@@ -476,9 +478,9 @@
       "fullscreen_exit": "Afslut fuld skærm"
     },
     "end": {
-      "eyebrow": "Forudbestilling · fra 2. kvartal 2027",
-      "title": "Early Bird 990 €.",
-      "deposit_note": "ved forudbestilling",
+      "eyebrow": "Forudbestilling · forventet levering fra begyndelsen af 2. kvartal 2027",
+      "title": "Fra 790 €.",
+      "note": "Listepris 1.490 € · ekskl. moms · forsalgspriser for bestillinger til og med 31.03.2027",
       "again": "Se igen"
     },
     "hotspots": [
@@ -497,12 +499,8 @@
     ],
     "log_title": "Måleprotokol",
     "log_note": "Forløb og værdier fra filmen · demoværdier",
-    "mail": {
-      "subject": "Forudbestilling Polaris One",
-      "body": "Hej,\n\njeg vil gerne forudbestille Polaris One.\n\nKlinik / firma:\nKontaktperson:\nAdresse:\nTelefon:\nAntal apparater:\n"
-    },
     "bridge": {
-      "note": "Polaris One · levering fra 2. kvartal 2027",
+      "note": "Polaris One · Forudbestilling t.o.m. 31.03.2027",
       "today": "Kan leveres i dag: IglooPro"
     }
   }

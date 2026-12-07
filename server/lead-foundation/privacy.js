@@ -14,8 +14,8 @@ const { LEAD_JOURNEYS, RETENTION_POLICY_DAYS } = require('./constants')
  *
  * Zwei Dinge, die hier bewusst NICHT passieren:
  *
- *  1. **Es wird keine gesetzliche Frist erfunden.** Fuer sechs der sieben
- *     Journeys gibt es keine freigegebene Aufbewahrungsdauer (`LDC-11`).
+ *  1. **Es wird keine gesetzliche Frist erfunden.** Fuer sieben der acht
+ *     Journeys (seit SC-037) gibt es keine freigegebene Aufbewahrungsdauer (`LDC-11`).
  *     Sie bleiben ohne Loeschdatum — nicht „unbegrenzt", sondern
  *     „unentschieden", und genau so wird es gemeldet. Der Betrieb kann eine
  *     Dauer KONFIGURIEREN; woher sie kommt, steht dann in der Politik.

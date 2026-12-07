@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import PolarisOneBridge from './PolarisOneBridge'
-import { CHAPTER_STARTS, preorderHref } from './polarisOneOrder'
+import { CHAPTER_STARTS } from './polarisOneOrder'
 
 type Chapter = { label: string; title: string; text: string }
 type Props = {
@@ -10,7 +10,6 @@ type Props = {
   /** Block des Szenenworts über der Leiste; der Satz wird dort eingehängt. */
   slot: HTMLElement | null
   onStart: (from: number) => void
-  onOrder: (href: string) => void
 }
 
 const CAPTION_FRAMES = [
@@ -23,16 +22,15 @@ const CAPTION_FRAMES = [
 /**
  * SC-030 „volle Regie" (Owner 2026-11-18): Einblendungen vor dem Filmstart – Hinweis mit Zähler,
  * der Satz zum Schritt (wandert mit dem Wort über der Leiste, Owner 2026-11-18) und die beschriftete
- * Leiste, die den Film am gewählten Schritt startet – und die E-Mail-Adresse der Vorbestellung. Wird nach dem Seitenaufbau nachgeladen und steht deshalb nicht im ersten HTML.
+ * Leiste, die den Film am gewählten Schritt startet. Wird nach dem Seitenaufbau nachgeladen und
+ * steht deshalb nicht im ersten HTML. SC-037 (Owner 2026-12-07): kein mailto mehr – den Öffner des
+ * Vorbestell-Popups meldet das Overlay (`PolarisOnePlayer`) an die Bühne.
  */
-const PolarisOneRegie = ({ cut, slot, onStart, onOrder }: Props) => {
+const PolarisOneRegie = ({ cut, slot, onStart }: Props) => {
   const { t } = useTranslation('home')
   const raw = t('polaris_one.chapters', { returnObjects: true }) as Chapter[] | string
   const chapters = Array.isArray(raw) ? raw : []
   const captionRef = useRef<HTMLSpanElement>(null)
-
-  const orderHref = preorderHref(t('polaris_one.mail.subject'), t('polaris_one.mail.body'))
-  useEffect(() => onOrder(orderHref), [onOrder, orderHref])
 
   useEffect(() => {
     captionRef.current?.animate?.(CAPTION_FRAMES, {

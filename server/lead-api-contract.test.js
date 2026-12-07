@@ -7,7 +7,7 @@ import { createRequire } from 'node:module'
  * AP22 PT22.1 — der gemeinsame Formular-/API-Standard.
  *
  * Geprueft wird genau das, was PT22.1 herstellt: die Journey-Registry auf
- * 7/7, die eine Antwortform, der Fehlervertrag samt Leckschutz und die
+ * 7/7 (seit SC-037 8/8), die eine Antwortform, der Fehlervertrag samt Leckschutz und die
  * Consent-/Abuse-Grundlinie. NICHT geprueft wird die Migration der
  * Endpunkte — die gibt es in PT22.1 bewusst noch nicht, und ein Test, der
  * sie behauptete, waere ein False-Ready-Marker.
@@ -29,8 +29,12 @@ const {
   successEnvelope,
 } = require('./lead-foundation')
 
-/** Der AP22-Launchvertrag, woertlich aus der Aufgabenstellung. */
-const CANONICAL_SEVEN = [
+/**
+ * Der AP22-Launchvertrag, woertlich aus der Aufgabenstellung — erweitert um die
+ * achte Journey `polaris_one_preorder` (SC-037, Owner 2026-12-07; ausdrueckliche
+ * Vertragsaenderung an AP22).
+ */
+const CANONICAL_JOURNEYS = [
   'contact',
   'support',
   'consumer_order',
@@ -38,12 +42,13 @@ const CANONICAL_SEVEN = [
   'practice_order',
   'epigenetics_inquiry',
   'content_download',
+  'polaris_one_preorder',
 ]
 
-describe('PT22.1 · Journey-Registry 7/7', () => {
-  it('fuehrt exakt die sieben kanonischen Journeys — keine mehr, keine weniger', () => {
-    expect(LEAD_JOURNEYS).toEqual(CANONICAL_SEVEN)
-    expect(JOURNEY_REGISTRY.map((journey) => journey.id)).toEqual(CANONICAL_SEVEN)
+describe('PT22.1 · Journey-Registry 8/8', () => {
+  it('fuehrt exakt die acht kanonischen Journeys — keine mehr, keine weniger', () => {
+    expect(LEAD_JOURNEYS).toEqual(CANONICAL_JOURNEYS)
+    expect(JOURNEY_REGISTRY.map((journey) => journey.id)).toEqual(CANONICAL_JOURNEYS)
   })
 
   it('kennt /api/chat nicht als Journey', () => {
@@ -56,13 +61,13 @@ describe('PT22.1 · Journey-Registry 7/7', () => {
   it('leitet die CRM-Ziele aus der Registry ab, statt sie doppelt zu pflegen', () => {
     // Vorher standen Journey-Liste und CRM-Routen an zwei Stellen. Eine neue
     // Journey ohne Route haette den CrmRouter beim Start zerlegt.
-    expect(Object.keys(DEFAULT_JOURNEY_ROUTES).sort()).toEqual([...CANONICAL_SEVEN].sort())
+    expect(Object.keys(DEFAULT_JOURNEY_ROUTES).sort()).toEqual([...CANONICAL_JOURNEYS].sort())
     for (const journey of JOURNEY_REGISTRY) {
       expect(DEFAULT_JOURNEY_ROUTES[journey.id], journey.id).toBe(journey.crmTarget)
       expect(journey.crmTarget, `${journey.id}: CRM-Ziel`).toMatch(/^[a-z][a-z-]+$/u)
     }
     // Und die Ziele sind je Journey verschieden — kein stilles Multiplexing.
-    expect(new Set(Object.values(DEFAULT_JOURNEY_ROUTES)).size).toBe(7)
+    expect(new Set(Object.values(DEFAULT_JOURNEY_ROUTES)).size).toBe(8)
   })
 
   it('sagt je Journey ehrlich, wo sie wirklich steht', () => {
@@ -70,12 +75,14 @@ describe('PT22.1 · Journey-Registry 7/7', () => {
       JOURNEY_REGISTRY.filter((journey) => journey.state === state).map((journey) => journey.id)
 
     // AP22 PT22.5 hat `roi_report` und `practice_order` migriert; seither
-    // laufen ALLE sieben auf der Foundation — jede mit echtem Slice auf Platte.
+    // laufen ALLE auf der Foundation — jede mit echtem Slice auf Platte. Die
+    // achte (SC-037) kam gleich so dazu.
     expect(byState(JOURNEY_FOUNDATION_STATES.ON_FOUNDATION).sort()).toEqual([
       'consumer_order',
       'contact',
       'content_download',
       'epigenetics_inquiry',
+      'polaris_one_preorder',
       'practice_order',
       'roi_report',
       'support',
@@ -259,6 +266,7 @@ describe('PT22.1 · Fehlervertrag', () => {
       'content-download',
       'roi-report',
       'practice-order',
+      'polaris-one-preorder',
     ]
     const thrown = new Set()
     for (const slice of slices) {
@@ -287,6 +295,7 @@ describe('PT22.1 · Consent- und Abuse-Grundlinie', () => {
     'consumer-order',
     'epigenetics-inquiry',
     'content-download',
+    'polaris-one-preorder',
   ]
 
   it('verlangt in jedem Foundation-Slice Verarbeitungs-Consent MIT Nachweis', () => {
@@ -313,9 +322,11 @@ describe('PT22.1 · Consent- und Abuse-Grundlinie', () => {
     const withMarketing = slices.filter((slice) =>
       readFileSync(`server/${slice}.js`, 'utf8').includes('marketingConsent'),
     )
-    // Support ist die eine Ausnahme: eine Supportanfrage fragt bewusst keine
+    // Support ist eine Ausnahme: eine Supportanfrage fragt bewusst keine
     // Marketing-Einwilligung ab. Das ist Bestand, kein Versehen — und es steht
     // als Luecke im LEAD-DATA-CONTRACT, statt hier stillschweigend zu gelten.
+    // Die Vorbestellung (SC-037) ist die zweite: aus einer Bestellung entsteht
+    // keine Marketing-Einwilligung (CONSENT-CONTRACT C-14), sie wird nicht gefragt.
     expect(withMarketing.sort()).toEqual([
       'consumer-order',
       'contact-lead',

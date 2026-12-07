@@ -303,9 +303,10 @@ describe('PT22.6 · content_download', () => {
   })
 })
 
-describe('PT22.6 · Registry 7/7 und gemeinsamer Vertrag', () => {
-  it('fuehrt alle sieben Journeys als ON_FOUNDATION mit Endpunkt und Slice', () => {
-    expect(LEAD_JOURNEYS).toHaveLength(7)
+describe('PT22.6 · Registry 8/8 und gemeinsamer Vertrag', () => {
+  it('fuehrt alle acht Journeys als ON_FOUNDATION mit Endpunkt und Slice', () => {
+    // SC-037: `polaris_one_preorder` ist die achte.
+    expect(LEAD_JOURNEYS).toHaveLength(8)
     for (const journey of JOURNEY_REGISTRY) {
       expect(journey.state, journey.id).toBe(JOURNEY_FOUNDATION_STATES.ON_FOUNDATION)
       expect(journey.endpoint, journey.id).toMatch(/^\/api\//u)
@@ -315,7 +316,7 @@ describe('PT22.6 · Registry 7/7 und gemeinsamer Vertrag', () => {
     }
   })
 
-  it('hat fuer alle sieben Ziele einen Adapter, sobald die Umgebung ihn hergibt', () => {
+  it('hat fuer alle acht Ziele einen Adapter, sobald die Umgebung ihn hergibt', () => {
     // Vorher hatten `epigenetics` und `resources` in KEINER Konfiguration
     // einen Adapter — sie bauten `new CrmRouter()` ohne alles.
     for (const [slice, target] of [
@@ -326,6 +327,7 @@ describe('PT22.6 · Registry 7/7 und gemeinsamer Vertrag', () => {
       ['practice-order', 'CRM_TARGET'],
       ['epigenetics-inquiry', 'epigenetics'],
       ['content-download', 'resources'],
+      ['polaris-one-preorder', 'CRM_TARGET'],
     ]) {
       const source = codeOf(`server/${slice}.js`)
       expect(source, `${slice}: registriert einen Adapter`).toMatch(/adapters(\[|\.)/u)

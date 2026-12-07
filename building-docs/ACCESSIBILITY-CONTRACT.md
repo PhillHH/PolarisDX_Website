@@ -199,6 +199,8 @@ ohne Maus?".
 | **ChapterNav unter `lg`**                        | natives `<details>`/`<summary>`, `Enter` oeffnet           | —                                                      | `Tab` fuehrt in die Kapitelliste                    | UA-Standard                | —                                       | keine                                   |
 | **Tabellen-Scrollbereiche**                      | `div[role=region][tabindex=0][aria-label]`                 | —                                                      | per `Tab` erreichbar, Pfeiltasten scrollen          | —                          | —                                       | keine                                   |
 | **Resource Gate** (`/de/epigenetics/unterlagen`) | `Enter` auf `button[aria-expanded]`                        | inline                                                 | `Tab` fuehrt ins Formular                           | — (Aufklapper)             | **Ausloeser nach „Abbrechen" (PT24.2)** | keine                                   |
+| **Polaris-One-Preise** (Startseite, SC-037)      | `Enter`/`Space`, `aria-expanded` + `aria-controls`         | inline (Abschnitt unter der Buehne)                    | H2 des Bereichs (`tabIndex=-1`)                     | — (Aufklapper)             | Klappknopf (auch nach „Schliessen“)     | keine                                   |
+| **Vorbestell-Popup** (Startseite, SC-037)        | `Enter` auf „Jetzt vorbestellen“ (`aria-haspopup`)         | modal, `aria-modal="true"`, `body` gesperrt            | in den Dialog (`useFocusTrap`)                      | schliesst (ausser Senden)  | ausloesender Knopf                      | **ja** (`Dialog`)                       |
 | **Slider/Carousel**                              | —                                                          | **existiert nicht** im geprueften Scope                | —                                                   | —                          | —                                       | —                                       |
 
 **Keyboard Traps: 0.** Auf acht repraesentativen Routen wurde 60 Schritte weit
@@ -211,6 +213,27 @@ verschiedene Ziele). Laengste Wiederholung desselben Knotens: **1**.
 
 **Doppelte Tabziele Desktop/Mobil: 0** — Header und ChapterNav rendern beide
 Fassungen ins DOM, die jeweils andere ist `display:none` und damit kein Tabziel.
+
+**Nachtrag SC-037 (2026-12-07) — Soll nach Bauplan, noch nicht im Browser gemessen.** Die Zeilen
+„Polaris-One-Preise“ und „Vorbestell-Popup“ beschreiben die Zusagen der Startseite aus SC-037. Die
+Messung (pt24.2/pt24.6, dazu die Zustaende „Preise offen“ und „Popup offen“) folgt mit dem
+Preview-Release.
+
+- Klappknopf: kommt mit dem nachgeladenen Teil der Buehne in einen Platzhalter fester Hoehe (ohne
+  JavaScript kein toter Knopf); `aria-expanded` und `aria-controls` auf `#polaris-one-prices`. Nach dem
+  Oeffnen Fokus auf die H2 des Bereichs, beim Schliessen zurueck auf den Klappknopf. Die Tabelle ist eine
+  echte `<table>` mit `<caption>` und `<th scope>`.
+- Popup: `src/components/ui/Dialog.tsx` per Portal an `document.body` (`#hero` ist `isolation: isolate`,
+  und der Film kann im Vollbild laufen; vor dem Oeffnen wird das Vollbild verlassen und der Film
+  angehalten). Waehrend des Sendens sind Schliessen und `Escape` gesperrt.
+- Formular: sieben native Radios ohne Vorauswahl, Anzahl mit −/+, Felder mit `autocomplete` und
+  `inputmode`, zwei Pflicht-Haekchen ohne Vorauswahl. Bei Fehlern `aria-invalid` und `aria-describedby`,
+  Fokus auf das erste Fehlerfeld, Meldungen zum ganzen Formular oben ueber `Alert`. Summen und
+  Zustandswechsel werden per `aria-live` angesagt; der Erfolg steht in `role="status"`, der Fokus geht auf
+  seinen Titel.
+- Honeypot `_hp` per Klasse versteckt, nicht per `style`; die Entkopplung aus §5 gilt auch hier.
+  `prefers-reduced-motion: reduce` gilt fuer Hoehenbewegung und Einblendung.
+- Ohne JavaScript bleibt „Jetzt vorbestellen“ ein Link zum Kontaktformular.
 
 ---
 

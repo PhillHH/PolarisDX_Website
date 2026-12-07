@@ -1,0 +1,253 @@
+/* SC-037 (Owner 2026-12-07, Entwurf 1 „Kompakt mit Aufklappen"): Klappbereich „Vorverkaufspreise"
+   unter der Polaris-One-Bühne. Kommt mit dem nachgeladenen Teil, nie im Startseiten-HTML (der Name
+   der Datei beginnt bewusst nicht mit „home-"). Präfix p1p-; Farben nur aus der Palette. */
+#polaris-one-prices {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  color: #083358;
+}
+.p1p-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.p1p-fold.is-open {
+  grid-template-rows: 1fr;
+}
+.p1p-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+.p1p-pad {
+  padding-top: clamp(56px, 6.5vw, 88px);
+  padding-bottom: clamp(48px, 5.5vw, 72px);
+  border-bottom: 1px solid #e8eef5;
+}
+.sc025-head.p1p-head {
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+.p1p-title {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.p1p-title:focus {
+  outline: none;
+}
+.p1p-title:focus-visible {
+  outline: 2px solid #1b67b1;
+  outline-offset: 6px;
+}
+
+/* Tabelle links, „Auf einen Blick" rechts (Handy: darunter) */
+.p1p-grid {
+  display: grid;
+  align-items: start;
+  gap: clamp(32px, 4.5vw, 72px);
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+}
+
+/* Tabelle im Design der Preisliste des Owners: „01 Vorverkaufspreise", Kopf in Großbuchstaben,
+   graue Marke Listenpreis, blaue Marke Vorauszahlung, letzte Zeile hinterlegt, Endpreise rechts. */
+.p1p-table {
+  min-width: 0;
+  color: #0a2f4e;
+  font-variant-numeric: tabular-nums;
+}
+/* zwei Klassen: `.sc025 p` setzt die Abstände sonst zurück */
+.p1p-table .p1p-table-title {
+  display: flex;
+  align-items: baseline;
+  margin: 0 0 12px;
+  color: #1b67b1;
+  font-size: 15px;
+  font-weight: 700;
+  gap: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.p1p-table-title span:first-child {
+  color: #5e6a78;
+  font-weight: 600;
+}
+.p1p-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.p1p-table th,
+.p1p-table td {
+  padding: 13px 14px;
+  text-align: left;
+  vertical-align: middle;
+}
+.p1p-table thead th {
+  border-bottom: 2px solid #0a2f4e;
+  color: #5e6a78;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.p1p-table thead th:last-child,
+.p1p-table .p1p-total {
+  text-align: right;
+}
+.p1p-table tbody th,
+.p1p-table tbody td {
+  border-bottom: 1px solid #e8eef5;
+  font-weight: 400;
+}
+.p1p-table td {
+  white-space: nowrap;
+}
+.p1p-table .p1p-total {
+  color: #0a2f4e;
+  font-size: 17px;
+  font-weight: 700;
+}
+.p1p-table .is-list .p1p-amount,
+.p1p-table .is-list td:not(.p1p-total) {
+  color: #5e6a78;
+}
+.p1p-table .is-prepay > * {
+  background: #e6f5fc;
+}
+.p1p-table .is-prepay .p1p-total {
+  color: #1b67b1;
+  font-size: 19px;
+}
+.p1p-mark {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.p1p-mark.is-list {
+  background: #5e6a78;
+}
+.p1p-mark.is-prepay {
+  background: #1b67b1;
+}
+.p1p-table .p1p-footnote {
+  margin: 14px 0 0;
+  color: #5e6a78;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+/* Auf einen Blick */
+.p1p-glance {
+  padding: 26px 26px 28px;
+  background: #e6f5fc;
+}
+.p1p-glance .p1p-glance-title {
+  margin: 0 0 16px;
+}
+.p1p-list {
+  display: grid;
+  margin: 0;
+  padding: 0 0 0 18px;
+  gap: 10px;
+  list-style: square;
+}
+.p1p-list li {
+  color: #0a2f4e;
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+.p1p-list li::marker {
+  color: #1b67b1;
+}
+.p1p-glance .p1p-order {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 20px;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.p1p-order:focus-visible,
+.p1p-close:focus-visible {
+  outline: 2px solid #083358;
+  outline-offset: 3px;
+}
+
+/* Unten: „Schließen" */
+.p1p-foot {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+.p1p-close {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  padding: 0 20px;
+  border: 1px solid #1b67b1;
+  background: #ffffff;
+  color: #1b67b1;
+  cursor: pointer;
+  font-size: 14.5px;
+  font-weight: 500;
+  gap: 10px;
+}
+.p1p-close:hover {
+  background: #e6f5fc;
+}
+.p1p-close svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transform: rotate(180deg);
+}
+
+@media (max-width: 900px) {
+  .p1p-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .p1p-table table {
+    font-size: 14.5px;
+  }
+  .p1p-table th,
+  .p1p-table td {
+    padding: 11px 8px;
+  }
+  .p1p-table thead th {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+  }
+  .p1p-table .p1p-total {
+    font-size: 15.5px;
+  }
+  .p1p-table .is-prepay .p1p-total {
+    font-size: 17px;
+  }
+  .p1p-mark {
+    display: block;
+    width: max-content;
+    margin: 6px 0 0;
+    font-size: 10.5px;
+  }
+  .p1p-glance {
+    padding: 22px 18px 24px;
+  }
+}
+
+/* Bewegung reduzieren: sofort auf und zu */
+@media (prefers-reduced-motion: reduce) {
+  .p1p-fold {
+    transition: none;
+  }
+}

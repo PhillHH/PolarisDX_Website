@@ -30,6 +30,8 @@ const ROUTES = [
   '/api/content-download',
   '/api/roi-report',
   '/api/practice-order',
+  // SC-037 (Owner 2026-12-07): die achte Schreibroute.
+  '/api/polaris-one-preorder',
 ]
 
 const contactBody = (overrides = {}) => ({

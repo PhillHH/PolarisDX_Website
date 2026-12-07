@@ -1,5 +1,5 @@
 /**
- * AP22 PT22.1 — die sieben kanonischen Journeys.
+ * AP22 PT22.1 — die kanonischen Journeys: sieben aus AP22, seit SC-037 acht.
  *
  * Bis AP21 kannte die Foundation fuenf. Zwei fehlten, und beide fehlten aus
  * einem konkreten Grund, nicht aus Versehen:
@@ -15,6 +15,11 @@
  * eigentliche Umstellung der Endpunkte gehoert zu PT22.2+ — der Zustand je
  * Journey steht deshalb ausdruecklich in `JOURNEY_REGISTRY`, damit niemand
  * einen Registry-Eintrag mit einer fertigen Journey verwechselt.
+ *
+ * SC-037 (Owner 2026-12-07) — die achte Journey `polaris_one_preorder`: die
+ * Vorbestellung des Polaris One aus dem Popup der Startseite. Das ist eine
+ * ausdrueckliche Vertragsaenderung an AP22 (LEAD-DATA-CONTRACT M-02) und steht
+ * so im SC-Eintrag; vorher lief die Vorbestellung als mailto ohne Speicherung.
  *
  * `/api/chat` ist KEINE Journey und steht bewusst nicht in dieser Liste.
  */
@@ -81,6 +86,15 @@ const JOURNEY_REGISTRY = Object.freeze([
     crmTarget: 'resources',
     state: JOURNEY_FOUNDATION_STATES.ON_FOUNDATION,
     slice: 'server/content-download.js',
+  }),
+  Object.freeze({
+    id: 'polaris_one_preorder',
+    // SC-037 (Owner 2026-12-07): verbindliche Vorbestellung des Polaris One.
+    // Eigenes CRM-Ziel, die drei Vorbestell-Postfaecher stehen im Slice.
+    endpoint: '/api/polaris-one-preorder',
+    crmTarget: 'preorder',
+    state: JOURNEY_FOUNDATION_STATES.ON_FOUNDATION,
+    slice: 'server/polaris-one-preorder.js',
   }),
 ])
 
@@ -164,13 +178,18 @@ const DEDUP_POLICIES = Object.freeze({
     windowMs: 24 * 60 * 60_000,
     fields: Object.freeze(['email', 'assetId']),
   }),
+  // SC-037: dieselbe Praxis bestellt dieselbe Stufe in derselben Anzahl.
+  polaris_one_preorder: Object.freeze({
+    windowMs: 30 * 60_000,
+    fields: Object.freeze(['email', 'organization', 'variant', 'quantity']),
+  }),
 })
 
 /**
  * Aufbewahrungsfristen in Tagen.
  *
  * Hier steht NUR, was wirklich entschieden ist. Fuer `support` hat AP20
- * 90 Tage festgelegt; fuer die uebrigen sechs Journeys gibt es keine
+ * 90 Tage festgelegt; fuer die uebrigen sieben Journeys gibt es keine
  * freigegebene Frist. `null` heisst genau das — nicht "unbegrenzt" und nicht
  * "noch nicht implementiert", sondern: die Entscheidung fehlt. Eine Frist zu
  * erfinden waere eine datenschutzrechtliche Aussage, die dieser Task nicht
@@ -184,6 +203,8 @@ const RETENTION_POLICY_DAYS = Object.freeze({
   practice_order: null,
   epigenetics_inquiry: null,
   content_download: null,
+  // SC-037: Vorbestellung und Nachweis — Frist offen (LD-29, Owner-Entscheidung).
+  polaris_one_preorder: null,
 })
 
 const OUTBOX_STATUSES = Object.freeze({

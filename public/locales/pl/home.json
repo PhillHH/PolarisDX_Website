@@ -399,12 +399,14 @@
       "Dwa wyniki."
     ],
     "price": {
-      "amount": "990 €",
-      "label": "Early Bird",
+      "badge": "Przedsprzedaż",
+      "delivery": "Dostawa przewidywana od początku II kw. 2027",
+      "from": "od",
+      "amount": "790 €",
+      "list": "Cena katalogowa 1 490 €",
       "vat": "plus VAT",
-      "deposit": "495 € zaliczki",
-      "deposit_note": "przy zamówieniu przedpremierowym · dostawa od II kw. 2027",
-      "short": "Early Bird 990 € plus VAT · 495 € zaliczki · od II kw. 2027"
+      "toggle": "Wszystkie ceny w przedsprzedaży",
+      "short": "Przedsprzedaż · od 790 € plus VAT · dostawa przewidywana od początku II kw. 2027"
     },
     "start": "Odtwórz film z dźwiękiem",
     "preorder": "Zamów przedpremierowo",
@@ -476,9 +478,9 @@
       "fullscreen_exit": "Zamknij pełny ekran"
     },
     "end": {
-      "eyebrow": "Przedsprzedaż · od II kw. 2027",
-      "title": "Early Bird 990 €.",
-      "deposit_note": "przy zamówieniu przedpremierowym",
+      "eyebrow": "Przedsprzedaż · dostawa przewidywana od początku II kw. 2027",
+      "title": "Od 790 €.",
+      "note": "Cena katalogowa 1 490 € · plus VAT · ceny w przedsprzedaży dla zamówień do 31.03.2027",
       "again": "Obejrzyj ponownie"
     },
     "hotspots": [
@@ -497,12 +499,8 @@
     ],
     "log_title": "Protokół pomiaru",
     "log_note": "Przebieg i wartości z filmu · wartości demonstracyjne",
-    "mail": {
-      "subject": "Zamówienie przedpremierowe Polaris One",
-      "body": "Dzień dobry,\n\nchcę zamówić Polaris One w przedsprzedaży.\n\nGabinet / firma:\nOsoba kontaktowa:\nAdres:\nTelefon:\nLiczba urządzeń:\n"
-    },
     "bridge": {
-      "note": "Polaris One · dostawa od II kw. 2027",
+      "note": "Polaris One · Przedsprzedaż do 31.03.2027",
       "today": "Dostępny dziś: IglooPro"
     }
   }

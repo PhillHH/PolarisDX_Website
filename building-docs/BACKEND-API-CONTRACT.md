@@ -192,11 +192,43 @@ Pfadbenennung entscheidet AP22 PT22.1; verbindlich ist die **Zuständigkeit**.
 | **ROI-Report**          | Report anfordern (Lead-Magnet-Kandidat) | öffentlich                                         | Formular (streng)                     | **erforderlich** | **Pflicht**             | Report-Erzeugung + Zustell-Job + Lead-Job | Wartezustand ohne Zustellzusage                      |
 | **Epigenetik-Inquiry**  | eigene Strecke (`DEC-RL-011`)           | öffentlich                                         | Formular (streng)                     | **erforderlich** | **Pflicht**             | CRM mit eigenem Routing + Mail-Job        | Panel-/Herkunftskontext als Felder                   |
 | **Gated Content**       | Lead-Magnet, `content_download`         | öffentlich am Gate; **Asset-Zugriff kontrolliert** | Formular (streng)                     | **erforderlich** | **Pflicht**             | CRM- + Zustell-/Entitlement-Job           | Gate-UX, kein direkter Assetlink                     |
+| **Vorbestellung**       | Polaris One vorbestellen (SC-037)       | öffentlich                                         | Formular (streng)                     | **erforderlich** | **Pflicht vor Antwort** | Team- + Bestätigungsmail (`preorder`)     | Popup auf der Startseite; Codes lokalisiert × 10     |
 | ~~Chat~~                | —                                       | —                                                  | —                                     | —                | —                       | —                                         | **entfällt (API-20)**                                |
 
 **Asset-Auslieferung (Gated Content):** Das Asset darf nicht allein über eine frei erratbare
 `/downloads/`-URL erreichbar sein, wenn echtes Gating beabsichtigt ist. Ob ein zeitlich begrenzter
 Entitlement-Link nötig ist, entscheidet AP19 PT19.3.7–.8. _(Gate 10)_
+
+**Nachtrag SC-037 (2026-12-07) — `POST /api/polaris-one-preorder`** (Journey `polaris_one_preorder`,
+Vertragsänderung an AP22, `LEAD-DATA-CONTRACT.md` §28). Festgelegt nach dem Bauplan SC-037, nicht nachgemessen:
+
+- **Kette:** Fetch-Metadata-Guard → `formLimiter` (an erster Stelle, geteilt mit allen Formularrouten) →
+  `jsonForm` (64 KB, nur JSON-Objekt) → Key-Format → `handleJourney`. Header `Content-Type: application/json`
+  und `Idempotency-Key` (Pflicht).
+- **Eingabeschema (API-03):** Pflicht sind `tier` (0–6), `quantity` (1–20), `organization` (2–200), `name`
+  (2–160), `email`, `street`, `postcode`, `city`, `country`, `locale`, `bindingConfirmation === true`,
+  `processingConsent === true` sowie `priceListVersion` und `bindingTextVersion` gleich den
+  Serverkonstanten (sonst `OFFER_CHANGED`); dazu die Browserzeitpunkte `bindingAcceptedAt` und
+  `consentAcceptedAt`. Freiwillig:
+  `phone`, `message` (bis 4000). `section` aus `hero`, `prices`, `film`, `endcard`. Honeypot `_hp`.
+  Beträge aus dem Browser werden ignoriert; der Server rechnet selbst (API-04).
+- **Antworten:** 202 im gemeinsamen Envelope (`success`, `requestId`, `journey`, `state`, `reference` =
+  Vorbestellnummer `PO1-…`, `deliveryPending`, `providerConfigured`, `data.receivedAt` als ISO-Serverzeit,
+  `data.confirmationMail` mit `SENT`, `PENDING`, `NOT_SENT` oder `UNKNOWN`) · 200 `IGNORED` (Honeypot,
+  nichts gespeichert) · 400 `VALIDATION_FAILED` mit `fieldErrors` (weitere 400er nur aus dem bestehenden
+  Katalog) · 409 `IDEMPOTENCY_CONFLICT` · 409 `OFFER_CHANGED` (Preisliste oder Erklärungsfassung nicht
+  mehr gültig; die Seite muss neu geladen werden) · 410 `PREORDER_CLOSED` ab `2027-03-31T22:00:00Z` ·
+  429 `RATE_LIMITED` vom Limiter · 403, 413, 415 und 400 `INVALID_JSON` von Guard und Parser wie bei allen
+  Schreibrouten (`SECURITY-CONTRACT.md` §6).
+- **Fehlercodes (M-05):** Neu im `ERROR_CATALOG` sind `OFFER_CHANGED` (409) und `PREORDER_CLOSED` (410),
+  beide nicht wiederholbar; weitere neue Codes nur, wenn der Slice sie wirklich wirft. Zwei Codes teilen
+  sich 409 — der Client unterscheidet nach `code`, nicht nach dem Status. Der Client übersetzt die Codes in
+  allen zehn Sprachen (API-10).
+- **Client:** `src/api/polarisOnePreorder.ts` nach dem Muster `src/api/practiceOrder.ts` (liest
+  `fieldErrors` und `retryable`). Der Idempotency-Key bleibt bei wiederholbaren Fehlern; einen neuen gibt
+  es nur nach endgültiger Ablehnung oder nach `IDEMPOTENCY_CONFLICT` mit geändertem Inhalt.
+- **Bedeutung der Antwort (API-01):** 202 heißt gespeichert — weder zugestellt noch im Sinne der AGB
+  angenommen. Die Oberfläche zeigt eine Eingangsbestätigung, keinen Vertragsschluss.
 
 ### 5.2 Verarbeitungsablauf
 
@@ -329,7 +361,7 @@ Kein Test darf ein echtes CRM oder einen echten Mailversand auslösen.
 | **A-T12** | keine Interna in Fehlern                              | kein Stacktrace, kein Providerkörper, keine internen Adressen       |
 | **A-T13** | Consent-Trennung                                      | Absendung ohne Marketing-Häkchen erzeugt keinen Marketing-Consent   |
 | **A-T14** | `/api/chat`                                           | im Zielzustand **404**                                              |
-| **A-T15** | je Journey ein Ende-zu-Ende-Fall                      | sechs Journeys aus §5.1                                             |
+| **A-T15** | je Journey ein Ende-zu-Ende-Fall                      | sieben Journeys aus §5.1 (Vorbestellung seit SC-037)                |
 
 _(AP27 PT27.2, PT27.3)_
 

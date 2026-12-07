@@ -134,7 +134,27 @@ Alle Pfade laufen oeffentlich ueber `https://<origin>/api/*` → SSR-Proxy → B
 | GET `/api/content-download/asset/:assetId` | —           | Asset-ID ≤64 + Entitlement-ID + Token (nur SHA-256 gespeichert), Ablauf, Download-Budget; erst Anspruch, dann Aufloesung                                              | —                                      | `downloadLimiter` 30 / 15 min | —                                                       | `no-store, private`, `no-referrer`, `noindex`; kein Pfad vom Client                                                                                            |
 | POST `/api/roi-report`                     | 64 KB       | Zahlen nur fuer benannte Felder, `                                                                                                                                    | x                                      | < 1e9`; area/locale Allowlist | Processing Pflicht, Marketing getrennt                  | Limiter, `_hp`                                                                                                                                                 | wie oben | PDF serverseitig; Empfaenger fest |
 | POST `/api/practice-order`                 | 64 KB       | Produkt Allowlist, Mengengrenzen, Adressfelder begrenzt                                                                                                               | Processing Pflicht, Marketing getrennt | Limiter, `_hp`                | wie oben                                                | Empfaenger haengt an der Journey                                                                                                                               |
+| POST `/api/polaris-one-preorder`           | 64 KB       | tier 0–6, quantity 1–20, organization 2–200, name 2–160, email, street/postcode/city/country, locale Pflicht; phone, message ≤4000 optional; Fassungen wie Server     | Processing + Verbindlichkeit Pflicht   | Limiter, `_hp`                | wie oben                                                | Empfaenger fest im Server (nicht mehr im Bundle); Betraege rechnet der Server; ab `2027-03-31T22:00:00Z` `PREORDER_CLOSED`; keine Zahlung (§6.1.1)             |
 | alles andere                               | —           | —                                                                                                                                                                     | —                                      | —                             | —                                                       | JSON 404 `NOT_FOUND`                                                                                                                                           |
+
+#### 6.1.1 Nachtrag SC-037 (2026-12-07): achte Schreibroute `POST /api/polaris-one-preorder`
+
+- **Auftrag:** Owner 2026-12-07 (SC-037): Vorbestellung des Polaris One per Formular im Popup der Startseite statt
+  `mailto:`; neue Journey `polaris_one_preorder` (`LEAD-DATA-CONTRACT.md` §28).
+- **Kette wie bei allen Schreibrouten (§6):** Fetch-Metadata-Guard → `formLimiter` an erster Stelle (geteilt, 5 / 15 min
+  je IP) → `jsonForm` (64 KB, nur JSON-Objekt) → Key-Format → `handleJourney`. Damit gibt es **acht** POST-Journeys und
+  das GET-Einloesen (vorher sieben); §11.3 und §13.3 bleiben Messstand PT26.3.
+- **Schutz:** Honeypot `_hp` (200 `IGNORED`, nichts gespeichert), Idempotency-Key Pflicht (Replay = gleicher Vorgang,
+  anderer Body = 409), Schema aus benannten Feldern. Unbekannte Felder und vom Browser geschickte Betraege werden
+  ignoriert; der Server rechnet aus seinen eingefrorenen Stufen. Keine IP im Datensatz (nur im Speicher des Limiters).
+- **Empfaenger:** Die drei Vorbestell-Postfaecher stehen als Konstante in `server/polaris-one-preorder.js` (Muster wie
+  `CONSUMER_ORDER_RECIPIENTS`) und nicht mehr im Frontend-Bundle (`src/components/home/polarisOneOrder.ts`, `mailto:`).
+  Gleiche Klasse wie SEC-35: geschaeftliche Adressen fest im Code, kein Credential, kein Relay (API-18, API-23).
+- **Keine Zahlung:** `Permissions-Policy` `payment=()` bleibt; die Website nimmt keine Zahlung an (DEC-RL-015).
+- **Preview:** `docker-compose.preview.yml` setzt `APP_ENV=preview`; das Backend erzwingt den Trockenlauf (gespeichert
+  ja, zugestellt nein).
+- **Beweis (laut Bauplan, Ergebnis im AP-STATE):** `server/api-security.endpoint.test.js` (`ROUTES` um die Route
+  ergaenzt), `server/polaris-one-preorder.endpoint.test.js`, `server/preview-isolation.endpoint.test.js`.
 
 ### 6.2 Fehler- und Log-Vertrag
 

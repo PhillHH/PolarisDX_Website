@@ -119,6 +119,14 @@ const PrivacyPage = () => {
           <h3 className={subHeadingClass}>{t('privacy.section6.support_title')}</h3>
           <p>{t('privacy.section6.support_content')}</p>
 
+          {/* SC-037 (Owner 2026-12-07): Vorbestellung Polaris One. Sprungziel des Datenschutz-
+              Links im Vorbestell-Popup; scroll-mt-32 wie die AGB-Anker, damit die feste
+              Kopfzeile die Überschrift nicht verdeckt. Prüfstatus: SCOPE-CHANGELOG SC-037. */}
+          <h3 id="vorbestellung-polaris-one" className={`${subHeadingClass} scroll-mt-32`}>
+            {t('privacy.section6.preorder_title')}
+          </h3>
+          <p>{t('privacy.section6.preorder_content')}</p>
+
           <h3 className={subHeadingClass}>{t('privacy.section6.marketing_title')}</h3>
           <p>{t('privacy.section6.marketing_content')}</p>
         </section>

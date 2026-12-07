@@ -64,6 +64,41 @@ const MAIL_COPY = {
       payback: 'Amortisation',
       months: 'Monate',
     },
+    polarisOnePreorder: {
+      subject: 'Eingang Ihrer Vorbestellung Polaris One – {{reference}}',
+      title: 'Eingang Ihrer Vorbestellung Polaris One',
+      greeting: 'Guten Tag {{name}},',
+      received:
+        'vielen Dank für Ihre Vorbestellung. Sie ist am {{date}} um {{time}} Uhr bei uns eingegangen.',
+      details: 'Ihre Vorbestellung',
+      reference: 'Vorbestellnummer',
+      quantity: 'Polaris One, Anzahl',
+      tier: 'Gewählte Stufe',
+      tierStandard:
+        '{{deposit}} Anzahlung · {{onDelivery}} bei Lieferung · Endpreis {{total}} (je Gerät)',
+      tierList: 'Ohne Anzahlung · {{total}} bei Lieferung (je Gerät)',
+      tierPrepay: '{{deposit}} Vorauszahlung · Endpreis {{total}} (je Gerät)',
+      depositTotal: 'Anzahlung gesamt',
+      deliveryTotal: 'Bei Lieferung gesamt',
+      grandTotal: 'Endpreis gesamt',
+      vat: 'Alle Beträge zzgl. USt.',
+      contact: 'Ihre Angaben',
+      organization: 'Praxis / Firma',
+      name: 'Ansprechperson',
+      address: 'Anschrift',
+      phone: 'Telefon',
+      message: 'Nachricht',
+      confirmations:
+        'Ihre Bestätigungen: verbindliche Vorbestellung (Fassung {{bindingVersion}}), Datenschutzhinweise gelesen (Fassung {{consentVersion}}).',
+      notAcceptance:
+        'Diese E-Mail bestätigt den Eingang Ihrer Vorbestellung; sie ist noch keine Annahme. Der Vertrag kommt mit unserer Auftragsbestätigung zustande.',
+      delivery:
+        'Die Auslieferung erfolgt voraussichtlich ab Anfang Q2 2027; dieser Termin ist unverbindlich.',
+      terms: 'Es gelten unsere AGB. Datenschutzhinweise: {{privacyUrl}}.',
+      questions: 'Bei Fragen antworten Sie einfach auf diese E-Mail.',
+      regards: 'Mit freundlichen Grüßen',
+      team: 'Ihr PolarisDX Team',
+    },
   },
   en: {
     consumerOrder: {
@@ -122,6 +157,40 @@ const MAIL_COPY = {
       perTest: 'Contribution margin per test',
       payback: 'Payback period',
       months: 'months',
+    },
+    polarisOnePreorder: {
+      subject: 'We have received your Polaris One pre-order – {{reference}}',
+      title: 'We have received your Polaris One pre-order',
+      greeting: 'Dear {{name}},',
+      received:
+        'Thank you for your pre-order. We received it on {{date}} at {{time}} (German time).',
+      details: 'Your pre-order',
+      reference: 'Pre-order number',
+      quantity: 'Polaris One, quantity',
+      tier: 'Selected tier',
+      tierStandard:
+        '{{deposit}} deposit · {{onDelivery}} on delivery · final price {{total}} (per device)',
+      tierList: 'No deposit · {{total}} on delivery (per device)',
+      tierPrepay: '{{deposit}} prepayment · final price {{total}} (per device)',
+      depositTotal: 'Total deposit',
+      deliveryTotal: 'Total on delivery',
+      grandTotal: 'Total final price',
+      vat: 'All amounts plus VAT.',
+      contact: 'Your details',
+      organization: 'Practice / company',
+      name: 'Contact person',
+      address: 'Address',
+      phone: 'Phone',
+      message: 'Message',
+      confirmations:
+        'Your confirmations: binding pre-order (version {{bindingVersion}}), privacy notice read (version {{consentVersion}}).',
+      notAcceptance:
+        'This email confirms receipt of your pre-order; it is not yet an acceptance. The contract is concluded with our order confirmation.',
+      delivery: 'Delivery is expected from the beginning of Q2 2027; this date is not binding.',
+      terms: 'Our General Terms and Conditions apply. Privacy notice: {{privacyUrl}}.',
+      questions: 'If you have any questions, simply reply to this email.',
+      regards: 'Kind regards',
+      team: 'Your PolarisDX team',
     },
   },
   pl: {
@@ -182,6 +251,41 @@ const MAIL_COPY = {
       payback: 'Okres zwrotu',
       months: 'miesiące',
     },
+    polarisOnePreorder: {
+      subject: 'Otrzymaliśmy Państwa zamówienie przedpremierowe Polaris One – {{reference}}',
+      title: 'Otrzymaliśmy Państwa zamówienie przedpremierowe Polaris One',
+      greeting: 'Dzień dobry {{name}},',
+      received:
+        'dziękujemy za zamówienie przedpremierowe. Wpłynęło ono do nas {{date}} o godz. {{time}} (czasu niemieckiego).',
+      details: 'Państwa zamówienie przedpremierowe',
+      reference: 'Numer zamówienia przedpremierowego',
+      quantity: 'Polaris One, liczba urządzeń',
+      tier: 'Wybrany wariant',
+      tierStandard:
+        '{{deposit}} zaliczki · {{onDelivery}} przy dostawie · cena końcowa {{total}} (za urządzenie)',
+      tierList: 'Bez zaliczki · {{total}} przy dostawie (za urządzenie)',
+      tierPrepay: '{{deposit}} przedpłaty · cena końcowa {{total}} (za urządzenie)',
+      depositTotal: 'Zaliczka łącznie',
+      deliveryTotal: 'Przy dostawie łącznie',
+      grandTotal: 'Cena końcowa łącznie',
+      vat: 'Do wszystkich kwot należy doliczyć VAT.',
+      contact: 'Państwa dane',
+      organization: 'Gabinet / firma',
+      name: 'Osoba kontaktowa',
+      address: 'Adres',
+      phone: 'Telefon',
+      message: 'Wiadomość',
+      confirmations:
+        'Państwa potwierdzenia: wiążące zamówienie przedpremierowe (wersja {{bindingVersion}}), zapoznanie się z informacjami o ochronie danych (wersja {{consentVersion}}).',
+      notAcceptance:
+        'Ta wiadomość potwierdza otrzymanie Państwa zamówienia przedpremierowego; nie stanowi jeszcze jego przyjęcia. Umowa zostaje zawarta z chwilą naszego potwierdzenia zamówienia.',
+      delivery:
+        'Dostawa przewidywana jest od początku II kwartału 2027 r.; termin ten nie jest wiążący.',
+      terms: 'Obowiązują nasze Ogólne Warunki Handlowe. Ochrona danych: {{privacyUrl}}.',
+      questions: 'W razie pytań wystarczy odpowiedzieć na tę wiadomość.',
+      regards: 'Z poważaniem',
+      team: 'Zespół PolarisDX',
+    },
   },
   fr: {
     consumerOrder: {
@@ -240,6 +344,42 @@ const MAIL_COPY = {
       perTest: 'Marge contributive par test',
       payback: 'Amortissement',
       months: 'mois',
+    },
+    polarisOnePreorder: {
+      subject: 'Nous avons bien reçu votre précommande Polaris One – {{reference}}',
+      title: 'Nous avons bien reçu votre précommande Polaris One',
+      greeting: 'Bonjour {{name}},',
+      received:
+        'Nous vous remercions de votre précommande. Nous l’avons reçue le {{date}} à {{time}} (heure allemande).',
+      details: 'Votre précommande',
+      reference: 'Numéro de précommande',
+      quantity: 'Polaris One, quantité',
+      tier: 'Palier choisi',
+      tierStandard:
+        '{{deposit}} d’acompte · {{onDelivery}} à la livraison · prix final {{total}} (par appareil)',
+      tierList: 'Sans acompte · {{total}} à la livraison (par appareil)',
+      tierPrepay: '{{deposit}} de paiement anticipé · prix final {{total}} (par appareil)',
+      depositTotal: 'Acompte total',
+      deliveryTotal: 'Total à la livraison',
+      grandTotal: 'Prix final total',
+      vat: 'Tous les montants s’entendent hors TVA.',
+      contact: 'Vos informations',
+      organization: 'Cabinet / entreprise',
+      name: 'Personne de contact',
+      address: 'Adresse',
+      phone: 'Téléphone',
+      message: 'Message',
+      confirmations:
+        'Vos confirmations : précommande ferme (version {{bindingVersion}}), informations sur la protection des données lues (version {{consentVersion}}).',
+      notAcceptance:
+        'Cet e-mail confirme la réception de votre précommande ; il ne constitue pas encore une acceptation. Le contrat est conclu par notre confirmation de commande.',
+      delivery:
+        'La livraison est prévue à partir du début du deuxième trimestre 2027 ; cette date est donnée à titre indicatif.',
+      terms:
+        'Nos Conditions Générales de Vente s’appliquent. Protection des données : {{privacyUrl}}.',
+      questions: 'Pour toute question, il vous suffit de répondre à cet e-mail.',
+      regards: 'Cordialement',
+      team: 'Votre équipe PolarisDX',
     },
   },
   it: {
@@ -300,6 +440,42 @@ const MAIL_COPY = {
       payback: 'Ammortamento',
       months: 'mesi',
     },
+    polarisOnePreorder: {
+      subject: 'Abbiamo ricevuto il suo preordine Polaris One – {{reference}}',
+      title: 'Abbiamo ricevuto il suo preordine Polaris One',
+      greeting: 'Gentile {{name}},',
+      received:
+        'La ringraziamo per il suo preordine, che abbiamo ricevuto il {{date}} alle ore {{time}} (ora tedesca).',
+      details: 'Il suo preordine',
+      reference: 'Numero di preordine',
+      quantity: 'Polaris One, quantità',
+      tier: 'Fascia scelta',
+      tierStandard:
+        '{{deposit}} di acconto · {{onDelivery}} alla consegna · prezzo finale {{total}} (per dispositivo)',
+      tierList: 'Senza acconto · {{total}} alla consegna (per dispositivo)',
+      tierPrepay: '{{deposit}} di pagamento anticipato · prezzo finale {{total}} (per dispositivo)',
+      depositTotal: 'Acconto totale',
+      deliveryTotal: 'Totale alla consegna',
+      grandTotal: 'Prezzo finale totale',
+      vat: 'Tutti gli importi si intendono IVA esclusa.',
+      contact: 'I suoi dati',
+      organization: 'Studio / azienda',
+      name: 'Referente',
+      address: 'Indirizzo',
+      phone: 'Telefono',
+      message: 'Messaggio',
+      confirmations:
+        'Le sue conferme: preordine vincolante (versione {{bindingVersion}}), informativa sulla privacy letta (versione {{consentVersion}}).',
+      notAcceptance:
+        'Questa e-mail conferma la ricezione del suo preordine; non costituisce ancora un’accettazione. Il contratto si conclude con la nostra conferma d’ordine.',
+      delivery:
+        'La consegna è prevista a partire dall’inizio del secondo trimestre 2027; questa data non è vincolante.',
+      terms:
+        'Si applicano le nostre Condizioni Generali di Contratto. Informativa sulla privacy: {{privacyUrl}}.',
+      questions: 'Per qualsiasi domanda può semplicemente rispondere a questa e-mail.',
+      regards: 'Cordiali saluti',
+      team: 'Il team PolarisDX',
+    },
   },
   es: {
     consumerOrder: {
@@ -358,6 +534,42 @@ const MAIL_COPY = {
       perTest: 'Margen de contribución por prueba',
       payback: 'Amortización',
       months: 'meses',
+    },
+    polarisOnePreorder: {
+      subject: 'Hemos recibido su pedido anticipado de Polaris One – {{reference}}',
+      title: 'Hemos recibido su pedido anticipado de Polaris One',
+      greeting: 'Estimado/a {{name}}:',
+      received:
+        'Le agradecemos su pedido anticipado. Lo recibimos el {{date}} a las {{time}} (hora alemana).',
+      details: 'Su pedido anticipado',
+      reference: 'Número de pedido anticipado',
+      quantity: 'Polaris One, cantidad',
+      tier: 'Tramo elegido',
+      tierStandard:
+        '{{deposit}} de anticipo · {{onDelivery}} a la entrega · precio final {{total}} (por equipo)',
+      tierList: 'Sin anticipo · {{total}} a la entrega (por equipo)',
+      tierPrepay: '{{deposit}} de pago anticipado · precio final {{total}} (por equipo)',
+      depositTotal: 'Anticipo total',
+      deliveryTotal: 'Total a la entrega',
+      grandTotal: 'Precio final total',
+      vat: 'Todos los importes más IVA.',
+      contact: 'Sus datos',
+      organization: 'Consulta / empresa',
+      name: 'Persona de contacto',
+      address: 'Dirección',
+      phone: 'Teléfono',
+      message: 'Mensaje',
+      confirmations:
+        'Sus confirmaciones: pedido anticipado vinculante (versión {{bindingVersion}}), información sobre protección de datos leída (versión {{consentVersion}}).',
+      notAcceptance:
+        'Este correo electrónico confirma la recepción de su pedido anticipado; todavía no constituye una aceptación. El contrato se celebra con nuestra confirmación de pedido.',
+      delivery:
+        'La entrega está prevista a partir de principios del segundo trimestre de 2027; esta fecha no es vinculante.',
+      terms:
+        'Se aplican nuestros Términos y Condiciones Generales. Protección de datos: {{privacyUrl}}.',
+      questions: 'Si tiene alguna pregunta, responda simplemente a este correo electrónico.',
+      regards: 'Atentamente',
+      team: 'Su equipo de PolarisDX',
     },
   },
   pt: {
@@ -418,6 +630,41 @@ const MAIL_COPY = {
       payback: 'Amortização',
       months: 'meses',
     },
+    polarisOnePreorder: {
+      subject: 'Recebemos a sua pré-encomenda Polaris One – {{reference}}',
+      title: 'Recebemos a sua pré-encomenda Polaris One',
+      greeting: 'Caro(a) {{name}},',
+      received:
+        'Agradecemos a sua pré-encomenda. Recebemo-la a {{date}}, às {{time}} (hora alemã).',
+      details: 'A sua pré-encomenda',
+      reference: 'Número da pré-encomenda',
+      quantity: 'Polaris One, quantidade',
+      tier: 'Escalão escolhido',
+      tierStandard:
+        '{{deposit}} de adiantamento · {{onDelivery}} na entrega · preço final {{total}} (por equipamento)',
+      tierList: 'Sem adiantamento · {{total}} na entrega (por equipamento)',
+      tierPrepay: '{{deposit}} de pré-pagamento · preço final {{total}} (por equipamento)',
+      depositTotal: 'Adiantamento total',
+      deliveryTotal: 'Total na entrega',
+      grandTotal: 'Preço final total',
+      vat: 'A todos os valores acresce IVA.',
+      contact: 'Os seus dados',
+      organization: 'Consultório / empresa',
+      name: 'Pessoa de contacto',
+      address: 'Morada',
+      phone: 'Telefone',
+      message: 'Mensagem',
+      confirmations:
+        'As suas confirmações: pré-encomenda vinculativa (versão {{bindingVersion}}), informações sobre proteção de dados lidas (versão {{consentVersion}}).',
+      notAcceptance:
+        'Este e-mail confirma a receção da sua pré-encomenda; ainda não constitui uma aceitação. O contrato é celebrado com a nossa confirmação de encomenda.',
+      delivery:
+        'A entrega está prevista a partir do início do segundo trimestre de 2027; esta data não é vinculativa.',
+      terms: 'Aplicam-se os nossos Termos e Condições Gerais. Proteção de dados: {{privacyUrl}}.',
+      questions: 'Em caso de dúvidas, basta responder a este e-mail.',
+      regards: 'Com os melhores cumprimentos',
+      team: 'A sua equipa PolarisDX',
+    },
   },
   da: {
     consumerOrder: {
@@ -476,6 +723,41 @@ const MAIL_COPY = {
       perTest: 'Dækningsbidrag pr. test',
       payback: 'Tilbagebetalingstid',
       months: 'måneder',
+    },
+    polarisOnePreorder: {
+      subject: 'Vi har modtaget din forudbestilling af Polaris One – {{reference}}',
+      title: 'Vi har modtaget din forudbestilling af Polaris One',
+      greeting: 'Kære {{name}},',
+      received:
+        'Tak for din forudbestilling. Den blev modtaget hos os den {{date}} kl. {{time}} (tysk tid).',
+      details: 'Din forudbestilling',
+      reference: 'Forudbestillingsnummer',
+      quantity: 'Polaris One, antal',
+      tier: 'Valgt trin',
+      tierStandard:
+        '{{deposit}} i udbetaling · {{onDelivery}} ved levering · slutpris {{total}} (pr. apparat)',
+      tierList: 'Uden udbetaling · {{total}} ved levering (pr. apparat)',
+      tierPrepay: '{{deposit}} i forudbetaling · slutpris {{total}} (pr. apparat)',
+      depositTotal: 'Udbetaling i alt',
+      deliveryTotal: 'Ved levering i alt',
+      grandTotal: 'Slutpris i alt',
+      vat: 'Alle beløb er ekskl. moms.',
+      contact: 'Dine oplysninger',
+      organization: 'Praksis / virksomhed',
+      name: 'Kontaktperson',
+      address: 'Adresse',
+      phone: 'Telefon',
+      message: 'Besked',
+      confirmations:
+        'Dine bekræftelser: bindende forudbestilling (version {{bindingVersion}}), oplysninger om databeskyttelse læst (version {{consentVersion}}).',
+      notAcceptance:
+        'Denne e-mail bekræfter, at vi har modtaget din forudbestilling; den er endnu ikke en accept. Aftalen indgås med vores ordrebekræftelse.',
+      delivery:
+        'Leveringen forventes at ske fra begyndelsen af 2. kvartal 2027; denne dato er ikke bindende.',
+      terms: 'Vores generelle forretningsbetingelser gælder. Databeskyttelse: {{privacyUrl}}.',
+      questions: 'Har du spørgsmål, kan du blot besvare denne e-mail.',
+      regards: 'Med venlig hilsen',
+      team: 'Dit PolarisDX-team',
     },
   },
   nl: {
@@ -536,6 +818,41 @@ const MAIL_COPY = {
       payback: 'Terugverdientijd',
       months: 'maanden',
     },
+    polarisOnePreorder: {
+      subject: 'We hebben uw voorbestelling van de Polaris One ontvangen – {{reference}}',
+      title: 'We hebben uw voorbestelling van de Polaris One ontvangen',
+      greeting: 'Beste {{name}},',
+      received:
+        'Hartelijk dank voor uw voorbestelling. Wij hebben deze ontvangen op {{date}} om {{time}} uur (Duitse tijd).',
+      details: 'Uw voorbestelling',
+      reference: 'Voorbestelnummer',
+      quantity: 'Polaris One, aantal',
+      tier: 'Gekozen staffel',
+      tierStandard:
+        '{{deposit}} aanbetaling · {{onDelivery}} bij levering · eindprijs {{total}} (per apparaat)',
+      tierList: 'Zonder aanbetaling · {{total}} bij levering (per apparaat)',
+      tierPrepay: '{{deposit}} vooruitbetaling · eindprijs {{total}} (per apparaat)',
+      depositTotal: 'Aanbetaling totaal',
+      deliveryTotal: 'Bij levering totaal',
+      grandTotal: 'Eindprijs totaal',
+      vat: 'Alle bedragen exclusief btw.',
+      contact: 'Uw gegevens',
+      organization: 'Praktijk / bedrijf',
+      name: 'Contactpersoon',
+      address: 'Adres',
+      phone: 'Telefoon',
+      message: 'Bericht',
+      confirmations:
+        'Uw bevestigingen: bindende voorbestelling (versie {{bindingVersion}}), privacyverklaring gelezen (versie {{consentVersion}}).',
+      notAcceptance:
+        'Deze e-mail bevestigt de ontvangst van uw voorbestelling; dit is nog geen aanvaarding. De overeenkomst komt tot stand met onze orderbevestiging.',
+      delivery:
+        'De levering vindt naar verwachting plaats vanaf begin Q2 2027; deze datum is niet bindend.',
+      terms: 'Onze Algemene Voorwaarden zijn van toepassing. Privacyverklaring: {{privacyUrl}}.',
+      questions: 'Heeft u vragen? Beantwoord dan gewoon deze e-mail.',
+      regards: 'Met vriendelijke groet',
+      team: 'Uw PolarisDX-team',
+    },
   },
   cs: {
     consumerOrder: {
@@ -595,6 +912,40 @@ const MAIL_COPY = {
       payback: 'Doba návratnosti',
       months: 'měsíce',
     },
+    polarisOnePreorder: {
+      subject: 'Obdrželi jsme vaši předobjednávku Polaris One – {{reference}}',
+      title: 'Obdrželi jsme vaši předobjednávku Polaris One',
+      greeting: 'Dobrý den {{name}},',
+      received:
+        'děkujeme za vaši předobjednávku. Obdrželi jsme ji {{date}} v {{time}} (německého času).',
+      details: 'Vaše předobjednávka',
+      reference: 'Číslo předobjednávky',
+      quantity: 'Polaris One, počet přístrojů',
+      tier: 'Zvolená úroveň',
+      tierStandard:
+        '{{deposit}} záloha · {{onDelivery}} při dodání · konečná cena {{total}} (za přístroj)',
+      tierList: 'Bez zálohy · {{total}} při dodání (za přístroj)',
+      tierPrepay: '{{deposit}} platba předem · konečná cena {{total}} (za přístroj)',
+      depositTotal: 'Záloha celkem',
+      deliveryTotal: 'Při dodání celkem',
+      grandTotal: 'Konečná cena celkem',
+      vat: 'Ke všem částkám se připočítává DPH.',
+      contact: 'Vaše údaje',
+      organization: 'Praxe / firma',
+      name: 'Kontaktní osoba',
+      address: 'Adresa',
+      phone: 'Telefon',
+      message: 'Zpráva',
+      confirmations:
+        'Vaše potvrzení: závazná předobjednávka (verze {{bindingVersion}}), seznámení s informacemi o ochraně osobních údajů (verze {{consentVersion}}).',
+      notAcceptance:
+        'Tento e-mail potvrzuje, že jsme vaši předobjednávku obdrželi; zatím nejde o její přijetí. Smlouva vzniká až naším potvrzením objednávky.',
+      delivery: 'Dodání se předpokládá od začátku 2. čtvrtletí 2027; tento termín je nezávazný.',
+      terms: 'Platí naše Všeobecné obchodní podmínky. Ochrana osobních údajů: {{privacyUrl}}.',
+      questions: 'S dotazy stačí odpovědět na tento e-mail.',
+      regards: 'S pozdravem',
+      team: 'Váš tým PolarisDX',
+    },
   },
 }
 
@@ -617,4 +968,51 @@ function formatMailCurrency(value, locale) {
   }).format(Number.isFinite(+value) ? +value : 0)
 }
 
-module.exports = { MAIL_COPY, resolveMailLocale, getMailCopy, formatMailCurrency }
+/**
+ * SC-037 (Owner 2026-12-07): regionale Datumsformate wie im Frontend
+ * (`src/lib/localeFormat.ts`), damit Erfolgsanzeige und Mail den Eingang gleich
+ * schreiben. Die Schluessel folgen MAIL_COPY; ein Test haelt beide gleich.
+ */
+const MAIL_INTL_LOCALES = Object.freeze({
+  de: 'de-DE',
+  en: 'en-GB',
+  pl: 'pl-PL',
+  fr: 'fr-FR',
+  it: 'it-IT',
+  es: 'es-ES',
+  pt: 'pt-PT',
+  da: 'da-DK',
+  nl: 'nl-NL',
+  cs: 'cs-CZ',
+})
+
+/** Zeit des Unternehmens (Hamburg) — nicht die Zeitzone des Mailclients. */
+const MAIL_TIME_ZONE = 'Europe/Berlin'
+
+/**
+ * Datum und Uhrzeit eines Vorgangs fuer eine Mail: immer Europe/Berlin, immer
+ * 24-Stunden-Uhr. Ein ungueltiger Wert ergibt leere Teile statt eines Fehlers —
+ * an einer Datumsformatierung darf keine Zustellung scheitern.
+ */
+function formatMailDateTime(value, locale) {
+  const instant = new Date(value)
+  if (Number.isNaN(instant.getTime())) return { date: '', time: '' }
+  const resolved = resolveMailLocale(locale).locale
+  const tag = MAIL_INTL_LOCALES[resolved] ?? resolved
+  const format = (options) =>
+    new Intl.DateTimeFormat(tag, { timeZone: MAIL_TIME_ZONE, ...options }).format(instant)
+  return {
+    date: format({ day: 'numeric', month: 'long', year: 'numeric' }),
+    time: format({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
+  }
+}
+
+module.exports = {
+  MAIL_COPY,
+  MAIL_INTL_LOCALES,
+  MAIL_TIME_ZONE,
+  resolveMailLocale,
+  getMailCopy,
+  formatMailCurrency,
+  formatMailDateTime,
+}

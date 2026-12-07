@@ -125,13 +125,15 @@ describe('PT22.8 — Migration 004 ist additiv', () => {
 })
 
 describe('PT22.8 — Aufbewahrungspolitik erfindet keine Frist', () => {
-  it('meldet sechs Journeys als unentschieden und Support als beschlossen', () => {
+  it('meldet sieben Journeys als unentschieden und Support als beschlossen', () => {
     const policy = resolveRetentionPolicy({})
     expect(policy.support).toEqual({ days: 90, source: RETENTION_POLICY_SOURCES.APPROVED })
     const undecided = Object.entries(policy)
       .filter(([, entry]) => entry.source === RETENTION_POLICY_SOURCES.UNDECIDED)
       .map(([journey]) => journey)
-    expect(undecided).toHaveLength(6)
+    // SC-037: die Vorbestellung hat ebenfalls keine entschiedene Frist (LD-29).
+    expect(undecided).toHaveLength(7)
+    expect(undecided).toContain('polaris_one_preorder')
     // `null` heisst unentschieden, nicht "unbegrenzt" — und nicht 0.
     expect(policy.contact.days).toBeNull()
   })

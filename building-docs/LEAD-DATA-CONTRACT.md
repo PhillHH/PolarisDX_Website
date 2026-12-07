@@ -561,7 +561,7 @@ Ergänzend aus PT02.4: **Deduplication ≠ Idempotenz** (LD-28), **Systemgrenzen
 > ausgelieferten Antwortfeldern `leadId`, `deliveryPending`, `providerConfigured`.
 > Eine zweite Schreibweise im selben Antwortkörper wäre die schlechtere Wahl gewesen.
 
-## 12. Die sieben kanonischen Journeys (AP22 PT22.1, gemessen 2026-09-09)
+## 12. Die acht kanonischen Journeys (AP22 PT22.1, gemessen 2026-09-09; die achte seit SC-037, 2026-12-07)
 
 `/api/chat` ist **keine** Journey und steht bewusst nicht in der Registry.
 
@@ -570,15 +570,21 @@ Quelle der Wahrheit: `JOURNEY_REGISTRY` in `server/lead-foundation/constants.js`
 lagen Journey-Liste und CRM-Ziele an zwei Stellen, und eine neue Journey ohne
 Route hätte den `CrmRouter`-Konstruktor beim Start zerlegt.
 
-| #   | Journey               | Endpunkt                   | CRM-Ziel         | Zustand                |
-| --- | --------------------- | -------------------------- | ---------------- | ---------------------- |
-| 1   | `contact`             | `/api/contact`             | `general-sales`  | `ON_FOUNDATION`        |
-| 2   | `support`             | `/api/support`             | `support`        | `ON_FOUNDATION`        |
-| 3   | `consumer_order`      | `/api/consumer-order`      | `consumer`       | `ON_FOUNDATION`        |
-| 4   | `roi_report`          | `/api/roi-report`          | `reports`        | **`LEGACY_MAIL_ONLY`** |
-| 5   | `practice_order`      | _(keiner)_                 | `practice-sales` | **`NOT_YET_TYPED`**    |
-| 6   | `epigenetics_inquiry` | `/api/epigenetics-inquiry` | `epigenetics`    | `ON_FOUNDATION`        |
-| 7   | `content_download`    | `/api/content-download`    | `resources`      | `ON_FOUNDATION`        |
+| #   | Journey                | Endpunkt                    | CRM-Ziel         | Zustand                |
+| --- | ---------------------- | --------------------------- | ---------------- | ---------------------- |
+| 1   | `contact`              | `/api/contact`              | `general-sales`  | `ON_FOUNDATION`        |
+| 2   | `support`              | `/api/support`              | `support`        | `ON_FOUNDATION`        |
+| 3   | `consumer_order`       | `/api/consumer-order`       | `consumer`       | `ON_FOUNDATION`        |
+| 4   | `roi_report`           | `/api/roi-report`           | `reports`        | **`LEGACY_MAIL_ONLY`** |
+| 5   | `practice_order`       | _(keiner)_                  | `practice-sales` | **`NOT_YET_TYPED`**    |
+| 6   | `epigenetics_inquiry`  | `/api/epigenetics-inquiry`  | `epigenetics`    | `ON_FOUNDATION`        |
+| 7   | `content_download`     | `/api/content-download`     | `resources`      | `ON_FOUNDATION`        |
+| 8   | `polaris_one_preorder` | `/api/polaris-one-preorder` | `preorder`       | `ON_FOUNDATION`        |
+
+> **Nachtrag SC-037 (2026-12-07):** Zeile 8 ist mit SC-037 hinzugekommen — eine ausdrückliche
+> Vertragsänderung an AP22 (§28). Die Zeilen 1–7 halten den Messstand vom 2026-09-09 fest; `roi_report`
+> und `practice_order` stehen seit PT22.5 ebenfalls auf `ON_FOUNDATION` (§24.4). §13 und §14 bleiben
+> Messstand und zählen sieben.
 
 ### 12.1 Die beiden offenen Zustände — am Quelltext belegt
 
@@ -1009,6 +1015,11 @@ noch „noch nicht implementiert", sondern: **die Entscheidung fehlt**. Eine Fri
 zu erfinden wäre eine datenschutzrechtliche Aussage, die dieser Task nicht
 treffen darf. Geführt als `LDC-11`, Owner Datenschutz. Die Mutationsprobe
 (erfundene 365 Tage für `contact`) lässt den Test fallen.
+
+> **Nachtrag SC-037 (2026-12-07):** Die achte Journey `polaris_one_preorder` ist hier nicht gemessen.
+> Ihre Felder (zu §21.3), ihr Dedup-Fenster (zu §21.4: 30 min, email + organization + variant + quantity)
+> und ihre Aufbewahrung (zu §21.5: `null`) stehen in §28. `LDC-11` gilt damit für sieben von acht
+> Journeys.
 
 ### 21.6 Nachweise
 
@@ -1500,6 +1511,11 @@ Jetzt läuft alles über `handleJourney()` und das Envelope aus §15:
 
 Alle sieben stehen in der Registry auf `ON_FOUNDATION` — es gibt keinen
 `LEGACY_MAIL_ONLY`- und keinen `NOT_YET_TYPED`-Eintrag mehr.
+
+> **Nachtrag SC-037 (2026-12-07):** Seit SC-037 sind es acht. `polaris_one_preorder`
+> (`/api/polaris-one-preorder`) steht von Beginn an auf der Foundation: Persistenz vor der Zustellung,
+> Idempotenz, `formLimiter`, Honeypot, Datenschutzbestätigung getrennt, Kundenbestätigung in zehn
+> Sprachen (§28).
 
 ### 24.5 x10-Systemcopy
 
@@ -2181,3 +2197,129 @@ behauptet einen nicht erreichten Erfolg, keiner öffnet einen Weg an Consent
 oder Entitlement vorbei.
 
 **Der AP28-Rest steht unverändert in §26.11.** AP28 ist **nicht** COMPLETE.
+
+---
+
+## 28. Nachtrag SC-037 — achte Journey `polaris_one_preorder` (2026-12-07)
+
+> **Vertragsänderung an AP22, ausdrücklich.** AP22 ist abgeschlossen. Ein neuer Lead-Typ entsteht nach
+> M-02 nur mit Schemaentscheidung, und §10 verbietet, Lead-Typ-Bezeichner außerhalb von AP22
+> festzulegen. Beides entscheidet `SCOPE-CHANGELOG.md` **SC-037** (Owner-Auftrag 2026-12-07), nicht ein
+> Formular. Grundlage ist der Bauplan SC-037. Dieser Abschnitt ist **nicht nachgemessen**; die
+> Prüfergebnisse trägt die Hauptsitzung mit dem Preview-Release in `state/AP-STATE.md` nach.
+
+### 28.1 Registry
+
+| Merkmal        | Wert                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------ |
+| Journey        | `polaris_one_preorder`                                                                     |
+| Endpunkt       | `POST /api/polaris-one-preorder` hinter `formLimiter` → `jsonForm` → `handleJourney`       |
+| Slice          | `server/polaris-one-preorder.js`                                                           |
+| CRM-Ziel       | `preorder`; wie alle Ziele heute eine Team-Mail hinter der Adaptergrenze (`LDC-04`)        |
+| Zustand        | `ON_FOUNDATION` von Beginn an                                                              |
+| Vorgangsnummer | `PO1-` plus 10 Hex-Zeichen (Spalte `reference`, UNIQUE)                                    |
+| Zweck          | verbindliches Angebot des Kunden (AGB § 2.2); Vertrag erst mit Auftragsbestätigung (§ 2.3) |
+
+Die kanonische Liste hat damit acht Einträge (§12); der Dispatcher führt die neue Journey wie die übrigen.
+Keine Zahlung auf der Website (`DEC-RL-015`), kein Kauf: Die Antwort bestätigt den Eingang, nicht die
+Annahme.
+
+### 28.2 Felder und Datenminimierung
+
+**Subjekt (Kontaktdaten):** `organization` (2–200 Zeichen), `name` (2–160), `email`, `street`,
+`postcode`, `city` und `country` sind Pflicht; `phone` und `message` (bis 4000) sind freiwillig. Die
+Anschrift ist hier fachlich nötig (LD-07: Lieferadressen nur bei Bestellstrecken). Die Regel in §5.2
+(„Lieferadressfelder existieren **nur** bei `consumer_order`“) ist seit `practice_order` überholt;
+Bestellstrecken mit Anschrift sind jetzt `consumer_order`, `practice_order` und `polaris_one_preorder`.
+
+**Bestellangaben:** `tier` (0–6) und `quantity` (1–20) sind Pflicht; die Höchstmenge 20 ist eine Annahme
+des Bauplans, keine Owner-Vorgabe. `locale` ist Pflicht (LD-10). `section` kommt aus der Allowlist
+`hero`, `prices`, `film`, `endcard` (Herkunft auf der Startseite). `priceListVersion` und
+`bindingTextVersion` müssen den Serverkonstanten entsprechen, sonst lehnt der Server mit `OFFER_CHANGED`
+ab.
+
+**Nicht gespeichert:** die IP (sie dient nur dem Limiter im Speicher, `SECURITY-CONTRACT.md` §6),
+Beträge aus dem Browser (werden ignoriert; der Server rechnet aus seiner eingefrorenen Stufenkopie) und
+unbekannte Felder (LD-08).
+
+### 28.3 Nachweis der Bestellerklärung
+
+Gespeichert werden nach Bauplan SC-037 §1:
+
+- die Serverzeit des Eingangs (`created_at`) — maßgeblich; die Zeitpunkte des Browsers sind nur dessen
+  Angabe;
+- die Vorbestellnummer;
+- Stufe und Beträge zum Zeitpunkt (Anzahlung, bei Lieferung, Endpreis und Listenpreis je Gerät), die
+  Anzahl und die Summen;
+- die Fassungen `priceListVersion` (`polaris-one-presale-2026-12`), `bindingTextVersion`
+  (`polaris-one-preorder-binding-2026-12`) und `CONSENT_VERSION` (`polaris-one-preorder-2026-12`,
+  Format nach §17) sowie die Sprache;
+- die Browserzeitpunkte beider Häkchen (`bindingAcceptedAt`, `consentAcceptedAt`).
+
+Der Nachweis der Bestellung liegt im Kontext (neues Objekt `preorder` mit `priceListVersion`, `tier`,
+`listPriceEur`, `depositEur`, `atDeliveryEur`, `unitPriceEur`, `depositTotalEur`, `atDeliveryTotalEur`,
+`totalEur`, `bindingTextVersion` und `bindingAcceptedAt`; normalisiert in `repository.js` und nur gesetzt,
+wenn vorhanden — so ändert sich der `request_hash` der übrigen Journeys nicht). Der
+Kontext ist per Konstruktion kategorial und bleibt bei einer Anonymisierung stehen (`anonymizeLead`);
+deshalb gehört der Nachweis dorthin und nicht ins Subjekt. Kontextfelder der Journey: `locale`, `source`
+(`homepage`), `section`, `originRoute`, `reference`, `productId` (`polaris-one`), `variant` (`tier-0`
+bis `tier-6`), `quantity` und `preorder`.
+
+**Getrennte Bestätigungen, keine abgeleitet (LD-12, M-04):** Die Datenschutzbestätigung
+(`processingConsent === true`) steht mit Zeitpunkt, Fassung und Umfang im gemeinsamen Consent-Nachweis
+wie bei den übrigen Journeys (LD-14). Die Verbindlichkeitsbestätigung (`bindingConfirmation === true`)
+ist ein eigenes Feld des Nachweises. Eine Marketing-Einwilligung wird nicht abgefragt und entsteht nicht
+(C-14); Tracking-Consent bleibt außerhalb des Modells (LD-13).
+
+### 28.4 Dedup und Aufbewahrung
+
+| Journey                | Fenster | Felder                                    |
+| ---------------------- | ------- | ----------------------------------------- |
+| `polaris_one_preorder` | 30 min  | email + organization + variant + quantity |
+
+Erkennung, keine Sperre (§21.4); `variant` ist die gewählte Stufe.
+
+`RETENTION_POLICY_DAYS` führt für `polaris_one_preorder` den Wert `null`: Die Entscheidung fehlt
+(LD-29, `TBD_OWNER_LEGAL`). `LDC-11` gilt damit für sieben von acht Journeys. Offen beim Owner ist die
+Frist für Vorbestellung und Nachweis.
+
+### 28.5 Ablauf, Empfänger, Mails
+
+- **Reihenfolge:** speichern → Outbox → zustellen (LD-01); 202, sobald gespeichert. Rate Limit
+  (`formLimiter`, geteilt mit allen Formularrouten), Idempotenz und Honeypot wie bei den übrigen Journeys.
+- **Bestellschluss:** Ab `2027-03-31T22:00:00Z` (Ende des 31.03.2027 in Berlin) lehnt der Server mit
+  410 `PREORDER_CLOSED` ab; die Uhr ist für Tests injizierbar.
+- **Empfänger serverseitig (API-18):** die drei Vorbestell-Postfächer als Konstante in
+  `server/polaris-one-preorder.js` (Muster wie `CONSUMER_ORDER_RECIPIENTS`). Im Frontend stehen keine
+  Adressen mehr; eine Umgebungsvariable gibt es dafür nicht.
+- **Mails:** Kopie an das Team (deutsch; alle Angaben plus Nachweis: Serverzeit, Fassungen, Sprache,
+  Abschnitt) und Eingangsbestätigung an den Kunden in seiner Sprache (zehn Sprachen,
+  `server/system-i18n.js`, LDV-19). Die Bestätigung sagt, dass sie noch keine Annahme ist; sie nennt keine
+  Zahlungswege und keine Fristen.
+- **Antwort:** `reference` (Vorbestellnummer), `data.receivedAt` (Serverzeit, ISO) und
+  `data.confirmationMail`: `SENT` (zugestellt), `PENDING` (Wiederholung läuft), `NOT_SENT`
+  (`FAILED_TERMINAL`: kein Provider, Trockenlauf oder endgültige Ablehnung), `UNKNOWN`
+  (`RECONCILIATION_REQUIRED`).
+- **Preview:** `APP_ENV=preview` erzwingt den Trockenlauf; gespeichert ja, zugestellt nein (LD-24, §26.6).
+
+### 28.6 Tests (laut Bauplan; Ergebnisse im AP-STATE)
+
+- neu: `server/polaris-one-preorder.test.js` (ohne Datenbank),
+  `server/polaris-one-preorder.service.test.js` (`:memory:`) und
+  `server/polaris-one-preorder.endpoint.test.js`; Drift-Test der Stufen gegen
+  `src/components/home/polarisOneOrder.ts`;
+- angepasst: alle festen Zählungen der Journeys, sieben → acht (u. a. `lead-api-contract.test.js`,
+  `chat-removal.test.js`, `ap22-closure.test.js`, `crm-handoff.test.js`, `lead-model.test.js`,
+  `lead-queue.test.js`, `new-journeys.test.js`; in `privacy-operations.test.js` die Journeys ohne Frist,
+  sechs → sieben), dazu `ROUTES` in `api-security.endpoint.test.js` und
+  `preview-isolation.endpoint.test.js`.
+
+Nach `docs/handbuch/wartung.md` ist das Anheben fester Zählungen eine Vertragsänderung; dieser Abschnitt
+deckt sie.
+
+### 28.7 Offen
+
+`LDC-11` (Aufbewahrungsfrist, jetzt sieben von acht Journeys) und die Owner-Punkte aus SC-037: „zzgl.
+USt.“, juristische Prüfung der Rechtstexte (Datenschutzabsatz, Häkchen, Hinweis zum Vertragsschluss,
+Mails), Zahlungsweg der Anzahlung, Rücktritt bei Lieferverzug, Vertragsschluss und 14-Tage-Bindung
+(AGB § 2.5), Höchstmenge 20.

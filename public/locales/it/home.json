@@ -399,12 +399,14 @@
       "Due valori."
     ],
     "price": {
-      "amount": "990 €",
-      "label": "Early Bird",
+      "badge": "Preordine",
+      "delivery": "Consegna prevista dall’inizio del 2° trimestre 2027",
+      "from": "da",
+      "amount": "790 €",
+      "list": "Prezzo di listino 1.490 €",
       "vat": "IVA esclusa",
-      "deposit": "495 € di acconto",
-      "deposit_note": "al preordine · consegna dal 2° trimestre 2027",
-      "short": "Early Bird 990 € IVA esclusa · 495 € di acconto · dal 2° trimestre 2027"
+      "toggle": "Tutti i prezzi di prevendita",
+      "short": "Preordine · da 790 € IVA esclusa · consegna prevista dall’inizio del 2° trimestre 2027"
     },
     "start": "Avvia il filmato con audio",
     "preorder": "Preordina ora",
@@ -476,9 +478,9 @@
       "fullscreen_exit": "Esci da schermo intero"
     },
     "end": {
-      "eyebrow": "Preordine · dal 2° trimestre 2027",
-      "title": "Early Bird 990 €.",
-      "deposit_note": "al preordine",
+      "eyebrow": "Preordine · consegna prevista dall’inizio del 2° trimestre 2027",
+      "title": "Da 790 €.",
+      "note": "Prezzo di listino 1.490 € · IVA esclusa · prezzi di prevendita per ordini entro il 31/03/2027",
       "again": "Guarda di nuovo"
     },
     "hotspots": [
@@ -497,12 +499,8 @@
     ],
     "log_title": "Registro di misura",
     "log_note": "Sequenza e valori tratti dal film · valori dimostrativi",
-    "mail": {
-      "subject": "Preordine Polaris One",
-      "body": "Buongiorno,\n\ndesidero preordinare Polaris One.\n\nStudio / azienda:\nReferente:\nIndirizzo:\nTelefono:\nNumero di dispositivi:\n"
-    },
     "bridge": {
-      "note": "Polaris One · consegna dal 2° trimestre 2027",
+      "note": "Polaris One · Preordine entro il 31/03/2027",
       "today": "Disponibile oggi: IglooPro"
     }
   }

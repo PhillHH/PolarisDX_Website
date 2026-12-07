@@ -41,6 +41,10 @@ const {
   successEnvelope,
 } = require('./lead-foundation')
 const { PracticeOrderValidationError, getRuntimePracticeOrderService } = require('./practice-order')
+const {
+  PreorderValidationError,
+  getRuntimePolarisOnePreorderService,
+} = require('./polaris-one-preorder')
 const { RoiReportValidationError, getRuntimeRoiReportService } = require('./roi-report')
 require('dotenv').config()
 
@@ -594,6 +598,35 @@ app.post('/api/practice-order', formLimiter, jsonForm, async (req, res) => {
   })
 })
 
+// =============================================================================
+// POLARIS ONE PREORDER ENDPOINT
+// =============================================================================
+// SC-037 (Owner 2026-12-07) — die Vorbestellung des Polaris One als achte
+// Journey (Vertragsaenderung an AP22). Vorher ein mailto-Link ohne Speicherung.
+//
+// - Speichern → Outbox → Zustellen, wie bei allen Journeys; Rate Limit,
+//   Idempotency-Key und Honeypot `_hp` ebenso.
+// - Stufen, Betraege und Empfaenger kommen ausschliesslich aus dem Server;
+//   Betraege aus dem Request werden nicht gelesen.
+// - Ein verbindliches Angebot des Kunden, kein Kauf und keine Zahlung.
+// - Die Antwort traegt die Vorbestellnummer (`reference`) und unter `data` die
+//   Serverzeit des Eingangs und den Zustand der Eingangsbestaetigung.
+// =============================================================================
+app.post('/api/polaris-one-preorder', formLimiter, jsonForm, async (req, res) => {
+  await handleJourney({
+    req,
+    res,
+    journey: 'polaris_one_preorder',
+    submit: () =>
+      getRuntimePolarisOnePreorderService({ mailer: sgMail }).submit({
+        body: req.body,
+        idempotencyKey: req.get('Idempotency-Key'),
+      }),
+    ValidationError: PreorderValidationError,
+    publicFields: ['receivedAt', 'confirmationMail'],
+  })
+})
+
 /**
  * AP22 PT22.4 — der Hintergrundlauf der Outbox.
  *
@@ -702,6 +735,10 @@ function startLeadDispatcher() {
       service: () => getRuntimeRoiReportService({ mailer: sgMail, buildPdf: buildRoiPdf }),
     },
     { name: 'practice_order', service: () => getRuntimePracticeOrderService({ mailer: sgMail }) },
+    {
+      name: 'polaris_one_preorder',
+      service: () => getRuntimePolarisOnePreorderService({ mailer: sgMail }),
+    },
   ].map(({ name, service }) => ({ name, processNext: () => service().processNext() }))
 
   const dispatcher = new LeadDispatcher({

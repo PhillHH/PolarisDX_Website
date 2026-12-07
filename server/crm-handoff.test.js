@@ -60,13 +60,14 @@ const seed = (repository, journey = 'contact', key = 'k') =>
     channels: ['CRM'],
   })
 
-describe('PT22.3 · 7/7 Routing ohne freie Zielwahl', () => {
-  it('loest jede der sieben Journeys auf ein eigenes Ziel auf', () => {
+describe('PT22.3 · 8/8 Routing ohne freie Zielwahl', () => {
+  it('loest jede der acht Journeys auf ein eigenes Ziel auf', () => {
     const router = new CrmRouter()
     const targets = LEAD_JOURNEYS.map((journey) => router.resolve({ journey }).target)
-    expect(targets).toHaveLength(7)
+    // SC-037: `polaris_one_preorder` → `preorder` ist die achte.
+    expect(targets).toHaveLength(8)
     // Jede Journey hat ihr eigenes Ziel — kein stilles Multiplexing.
-    expect(new Set(targets).size).toBe(7)
+    expect(new Set(targets).size).toBe(8)
     expect(router.describeTargets().map((row) => row.journey)).toEqual(LEAD_JOURNEYS)
   })
 

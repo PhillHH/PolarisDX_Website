@@ -11,7 +11,8 @@ import { createRequire } from 'node:module'
  *
  * Geprueft wird das Modell selbst, nicht eine einzelne Journey: dass die
  * Migration bestehende Daten uebernimmt statt sie zu verlieren, dass alle
- * sieben Journeys schreibbar sind, dass Identitaet, Kontext, Consent und
+ * acht Journeys schreibbar sind (SC-037: `polaris_one_preorder` ist die achte,
+ * ohne Migration — `journey` hat kein CHECK), dass Identitaet, Kontext, Consent und
  * Zustand einen Neustart ueberleben, und dass Dedup fachlich je Journey
  * greift statt global ueber die E-Mail.
  */
@@ -50,7 +51,22 @@ const consent = {
   marketing: 'GRANTED',
 }
 
-/** Ein gueltiger Eingang je Journey — die sieben unterscheiden sich fachlich. */
+/** SC-037: der Nachweisblock einer Vorbestellung (Stufe 3, zwei Geraete). */
+const PREORDER_EVIDENCE = Object.freeze({
+  priceListVersion: 'polaris-one-presale-2026-12',
+  tier: 3,
+  listPriceEur: 1490,
+  depositEur: 700,
+  atDeliveryEur: 390,
+  unitPriceEur: 1090,
+  depositTotalEur: 1400,
+  atDeliveryTotalEur: 780,
+  totalEur: 2180,
+  bindingTextVersion: 'polaris-one-preorder-binding-2026-12',
+  bindingAcceptedAt: '2026-09-09T07:59:30.000Z',
+})
+
+/** Ein gueltiger Eingang je Journey — die acht unterscheiden sich fachlich. */
 const inputFor = (journey, overrides = {}) => {
   const perJourney = {
     contact: { subject: { email: 'a@example.com', message: 'Angebot?' }, context: {} },
@@ -82,6 +98,16 @@ const inputFor = (journey, overrides = {}) => {
     content_download: {
       subject: { email: 'a@example.com', assetId: 'whitepaper-01' },
       context: { assetId: 'whitepaper-01' },
+    },
+    polaris_one_preorder: {
+      subject: { email: 'a@example.com', organization: 'Praxis Nord' },
+      context: {
+        reference: 'PO1-AAAA111111',
+        productId: 'polaris-one',
+        variant: 'tier-3',
+        quantity: 2,
+        preorder: PREORDER_EVIDENCE,
+      },
     },
   }[journey]
   return {
@@ -321,13 +347,13 @@ describe('PT22.2 · Laufzeit- und Containerkompatibilitaet', () => {
   }, 40_000)
 })
 
-describe('PT22.2 · Schema traegt 7/7 Journeys', () => {
-  it('nimmt jede der sieben Journeys mit ihrem eigenen Kontext auf', () => {
+describe('PT22.2 · Schema traegt 8/8 Journeys', () => {
+  it('nimmt jede der acht Journeys mit ihrem eigenen Kontext auf', () => {
     const db = openLeadDatabase({ filename: ':memory:' })
     const repository = new LeadRepository(db)
     const created = LEAD_JOURNEYS.map((journey) => repository.createLead(inputFor(journey)))
 
-    expect(created).toHaveLength(7)
+    expect(created).toHaveLength(8)
     expect(created.map((lead) => lead.journey).sort()).toEqual([...LEAD_JOURNEYS].sort())
     for (const lead of created) {
       // Stabile, eindeutige Identitaet.
@@ -339,7 +365,7 @@ describe('PT22.2 · Schema traegt 7/7 Journeys', () => {
       expect(lead.queuedAt).toBeTruthy()
       expect(lead.validatedAt).toBeTruthy()
     }
-    expect(new Set(created.map((lead) => lead.id)).size).toBe(7)
+    expect(new Set(created.map((lead) => lead.id)).size).toBe(8)
     db.close()
   })
 
@@ -355,6 +381,7 @@ describe('PT22.2 · Schema traegt 7/7 Journeys', () => {
       ['practice_order', { orgType: 'praxis', productId: 'spray-12', quantity: 2 }],
       ['epigenetics_inquiry', { panel: 'healthy-aging' }],
       ['content_download', { assetId: 'whitepaper-01' }],
+      ['polaris_one_preorder', { productId: 'polaris-one', variant: 'tier-3', quantity: 2 }],
     ]
     for (const [journey, expected] of cases) {
       const lead = repository.createLead(inputFor(journey))
@@ -363,6 +390,12 @@ describe('PT22.2 · Schema traegt 7/7 Journeys', () => {
         expect(roundtrip[key], `${journey}.${key}`).toBe(value)
       }
     }
+    // SC-037: der Nachweis der Vorbestellung uebersteht Speichern und Lesen —
+    // und nur diese Journey traegt ihn.
+    const preorder = repository.getLeadByIdempotencyKey('polaris_one_preorder-key')
+    expect(preorder.context.preorder).toEqual(PREORDER_EVIDENCE)
+    const contact = repository.createLead(inputFor('contact'))
+    expect(Object.keys(repository.getLead(contact.id).context)).not.toContain('preorder')
     db.close()
   })
 
@@ -413,7 +446,7 @@ describe('PT22.2 · Idempotenz und fachliches Dedup', () => {
     const db = openLeadDatabase({ filename: ':memory:' })
     const repository = new LeadRepository(db)
 
-    // Dieselbe Person, sieben verschiedene Journeys: keine davon ist eine
+    // Dieselbe Person, acht verschiedene Journeys: keine davon ist eine
     // Dublette der anderen. Genau das haette ein globales E-Mail-Dedup kaputt gemacht.
     for (const journey of LEAD_JOURNEYS) repository.createLead(inputFor(journey))
     for (const journey of LEAD_JOURNEYS) {
@@ -473,7 +506,7 @@ describe('PT22.2 · Idempotenz und fachliches Dedup', () => {
     db.close()
   })
 
-  it('hat fuer jede der sieben Journeys eine Dedup-Regel mit mehr als der E-Mail', () => {
+  it('hat fuer jede der acht Journeys eine Dedup-Regel mit mehr als der E-Mail', () => {
     for (const journey of LEAD_JOURNEYS) {
       const policy = DEDUP_POLICIES[journey]
       expect(policy, journey).toBeTruthy()
@@ -531,7 +564,7 @@ describe('PT22.2 · Zustand, Audit und Aufbewahrung', () => {
   })
 
   it('fuehrt jede Journey der Registry mit ihrem CRM-Ziel und Zustand', () => {
-    expect(JOURNEY_REGISTRY).toHaveLength(7)
+    expect(JOURNEY_REGISTRY).toHaveLength(8)
     for (const journey of JOURNEY_REGISTRY) {
       expect(LEAD_JOURNEYS).toContain(journey.id)
       expect(DEDUP_POLICIES[journey.id], `${journey.id}: Dedup`).toBeTruthy()

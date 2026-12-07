@@ -399,12 +399,14 @@
       "Dos valores."
     ],
     "price": {
-      "amount": "990 €",
-      "label": "Early Bird",
+      "badge": "Reserva",
+      "delivery": "Entrega prevista desde principios del 2.º trimestre de 2027",
+      "from": "desde",
+      "amount": "790 €",
+      "list": "Precio de lista 1.490 €",
       "vat": "más IVA",
-      "deposit": "495 € de anticipo",
-      "deposit_note": "con la reserva · entrega a partir del 2.º trimestre de 2027",
-      "short": "Early Bird 990 € más IVA · 495 € de anticipo · desde el 2.º trimestre de 2027"
+      "toggle": "Todos los precios de preventa",
+      "short": "Reserva · desde 790 € más IVA · entrega prevista desde principios del 2.º trimestre de 2027"
     },
     "start": "Reproducir el vídeo con sonido",
     "preorder": "Reservar ahora",
@@ -476,9 +478,9 @@
       "fullscreen_exit": "Salir de pantalla completa"
     },
     "end": {
-      "eyebrow": "Reserva · desde el 2.º trimestre de 2027",
-      "title": "Early Bird 990 €.",
-      "deposit_note": "con la reserva",
+      "eyebrow": "Reserva · entrega prevista desde principios del 2.º trimestre de 2027",
+      "title": "Desde 790 €.",
+      "note": "Precio de lista 1.490 € · más IVA · precios de preventa para pedidos hasta el 31/03/2027",
       "again": "Ver de nuevo"
     },
     "hotspots": [
@@ -497,12 +499,8 @@
     ],
     "log_title": "Registro de medición",
     "log_note": "Secuencia y valores de la película · valores de demostración",
-    "mail": {
-      "subject": "Reserva de Polaris One",
-      "body": "Buenos días:\n\nDeseo reservar el Polaris One.\n\nConsulta / empresa:\nPersona de contacto:\nDirección:\nTeléfono:\nNúmero de equipos:\n"
-    },
     "bridge": {
-      "note": "Polaris One · entrega a partir del 2.º trimestre de 2027",
+      "note": "Polaris One · Reserva hasta el 31/03/2027",
       "today": "Disponible hoy: IglooPro"
     }
   }

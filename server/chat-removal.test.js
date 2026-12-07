@@ -165,9 +165,9 @@ describe('AP22 PT22.7 — keine Chat-Reste im Quellbaum', () => {
     expect(clients.filter((text) => /\/api\/chat/.test(text))).toEqual([])
   })
 
-  it('die Journey-Registry kennt Chat nicht — sieben Journeys, keine achte', () => {
+  it('die Journey-Registry kennt Chat nicht — acht Journeys (SC-037), keine neunte', () => {
     const { LEAD_JOURNEYS } = require('./lead-foundation/constants.js')
-    expect(LEAD_JOURNEYS).toHaveLength(7)
+    expect(LEAD_JOURNEYS).toHaveLength(8)
     expect(LEAD_JOURNEYS).not.toContain('chat')
   })
 

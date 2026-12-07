@@ -399,12 +399,14 @@
       "Twee waarden."
     ],
     "price": {
-      "amount": "€ 990",
-      "label": "Early Bird",
+      "badge": "Voorbestelling",
+      "delivery": "Levering naar verwachting vanaf begin Q2 2027",
+      "from": "vanaf",
+      "amount": "€ 790",
+      "list": "Lijstprijs € 1.490",
       "vat": "excl. btw",
-      "deposit": "€ 495 aanbetaling",
-      "deposit_note": "bij voorbestelling · levering vanaf Q2 2027",
-      "short": "Early Bird € 990 excl. btw · € 495 aanbetaling · vanaf Q2 2027"
+      "toggle": "Alle voorverkoopprijzen",
+      "short": "Voorbestelling · vanaf € 790 excl. btw · levering naar verwachting vanaf begin Q2 2027"
     },
     "start": "Film met geluid starten",
     "preorder": "Nu voorbestellen",
@@ -476,9 +478,9 @@
       "fullscreen_exit": "Volledig scherm sluiten"
     },
     "end": {
-      "eyebrow": "Voorbestelling · vanaf Q2 2027",
-      "title": "Early Bird € 990.",
-      "deposit_note": "bij voorbestelling",
+      "eyebrow": "Voorbestelling · levering naar verwachting vanaf begin Q2 2027",
+      "title": "Vanaf € 790.",
+      "note": "Lijstprijs € 1.490 · excl. btw · voorverkoopprijzen voor bestellingen tot en met 31-03-2027",
       "again": "Nogmaals bekijken"
     },
     "hotspots": [
@@ -497,12 +499,8 @@
     ],
     "log_title": "Meetprotocol",
     "log_note": "Verloop en waarden uit de film · demowaarden",
-    "mail": {
-      "subject": "Voorbestelling Polaris One",
-      "body": "Goedendag,\n\nik wil de Polaris One voorbestellen.\n\nPraktijk / bedrijf:\nContactpersoon:\nAdres:\nTelefoon:\nAantal apparaten:\n"
-    },
     "bridge": {
-      "note": "Polaris One · levering vanaf Q2 2027",
+      "note": "Polaris One · Voorbestelling t/m 31-03-2027",
       "today": "Vandaag leverbaar: IglooPro"
     }
   }

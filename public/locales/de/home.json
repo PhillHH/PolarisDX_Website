@@ -399,12 +399,14 @@
       "Zwei Werte."
     ],
     "price": {
-      "amount": "990 €",
-      "label": "Early Bird",
+      "badge": "Vorbestellung",
+      "delivery": "Auslieferung voraussichtlich ab Anfang Q2 2027",
+      "from": "ab",
+      "amount": "790 €",
+      "list": "Listenpreis 1.490 €",
       "vat": "zzgl. USt.",
-      "deposit": "495 € Anzahlung",
-      "deposit_note": "bei Vorbestellung · Auslieferung ab Q2 2027",
-      "short": "Early Bird 990 € zzgl. USt. · 495 € Anzahlung · ab Q2 2027"
+      "toggle": "Alle Vorverkaufspreise",
+      "short": "Vorbestellung · ab 790 € zzgl. USt. · Auslieferung voraussichtlich ab Anfang Q2 2027"
     },
     "start": "Film mit Ton starten",
     "preorder": "Jetzt vorbestellen",
@@ -476,9 +478,9 @@
       "fullscreen_exit": "Vollbild beenden"
     },
     "end": {
-      "eyebrow": "Vorbestellung · ab Q2 2027",
-      "title": "Early Bird 990 €.",
-      "deposit_note": "bei Vorbestellung",
+      "eyebrow": "Vorbestellung · Auslieferung voraussichtlich ab Anfang Q2 2027",
+      "title": "Ab 790 €.",
+      "note": "Listenpreis 1.490 € · zzgl. USt. · Vorverkaufspreise für Bestellungen bis 31.03.2027",
       "again": "Nochmal ansehen"
     },
     "hotspots": [
@@ -497,12 +499,8 @@
     ],
     "log_title": "Messprotokoll",
     "log_note": "Ablauf und Werte aus dem Film · Demo-Werte",
-    "mail": {
-      "subject": "Vorbestellung Polaris One",
-      "body": "Guten Tag,\n\nich möchte den Polaris One vorbestellen.\n\nPraxis / Firma:\nAnsprechpartner:\nAnschrift:\nTelefon:\nAnzahl Geräte:\n"
-    },
     "bridge": {
-      "note": "Polaris One · Auslieferung ab Q2 2027",
+      "note": "Polaris One · Vorbestellung bis 31.03.2027",
       "today": "Heute lieferbar: IglooPro"
     }
   }

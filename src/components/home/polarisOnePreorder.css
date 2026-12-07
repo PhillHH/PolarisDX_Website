@@ -1,0 +1,335 @@
+/* SC-037 (Owner 2026-12-07): Vorbestell-Popup des Polaris One. Kommt mit dem nachgeladenen Dialog,
+   nie im Startseiten-HTML (der Name der Datei beginnt bewusst nicht mit „home-"). Präfix p1o-;
+   Farben nur aus der Palette, Fehlerrot nur über die vorhandenen Klassen (`t-error`, ui/Input). */
+.p1o-form,
+.p1o-done {
+  display: grid;
+  color: #083358;
+  gap: 28px;
+}
+.p1o-lead {
+  display: grid;
+  color: #5e6a78;
+  font-size: 14px;
+  gap: 2px;
+  line-height: 1.5;
+}
+.p1o-alert:focus {
+  outline: 2px solid #1b67b1;
+  outline-offset: 2px;
+}
+
+/* Schritte 1–4: ein Formular auf einer Seite */
+.p1o-step {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.p1o-step > * + * {
+  margin-top: 12px;
+}
+.p1o-step-title {
+  padding: 0;
+  color: #083358;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.p1o-hint {
+  color: #5e6a78;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.p1o-note {
+  color: #5e6a78;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+/* 1. Anzahlung wählen: sieben native Radios, keine Vorauswahl */
+.p1o-tiers {
+  display: grid;
+  gap: 8px;
+}
+.p1o-tier {
+  display: grid;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  cursor: pointer;
+  font-size: 15px;
+  gap: 6px 12px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  line-height: 1.4;
+}
+.p1o-tier:hover {
+  border-color: #1b67b1;
+}
+.p1o-tier.is-on {
+  border-color: #1b67b1;
+  background: #e6f5fc;
+  box-shadow: inset 3px 0 0 #1b67b1;
+}
+.p1o-tier input,
+.p1o-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #1b67b1;
+}
+.p1o-tier input:focus-visible,
+.p1o-check input:focus-visible,
+.p1o-stepper button:focus-visible,
+.p1o-stepper input:focus-visible {
+  outline: 2px solid #1b67b1;
+  outline-offset: 2px;
+}
+.p1o-tier-text {
+  font-variant-numeric: tabular-nums;
+}
+.p1o-mark {
+  padding: 3px 9px;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.p1o-mark.is-list {
+  background: #5e6a78;
+}
+.p1o-mark.is-prepay {
+  background: #1b67b1;
+}
+
+/* 2. Anzahl mit −/+ und Summen */
+.p1o-field {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 6px;
+}
+.p1o-stepper {
+  display: grid;
+  width: max-content;
+  border: 1px solid #5e6a78;
+  grid-template-columns: 44px 64px 44px;
+}
+.p1o-stepper button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: #f8fafc;
+  color: #083358;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+}
+.p1o-stepper button:hover {
+  background: #e8eef5;
+}
+.p1o-stepper input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-inline: 1px solid #cbd5e1;
+  appearance: textfield;
+  color: #083358;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.p1o-stepper input::-webkit-inner-spin-button,
+.p1o-stepper input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+.p1o-live {
+  display: grid;
+  padding: 16px 18px;
+  border: 1px solid #e8eef5;
+  background: #f8fafc;
+  gap: 8px;
+}
+.p1o-sums {
+  display: grid;
+  margin: 0;
+  gap: 6px;
+}
+.p1o-sums div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.p1o-sums dt {
+  color: #5e6a78;
+  font-size: 14.5px;
+}
+.p1o-sums dd {
+  margin: 0;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.p1o-sums .p1o-sum-total {
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+.p1o-sum-total dt {
+  color: #083358;
+  font-weight: 600;
+}
+.p1o-sum-total dd {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* 3. Ihre Angaben */
+.p1o-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.p1o-span-2 {
+  grid-column: span 2;
+}
+.p1o-span-3 {
+  grid-column: span 3;
+}
+.p1o-span-6 {
+  grid-column: 1 / -1;
+}
+
+/* 4. Bestätigen */
+.p1o-check {
+  display: grid;
+  align-items: start;
+  gap: 12px;
+  grid-template-columns: 18px minmax(0, 1fr);
+}
+.p1o-check input {
+  margin-top: 3px;
+}
+.p1o-check label {
+  color: #083358;
+  cursor: pointer;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.p1o-check input:disabled + label {
+  color: #5e6a78;
+  cursor: not-allowed;
+}
+.p1o-link {
+  color: #15589a;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.p1o-link:hover {
+  color: #083358;
+}
+.p1o-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid #1b67b1;
+  outline-offset: 2px;
+}
+
+/* Honeypot: per Klasse aus dem Bild, nicht per style-Attribut */
+.p1o-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Absenden und Erfolg */
+.p1o-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.p1o-submit {
+  border: 0;
+  cursor: pointer;
+}
+.p1o-submit[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.75;
+}
+.p1o-submit:focus-visible {
+  outline: 2px solid #083358;
+  outline-offset: 3px;
+}
+.p1o-done-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.p1o-done-title:focus {
+  outline: none;
+}
+.p1o-done-title:focus-visible {
+  outline: 2px solid #1b67b1;
+  outline-offset: 4px;
+}
+.p1o-receipt {
+  display: grid;
+  margin: 0;
+  padding: 16px 18px;
+  border-left: 3px solid #1b67b1;
+  background: #e6f5fc;
+  gap: 12px;
+}
+.p1o-receipt div {
+  display: grid;
+  gap: 2px;
+}
+.p1o-receipt dt {
+  color: #5e6a78;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.p1o-receipt dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+.p1o-receipt .p1o-ref {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.p1o-summary {
+  display: grid;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .p1o-tier {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .p1o-mark {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .p1o-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .p1o-span-2,
+  .p1o-span-3 {
+    grid-column: auto;
+  }
+}

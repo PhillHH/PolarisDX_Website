@@ -3,10 +3,13 @@ import type { CSSProperties } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { useHref } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import type { PreorderSection } from '../../api/polarisOnePreorder'
 import { HOME_TARGETS } from './homeTargets'
 import { prefersReducedMotion } from './motion'
 
 export type PolarisOneMode = 'gate' | 'play' | 'done'
+/** SC-037: Öffner des Vorbestell-Popups – das Overlay meldet ihn, sobald es geladen ist. */
+export type PolarisOneOrder = { open: (section: PreorderSection) => void }
 
 const loadPlayer = () => import('./PolarisOnePlayer')
 const PolarisOnePlayer = lazy(loadPlayer)
@@ -35,8 +38,15 @@ const CUT_TIMING = {
  * ein Wort im Bild. Owner 2026-11-18 („volle Regie"): dazu Sucherecken, Lichtlinie, Zähler,
  * der Schritt mit einem Satz und eine beschriftete Leiste, die den Film am gewählten Schritt
  * startet. Owner 2026-11-18 („wandernd"): Wort und Satz stehen klein über dem aktiven Schritt der
- * Leiste und wandern mit; die Bildmitte bleibt frei, damit möglichst viel vom Film zu sehen ist. Vorbestellt wird per E-Mail. „Film mit Ton starten" holt den ganzen Film; Steuerung, Einblendungen
+ * Leiste und wandern mit; die Bildmitte bleibt frei, damit möglichst viel vom Film zu sehen ist.
+ * „Film mit Ton starten" holt den ganzen Film; Steuerung, Einblendungen
  * und Standbild liegen in `PolarisOnePlayer` und werden erst nach dem Seitenaufbau geladen.
+ *
+ * SC-037 (Owner 2026-12-07, Entwurf 1 „Kompakt mit Aufklappen"): Das Preisfeld nennt Vorbestellung,
+ * Liefertermin und „ab 790 €" als feste Übersetzungen (kein Intl im SSR). Vorbestellt wird im
+ * Popup statt per E-Mail. Hier stehen nur Preisfeld, ein leerer Platzhalter fester Höhe für den
+ * Klappknopf, die leere Hülle des Klappbereichs und der Öffner – Klappknopf, Klappbereich und Popup
+ * bringt das Overlay mit (Startpaket und Startseiten-HTML haben kaum Luft).
  *
  * Der Trailer wird erst nach dem Laden der Seite geholt, nie im Datensparmodus und nie bei
  * „Bewegung reduzieren" – dort bleibt das Standbild stehen, bis der Besucher den Film startet.
@@ -58,10 +68,10 @@ const PolarisOneStage = () => {
   // Der Satz zum Wort wird nachgeladen und in denselben Block gesetzt.
   const [cutBox, setCutBox] = useState<HTMLDivElement | null>(null)
 
-  // Vorbestellt wird per E-Mail. Adressen und Mailtext kommen mit den Regie-Einblendungen nach dem
-  // Seitenaufbau; bis dahin – und ohne JavaScript – führt der Knopf zum Kontaktformular.
+  // Vorbestellt wird im Popup. Seinen Öffner meldet das Overlay nach dem Seitenaufbau; bis dahin –
+  // und ohne JavaScript – führt der Knopf zum Kontaktformular.
   const contactHref = useHref(HOME_TARGETS.contact)
-  const [orderHref, setOrderHref] = useState('')
+  const [order, setOrder] = useState<PolarisOneOrder>()
 
   const changeMode = (next: PolarisOneMode) => {
     modeRef.current = next
@@ -145,100 +155,119 @@ const PolarisOneStage = () => {
   }, [])
 
   return (
-    <section
-      ref={sectionRef}
-      id="hero"
-      aria-labelledby="home-hero-title"
-      data-home-hero
-      data-home-section
-      data-mode={mode}
-      data-animation-ready={ready ? 'true' : undefined}
-      className="p1s sc025-dark"
-    >
-      <h1 id="home-hero-title" className="sr-only">
-        {t('hero.title')}
-      </h1>
-      <div className="p1s-box">
-        <div ref={frameRef} className="p1s-frame">
-          <img
-            src={`${MEDIA}/polaris-one-poster-960.webp`}
-            srcSet={`${MEDIA}/polaris-one-poster-640.webp 640w, ${MEDIA}/polaris-one-poster-960.webp 960w, ${MEDIA}/polaris-one-poster-1280.webp 1280w`}
-            sizes="100vw"
-            width={1280}
-            height={720}
-            alt=""
-            decoding="async"
-            loading="eager"
-            fetchPriority="high"
-          />
-          <video
-            ref={videoRef}
-            playsInline
-            muted
-            preload="none"
-            aria-label={t('polaris_one.film_label')}
-          />
-        </div>
-        <div className="p1s-shade" aria-hidden="true" />
-        {mode === 'gate' ? (
-          <div className="p1s-gate" data-polaris-gate>
-            <div className="p1s-gate-head">
-              <span className="p1s-eye">{t('polaris_one.eyebrow')}</span>
-              <p className="p1s-name">{t('polaris_one.name')}</p>
-            </div>
-            <div
-              ref={setCutBox}
-              className="p1s-cut"
-              aria-hidden="true"
-              style={{ '--n': cut } as CSSProperties}
-            >
-              <b ref={cutRef}>{cuts[cut]}</b>
-            </div>
-            <div className="p1s-gate-foot">
-              <div>
-                <div className="p1s-price">
-                  {t('polaris_one.price.amount')}
-                  <em>{t('polaris_one.price.label')}</em>
-                  <small>{t('polaris_one.price.vat')}</small>
-                </div>
-                <p className="p1s-deposit">
-                  <b>{t('polaris_one.price.deposit')}</b> {t('polaris_one.price.deposit_note')}
-                </p>
-              </div>
-              <div className="p1s-actions">
-                <button type="button" className="p1s-btn p1s-btn-light" onClick={() => startFilm()}>
-                  <span aria-hidden="true">▶</span>
-                  {t('polaris_one.start')}
-                </button>
-                <a
-                  href={orderHref || contactHref}
-                  data-home-hero-cta
-                  className="p1s-btn p1s-btn-order"
-                >
-                  {t('polaris_one.preorder')}
-                  <ArrowRight aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          </div>
-        ) : null}
-        {/* Regie-Einblendungen vor dem Start, danach Steuerung und Standbild – ein Nachlade-Teil. */}
-        {ready && (
-          <Suspense fallback={null}>
-            <PolarisOnePlayer
-              videoRef={videoRef}
-              frameRef={frameRef}
-              mode={mode}
-              onMode={changeMode}
-              cut={cut}
-              slot={cutBox}
-              onStart={startFilm}
-              onOrder={setOrderHref}
+    <>
+      <section
+        ref={sectionRef}
+        id="hero"
+        aria-labelledby="home-hero-title"
+        data-home-hero
+        data-home-section
+        data-mode={mode}
+        data-animation-ready={ready ? 'true' : undefined}
+        className="p1s sc025-dark"
+      >
+        <h1 id="home-hero-title" className="sr-only">
+          {t('hero.title')}
+        </h1>
+        <div className="p1s-box">
+          <div ref={frameRef} className="p1s-frame">
+            <img
+              src={`${MEDIA}/polaris-one-poster-960.webp`}
+              srcSet={`${MEDIA}/polaris-one-poster-640.webp 640w, ${MEDIA}/polaris-one-poster-960.webp 960w, ${MEDIA}/polaris-one-poster-1280.webp 1280w`}
+              sizes="100vw"
+              width={1280}
+              height={720}
+              alt=""
+              decoding="async"
+              loading="eager"
+              fetchPriority="high"
             />
-          </Suspense>
-        )}
-      </div>
-    </section>
+            <video
+              ref={videoRef}
+              playsInline
+              muted
+              preload="none"
+              aria-label={t('polaris_one.film_label')}
+            />
+          </div>
+          <div className="p1s-shade" aria-hidden="true" />
+          {mode === 'gate' ? (
+            <div className="p1s-gate" data-polaris-gate>
+              <div className="p1s-gate-head">
+                <span className="p1s-eye">{t('polaris_one.eyebrow')}</span>
+                <p className="p1s-name">{t('polaris_one.name')}</p>
+              </div>
+              <div
+                ref={setCutBox}
+                className="p1s-cut"
+                aria-hidden="true"
+                style={{ '--n': cut } as CSSProperties}
+              >
+                <b ref={cutRef}>{cuts[cut]}</b>
+              </div>
+              <div className="p1s-gate-foot">
+                <div>
+                  <p className="p1s-status">
+                    <em>{t('polaris_one.price.badge')}</em> {t('polaris_one.price.delivery')}
+                  </p>
+                  <p className="p1s-price">
+                    <small>{t('polaris_one.price.from')}</small> {t('polaris_one.price.amount')}
+                    <small>
+                      {t('polaris_one.price.list')} · {t('polaris_one.price.vat')}
+                    </small>
+                  </p>
+                  {/* Platzhalter fester Höhe: hier setzt das Overlay den Klappknopf ein. */}
+                  <div className="p1s-more" />
+                </div>
+                <div className="p1s-actions">
+                  <button
+                    type="button"
+                    className="p1s-btn p1s-btn-light"
+                    onClick={() => startFilm()}
+                  >
+                    <span aria-hidden="true">▶</span>
+                    {t('polaris_one.start')}
+                  </button>
+                  <a
+                    href={contactHref}
+                    aria-haspopup={order && 'dialog'}
+                    onClick={(event) => {
+                      if (!order) return
+                      event.preventDefault()
+                      order.open('hero')
+                    }}
+                    data-home-hero-cta
+                    className="p1s-btn p1s-btn-order"
+                  >
+                    {t('polaris_one.preorder')}
+                    <ArrowRight aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          ) : null}
+          {/* Regie-Einblendungen vor dem Start, danach Steuerung und Standbild, Klappknopf,
+              Klappbereich und Popup – ein Nachlade-Teil. */}
+          {ready && (
+            <Suspense fallback={null}>
+              <PolarisOnePlayer
+                videoRef={videoRef}
+                frameRef={frameRef}
+                mode={mode}
+                onMode={changeMode}
+                cut={cut}
+                slot={cutBox}
+                onStart={startFilm}
+                onOrder={setOrder}
+              />
+            </Suspense>
+          )}
+        </div>
+      </section>
+      {/* SC-037: leere Hülle des Klappbereichs, schon im SSR (Ziel von aria-controls). Ohne
+          data-home-section und sc025-s – sonst rechnet die Lichtlinie sie mit. */}
+      <section id="polaris-one-prices" hidden aria-labelledby="polaris-one-prices-title" />
+    </>
   )
 }
 

@@ -399,12 +399,14 @@
       "Deux valeurs."
     ],
     "price": {
-      "amount": "990 €",
-      "label": "Early Bird",
+      "badge": "Précommande",
+      "delivery": "Livraison prévue à partir du début du T2 2027",
+      "from": "dès",
+      "amount": "790 €",
+      "list": "Prix catalogue 1 490 €",
       "vat": "hors TVA",
-      "deposit": "495 € d’acompte",
-      "deposit_note": "à la précommande · livraison à partir du T2 2027",
-      "short": "Early Bird 990 € hors TVA · 495 € d’acompte · dès le T2 2027"
+      "toggle": "Tous les prix de prévente",
+      "short": "Précommande · dès 790 € hors TVA · livraison prévue à partir du début du T2 2027"
     },
     "start": "Lancer le film avec le son",
     "preorder": "Précommander",
@@ -476,9 +478,9 @@
       "fullscreen_exit": "Quitter le plein écran"
     },
     "end": {
-      "eyebrow": "Précommande · dès le T2 2027",
-      "title": "Early Bird 990 €.",
-      "deposit_note": "à la précommande",
+      "eyebrow": "Précommande · livraison prévue à partir du début du T2 2027",
+      "title": "Dès 790 €.",
+      "note": "Prix catalogue 1 490 € · hors TVA · prix de prévente pour les commandes jusqu’au 31/03/2027",
       "again": "Revoir le film"
     },
     "hotspots": [
@@ -497,12 +499,8 @@
     ],
     "log_title": "Journal de mesure",
     "log_note": "Déroulement et valeurs issus du film · valeurs de démonstration",
-    "mail": {
-      "subject": "Précommande Polaris One",
-      "body": "Bonjour,\n\nje souhaite précommander le Polaris One.\n\nCabinet / société :\nInterlocuteur :\nAdresse :\nTéléphone :\nNombre d’appareils :\n"
-    },
     "bridge": {
-      "note": "Polaris One · livraison à partir du T2 2027",
+      "note": "Polaris One · Précommande jusqu’au 31/03/2027",
       "today": "Disponible aujourd’hui : IglooPro"
     }
   }

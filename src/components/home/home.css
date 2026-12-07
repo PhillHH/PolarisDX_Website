@@ -929,6 +929,10 @@ footer {
   --p1s-head: calc(2.75rem + 3.75rem + 1px);
   --p1s-pad: clamp(16px, 3.4vw, 48px);
   --p1s-stage: clamp(560px, 100svh, 1200px);
+  /* SC-037: Unterkante der Schritte am Desktop über dem dreizeiligen Preisfeld (Fuß 22px + Höhe +
+     16px Luft). Höhe einzeilig ≈ 113px, ab 1200px in allen Sprachen; bei 901px bis ≈ 159px
+     (Marke allein, Liefertermin zweizeilig, Listenpreis unter dem Betrag). Feste Werte, keine Messung. */
+  --p1s-ticks: clamp(160px, calc(380px - 17vw), 210px);
   /* Über der Seitenlinie: sie beginnt erst unter der Bühne. */
   z-index: 2;
   /* Unten bleibt Platz für den Übergangsstreifen, der unter dem Filmfeld hängt. */
@@ -1068,7 +1072,7 @@ footer {
 /* Wort und Satz zur Szene: klein über dem aktiven Schritt der Leiste, wandern mit (--n = Schritt). */
 .p1s-cut {
   position: absolute;
-  bottom: 172px;
+  bottom: calc(var(--p1s-ticks) + 52px);
   left: calc(var(--p1s-pad) + 12px + var(--n) * (100% - 2 * var(--p1s-pad) - 18px) / 5);
   width: calc((100% - 2 * var(--p1s-pad) - 88px) / 5);
   pointer-events: none;
@@ -1108,44 +1112,104 @@ footer {
   justify-content: space-between;
   gap: 14px 24px;
 }
-.p1s-price {
+/* SC-037 (Owner 2026-12-07): Preisfeld in drei Zeilen – Marke „Vorbestellung" mit Liefertermin,
+   groß „ab 790 €" mit Listenpreis, darunter der Platzhalter für den Klappknopf. */
+.p1s-status {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  font-size: clamp(28px, 3.1vw, 44px);
-  font-weight: 300;
-  gap: 10px;
-  letter-spacing: -0.03em;
+  align-items: center;
+  color: #eef2f6;
+  font-size: 13.5px;
+  gap: 4px 12px;
+  line-height: 1.35;
 }
-.p1s-price em {
-  align-self: center;
+.p1s-status em {
   padding: 3px 8px;
   border: 1px solid #8fd8fb73;
   color: #8fd8fb;
   font-size: 12px;
   font-style: normal;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  white-space: nowrap;
+}
+.p1s-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-top: 8px !important;
+  font-size: clamp(28px, 3.1vw, 44px);
+  font-weight: 300;
+  gap: 4px 10px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
 }
 .p1s-price small {
   color: #eef2f6;
   font-size: 13.5px;
   letter-spacing: 0;
+  line-height: 1.3;
+  white-space: normal;
 }
-.p1s-deposit {
+.p1s-price small:first-child {
+  font-size: 0.55em;
+}
+.p1s-note {
   margin-top: 8px !important;
   color: #eef2f6;
   font-size: 14.5px;
 }
-.p1s-deposit b {
+/* Fest hoch, damit der nachgeladene Klappknopf nichts verschiebt. */
+.p1s-more {
+  height: 36px;
+}
+.p1s-toggle {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: #fff;
+  cursor: pointer;
+  font-size: 14px;
   font-weight: 500;
+  gap: 8px;
+  white-space: nowrap;
+}
+.p1s-toggle span {
+  padding-bottom: 2px;
+  border-bottom: 1px solid #8fd8fb;
+}
+.p1s-toggle:hover span {
+  border-color: #fff;
+}
+.p1s-toggle svg {
+  width: 16px;
+  height: 16px;
+  color: #8fd8fb;
+  transition: transform 0.3s;
+}
+.p1s-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
 }
 .p1s-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+}
+/* Desktop: Preisfeld und Knöpfe bleiben in einer Reihe, das Preisfeld bricht in sich um. */
+@media (min-width: 901px) {
+  .p1s-gate-foot {
+    flex-wrap: nowrap;
+  }
+  .p1s-gate-foot .p1s-actions {
+    flex: none;
+  }
 }
 .p1s-btn {
   display: inline-flex;
@@ -1185,7 +1249,7 @@ footer {
   position: absolute;
   z-index: 5;
   right: calc(var(--p1s-pad) + 12px);
-  bottom: 120px;
+  bottom: var(--p1s-ticks);
   left: calc(var(--p1s-pad) + 12px);
   display: grid;
   gap: 6px;
@@ -1323,9 +1387,16 @@ footer {
     position: static;
     margin: 10px var(--p1s-pad) 0;
   }
-  .p1s-deposit {
+  .p1s-note {
     margin-top: 4px !important;
     font-size: 13px;
+  }
+  .p1s-more {
+    height: 46px;
+  }
+  .p1s-toggle {
+    min-height: 44px;
+    margin-top: 2px;
   }
   .p1s-gate-foot .p1s-actions {
     width: 100%;

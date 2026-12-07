@@ -137,8 +137,9 @@ describe('AP21-CLOSURE · CON-21/22 · Journey- und Foundation-Grenze', () => {
     // AP21 hat keine eigene Journey erfunden: die Liste enthaelt ausschliesslich
     // kanonische Eintraege. Die Zahl stand hier zum AP21-Abschluss auf fuenf;
     // AP22 PT22.1 hat `roi_report` und `practice_order` ergaenzt — das ist der
-    // AP22-Launchvertrag, keine AP21-Erfindung. Geprueft wird deshalb die
-    // Zugehoerigkeit zum kanonischen Satz, nicht mehr die blosse Anzahl.
+    // AP22-Launchvertrag, keine AP21-Erfindung. SC-037 (Owner 2026-12-07) hat
+    // als Vertragsaenderung an AP22 `polaris_one_preorder` ergaenzt. Geprueft
+    // wird deshalb die Zugehoerigkeit zum kanonischen Satz, nicht die Anzahl.
     const CANONICAL = [
       'contact',
       'support',
@@ -147,6 +148,7 @@ describe('AP21-CLOSURE · CON-21/22 · Journey- und Foundation-Grenze', () => {
       'practice_order',
       'epigenetics_inquiry',
       'content_download',
+      'polaris_one_preorder',
     ]
     for (const journey of LEAD_JOURNEYS) expect(CANONICAL).toContain(journey)
   })

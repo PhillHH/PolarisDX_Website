@@ -13,8 +13,9 @@ import { fileURLToPath } from 'node:url'
  * AP22-CLOSURE — unabhaengige Nachmessung der Lead-Plattform.
  *
  * Diese Datei uebernimmt KEINEN PT-PASS. Gemessen wird gegen einen echten
- * Serverprozess mit echter Datenbank: alle sieben Journeys ueber HTTP, und
- * danach wird in der Datenbank nachgesehen, was wirklich dort steht.
+ * Serverprozess mit echter Datenbank: alle acht Journeys ueber HTTP (die achte,
+ * `polaris_one_preorder`, kam mit SC-037 dazu), und danach wird in der
+ * Datenbank nachgesehen, was wirklich dort steht.
  *
  * Der Providerschluessel ist LEER. Das ist Absicht und selbst eine Messung:
  * ohne Adapter muss der Vorgang gespeichert und ehrlich als
@@ -25,8 +26,16 @@ import { fileURLToPath } from 'node:url'
 
 const require = createRequire(import.meta.url)
 const Database = require('better-sqlite3')
+const { BINDING_TEXT_VERSION, PRICE_LIST_VERSION } = require('./polaris-one-preorder')
 const here = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(here, '..')
+
+/**
+ * SC-037: feste Uhr fuer den Bestellschluss der Vorbestellung im Kindprozess —
+ * dieselbe Naht wie `pt15.7-e2e-server.js`. Ohne sie wuerde diese Nachmessung ab
+ * April 2027 am Kalender scheitern statt an der Plattform.
+ */
+const PREORDER_OPEN_NOW = '2027-01-15T10:00:00.000Z'
 
 const GATED_ID = 'closure-fixture-001'
 const RELATIVE_PATH = 'closure/fixture.pdf'
@@ -35,7 +44,7 @@ const FILE_BODY = Buffer.from('%PDF-1.4 closure fixture')
 const CONSENT = { processingConsent: true, consentAcceptedAt: '2026-09-09T08:00:00.000Z' }
 
 /**
- * Die sieben Journeys als EINE Matrix.
+ * Die acht Journeys als EINE Matrix.
  *
  * `body` ist der fachlich gueltige Request, `required` ein Feld, dessen
  * Fehlen die Validierung ausloesen muss. Wer eine Journey hinzufuegt, ohne
@@ -169,7 +178,48 @@ const JOURNEYS = [
     },
     drop: 'email',
   },
+  {
+    id: 'polaris_one_preorder',
+    endpoint: '/api/polaris-one-preorder',
+    ip: '198.51.100.8',
+    body: {
+      tier: 3,
+      quantity: 2,
+      organization: 'Zahnarztpraxis Nord',
+      name: 'Dr. Ada Beispiel',
+      email: 'ada@praxis.example',
+      street: 'Musterweg 1',
+      postcode: '10115',
+      city: 'Berlin',
+      country: 'Deutschland',
+      locale: 'de',
+      section: 'hero',
+      priceListVersion: PRICE_LIST_VERSION,
+      bindingTextVersion: BINDING_TEXT_VERSION,
+      bindingConfirmation: true,
+      bindingAcceptedAt: '2026-09-09T08:00:00.000Z',
+      ...CONSENT,
+    },
+    drop: 'email',
+  },
 ]
+
+/** Preload fuer den Kindprozess: ersetzt den Export, bevor `server.js` ihn liest. */
+function writePreorderClockPreload(target) {
+  const file = path.join(target, 'preorder-clock.cjs')
+  const slice = JSON.stringify(path.join(here, 'polaris-one-preorder.js'))
+  fs.writeFileSync(
+    file,
+    [
+      `const preorder = require(${slice})`,
+      'const runtime = preorder.getRuntimePolarisOnePreorderService',
+      `const clock = () => new Date(${JSON.stringify(PREORDER_OPEN_NOW)})`,
+      'preorder.getRuntimePolarisOnePreorderService = (options) => runtime({ ...options, clock })',
+      '',
+    ].join('\n'),
+  )
+  return file
+}
 
 let directory
 let child
@@ -240,6 +290,7 @@ beforeAll(async () => {
     })
   })
   child = fork(path.join(here, 'server.js'), {
+    execArgv: [...process.execArgv, '--require', writePreorderClockPreload(directory)],
     env: {
       ...process.env,
       PORT: String(port),
@@ -286,15 +337,16 @@ afterAll(() => {
 // =============================================================================
 
 describe('AP22-CLOSURE · Foundation und Registry', () => {
-  it('kennt exakt sieben Journeys, alle ON_FOUNDATION mit Slice auf Platte', () => {
+  it('kennt exakt acht Journeys, alle ON_FOUNDATION mit Slice auf Platte', () => {
     const { JOURNEY_REGISTRY, LEAD_JOURNEYS } = require('./lead-foundation')
-    expect(LEAD_JOURNEYS).toHaveLength(7)
+    expect(LEAD_JOURNEYS).toHaveLength(8)
     expect([...LEAD_JOURNEYS].sort()).toEqual(
       [
         'consumer_order',
         'contact',
         'content_download',
         'epigenetics_inquiry',
+        'polaris_one_preorder',
         'practice_order',
         'roi_report',
         'support',
@@ -339,10 +391,10 @@ describe('AP22-CLOSURE · Foundation und Registry', () => {
     ])
   })
 
-  it('betreibt alle sieben Endpunkte hinter dem serverseitigen Rate Limiter', () => {
+  it('betreibt alle acht Endpunkte hinter dem serverseitigen Rate Limiter', () => {
     const server = fs.readFileSync(path.join(ROOT, 'server/server.js'), 'utf8')
     const routes = [...server.matchAll(/app\.post\('([^']+)',\s*([A-Za-z]+)/g)]
-    expect(routes).toHaveLength(7)
+    expect(routes).toHaveLength(8)
     for (const [, route, guard] of routes) {
       expect(guard, route).toBe('formLimiter')
     }
@@ -350,10 +402,10 @@ describe('AP22-CLOSURE · Foundation und Registry', () => {
 })
 
 // =============================================================================
-// 2 — 7/7 Golden Path, Persistenz, Consent Evidence, Kontext
+// 2 — 8/8 Golden Path, Persistenz, Consent Evidence, Kontext
 // =============================================================================
 
-describe('AP22-CLOSURE · 7/7 Golden Path gegen den laufenden Server', () => {
+describe('AP22-CLOSURE · 8/8 Golden Path gegen den laufenden Server', () => {
   const accepted = new Map()
 
   it.each(JOURNEYS.map((journey) => [journey.id, journey]))(
@@ -367,7 +419,7 @@ describe('AP22-CLOSURE · 7/7 Golden Path gegen den laufenden Server', () => {
       const json = await response.json()
       accepted.set(id, json)
 
-      // Gemeinsames Antwortformat, 7/7 identisch.
+      // Gemeinsames Antwortformat, 8/8 identisch.
       expect(json.success, id).toBe(true)
       expect(json.journey, id).toBe(id)
       expect(typeof json.requestId, id).toBe('string')
@@ -405,7 +457,7 @@ describe('AP22-CLOSURE · 7/7 Golden Path gegen den laufenden Server', () => {
     },
   )
 
-  it('legt fuer 7/7 einen Outbox-Auftrag an — Side Effects laufen durch die Queue', () => {
+  it('legt fuer 8/8 einen Outbox-Auftrag an — Side Effects laufen durch die Queue', () => {
     const db = openDb()
     const rows = db
       .prepare(
@@ -418,7 +470,7 @@ describe('AP22-CLOSURE · 7/7 Golden Path gegen den laufenden Server', () => {
     for (const row of rows) expect(row.jobs, row.journey).toBeGreaterThan(0)
   })
 
-  it('meldet 7/7 ehrlich NO_PROVIDER_CONFIGURED statt Erfolg zu behaupten', () => {
+  it('meldet 8/8 ehrlich NO_PROVIDER_CONFIGURED statt Erfolg zu behaupten', () => {
     const db = openDb()
     const rows = db.prepare('SELECT journey, status, last_error_class FROM leads').all()
     db.close()
@@ -452,6 +504,7 @@ describe('AP22-CLOSURE · 7/7 Golden Path gegen den laufenden Server', () => {
   it('vergibt fuer die Bestellstrecken eine stabile fachliche Vorgangsnummer', () => {
     expect(accepted.get('consumer_order').reference).toMatch(/^PDX-[0-9A-F]{8}$/)
     expect(accepted.get('practice_order').reference).toMatch(/^PRX-[0-9A-F]{8}$/)
+    expect(accepted.get('polaris_one_preorder').reference).toMatch(/^PO1-[0-9A-F]{10}$/)
   })
 })
 
@@ -459,7 +512,7 @@ describe('AP22-CLOSURE · 7/7 Golden Path gegen den laufenden Server', () => {
 // 3 — Idempotenz, Dedup, Validierung, Fehlerformat, Abuse
 // =============================================================================
 
-describe('AP22-CLOSURE · Idempotenz und Validierung 7/7', () => {
+describe('AP22-CLOSURE · Idempotenz und Validierung 8/8', () => {
   it.each(JOURNEYS.map((journey) => [journey.id, journey]))(
     '%s: derselbe Idempotency-Key erzeugt keinen zweiten Vorgang',
     async (id, journey) => {
@@ -882,7 +935,7 @@ describe('AP22-CLOSURE · Datenschutz und Betrieb', () => {
   it('hat eine ausfuehrbare Aufbewahrungspolitik, die keine Rechtsfrist erfindet', () => {
     const policy = resolveRetentionPolicy({})
     expect(policy.support).toEqual({ days: 90, source: 'APPROVED_POLICY' })
-    expect(Object.values(policy).filter((e) => e.source === 'UNDECIDED')).toHaveLength(6)
+    expect(Object.values(policy).filter((e) => e.source === 'UNDECIDED')).toHaveLength(7)
 
     const copy = path.join(directory, 'retention-copy.sqlite3')
     snapshot(copy)

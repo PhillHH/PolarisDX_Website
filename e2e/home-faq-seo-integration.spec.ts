@@ -224,7 +224,7 @@ for (const visual of [
   test(`PT11.6 visual QA ${visual.name} ${visual.locale}`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width: visual.width, height: visual.height })
     await page.goto(`/${visual.locale}/`, { waitUntil: 'networkidle' })
-    const sections = page.locator('main section')
+    const sections = page.locator('main section:visible')
     for (let index = 0; index < (await sections.count()); index += 1) {
       await sections.nth(index).scrollIntoViewIfNeeded()
     }

@@ -1141,3 +1141,20 @@ Arbeit unwahr; alle sind benannt, mit Owner.
   Assistant auf polarisdx.net nach dem Release. Konversionsziele (welche Aktion zählt als Conversion) liegen im
   Google-Ads-Konto und sind von hier nicht einsehbar; die Website sendet heute `config` (Seitenaufruf) und die
   Datenlayer-Ereignisse der Taxonomie (§14), die im Container als Conversion verdrahtet werden können.
+
+## 20. Delta SC-037 — Vorbestellformular Polaris One ohne Tracking-Wirkung (2026-12-07)
+
+- **Was:** Vorbestellung des Polaris One per Formular im Popup der Startseite (`POST /api/polaris-one-preorder`,
+  Journey `polaris_one_preorder`, `LEAD-DATA-CONTRACT.md` §28). Owner-Auftrag „Mit Datenschutz und
+  Verbindlichkeitsnachweis“ (SC-037).
+- **Zwei Häkchen, keins ist eine Tracking-Einwilligung:** Die Datenschutzbestätigung begründet nur die
+  Bearbeitung der Vorbestellung, die Verbindlichkeitsbestätigung nur den Nachweis der Bestellerklärung. Keins
+  schaltet Analytics oder Marketing frei (`CONSENT-CONTRACT.md` C-13, `LEAD-DATA-CONTRACT.md` LD-13), und aus
+  der Vorbestellung entsteht keine Marketing-Einwilligung (C-14). Eine Marketing-Abfrage gibt es im Formular nicht.
+- **Kein neues Ereignis:** SC-037 ergänzt das Register (§14.1) nicht. Ein Vorbestell-Ereignis bräuchte den Weg
+  nach `TRACKING-CONTRACT.md` M-04 (Antrag an AP23, Typdefinition und Allowlist, dann Aufruf) und eine eigene
+  Owner-Entscheidung.
+- **Netz und Oberfläche:** Klappbereich und Popup laden nur eigene Dateien (gleiche Herkunft); keine neue
+  Origin, keine CSP-Änderung. Cookie-Banner und Einwilligungs-Einstellungen bleiben unverändert; die
+  Vorbestellung funktioniert ohne jede Einwilligung (`LEAD-DATA-CONTRACT.md` §17: kein Geschäftsvorgang hängt
+  an Analytics).

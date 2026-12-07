@@ -86,6 +86,54 @@ function normalizeQuantity(quantity) {
   return quantity
 }
 
+/** Obergrenze je Betrag im Vorbestellnachweis — reine Formgrenze, kein Preis. */
+const PREORDER_AMOUNT_MAX_EUR = 9_999_999
+
+/**
+ * SC-037 (Owner 2026-12-07) — der Nachweis einer Vorbestellung
+ * (`polaris_one_preorder`): Preisliste, Stufe, Betraege zum Zeitpunkt der
+ * Bestellung, Summen und die Fassung der Verbindlichkeitserklaerung samt
+ * Browserzeitpunkt des Haekchens.
+ *
+ * Wie bei `normalizeRetention` nur Form und Grenzen. Ob Stufe und Betraege zur
+ * gueltigen Preisliste passen, prueft der Journey-Slice gegen seine
+ * eingefrorenen Konstanten. Der Block traegt keine Personendaten und bleibt
+ * deshalb bei einer Anonymisierung als Beleg stehen. Unbekannte Felder fallen
+ * auch hier weg: gespeichert wird genau dieser Satz.
+ */
+function normalizePreorder(preorder) {
+  if (typeof preorder !== 'object' || Array.isArray(preorder)) {
+    throw new TypeError('context.preorder must be an object')
+  }
+  const integer = (name, max) => {
+    const value = preorder[name]
+    if (!Number.isInteger(value) || value < 0 || value > max) {
+      throw new TypeError(`context.preorder.${name} is invalid`)
+    }
+    return value
+  }
+  const amount = (name) => integer(name, PREORDER_AMOUNT_MAX_EUR)
+  const requiredText = (name, max) =>
+    assertShortString(preorder[name], `context.preorder.${name}`, { required: true, max })
+  const bindingAcceptedAt = requiredText('bindingAcceptedAt', 64)
+  if (Number.isNaN(Date.parse(bindingAcceptedAt))) {
+    throw new TypeError('context.preorder.bindingAcceptedAt is invalid')
+  }
+  return {
+    priceListVersion: requiredText('priceListVersion', 128),
+    tier: integer('tier', 99),
+    listPriceEur: amount('listPriceEur'),
+    depositEur: amount('depositEur'),
+    atDeliveryEur: amount('atDeliveryEur'),
+    unitPriceEur: amount('unitPriceEur'),
+    depositTotalEur: amount('depositTotalEur'),
+    atDeliveryTotalEur: amount('atDeliveryTotalEur'),
+    totalEur: amount('totalEur'),
+    bindingTextVersion: requiredText('bindingTextVersion', 128),
+    bindingAcceptedAt: new Date(bindingAcceptedAt).toISOString(),
+  }
+}
+
 function normalizeContext(context = {}) {
   const locale = assertShortString(context.locale, 'context.locale', { required: true, max: 2 })
   if (!SUPPORTED_LOCALES.has(locale)) throw new TypeError('context.locale is unsupported')
@@ -137,6 +185,13 @@ function normalizeContext(context = {}) {
     // den Report-Side-Effect, ein Name ist Kontaktdatum und liegt im Subject.
     reportArea: assertShortString(context.reportArea, 'context.reportArea', { max: 128 }),
     orgType: assertShortString(context.orgType, 'context.orgType', { max: 64 }),
+    // SC-037 (Owner 2026-12-07) — Nachweis der Vorbestellung. NUR wenn vorhanden:
+    // ein immer gesetzter Schluessel (auch `null`) aenderte `context_json` und
+    // `request_hash` jedes anderen Vorgangs, und ein Replay mit einem vorher
+    // vergebenen Idempotency-Key liefe in einen falschen Konflikt.
+    ...(context.preorder === undefined || context.preorder === null
+      ? {}
+      : { preorder: normalizePreorder(context.preorder) }),
   }
 }
 
@@ -229,7 +284,7 @@ function subjectEmailHash(email) {
 /**
  * Loeschdatum aus der Journey-Politik. `null`, wo keine Frist entschieden ist.
  *
- * AP22 PT22.8 — die Politik ist jetzt einspeisbar. Fuer sechs der sieben
+ * AP22 PT22.8 — die Politik ist jetzt einspeisbar. Fuer sieben der acht
  * Journeys gibt es keine freigegebene Frist (`LDC-11`); eine hier fest
  * verdrahtete Zahl waere eine erfundene Rechtsaussage. Der Betrieb kann
  * stattdessen eine Frist KONFIGURIEREN, und woher sie kommt, bleibt

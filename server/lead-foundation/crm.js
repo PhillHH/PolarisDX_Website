@@ -51,8 +51,8 @@ function createNoProviderConfiguredAdapter(target) {
  * Mailempfaenger entscheidet (`LDC-06`, PT22.4).
  *
  * Jeder aufgeloeste Adapter wird durch die Zustellgrenze gereicht: Timeout,
- * DRY_RUN und Ergebnisklassifikation gelten damit fuer ALLE sieben Journeys,
- * ohne dass ein Slice daran denken muss.
+ * DRY_RUN und Ergebnisklassifikation gelten damit fuer ALLE Journeys der
+ * Registry (seit SC-037 acht), ohne dass ein Slice daran denken muss.
  */
 class CrmRouter {
   constructor({
