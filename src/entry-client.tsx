@@ -35,12 +35,18 @@ import App from './App'
 // herauskommt statt als HTTP 200 mit Fehlerseite. Die 404-Semantik ist davon
 // unberührt — sie läuft über SEOHead notFound und NOT_FOUND_MARKER.
 import { RootErrorBoundary } from './routing'
+import { startNewsletterVisit } from './lib/newsletterVisit'
 
 // SC-028: Sobald die Skripte laufen, rechnet der Browser auch, was sub.css für das erste Bild
 // unter dem Falz auslässt (`content-visibility`). Das passiert hier und nicht erst nach der
 // Hydration: Modul-Skripte laufen vor `load`, Prüfungen und Textabfragen nach dem Laden sehen
 // also immer die ganze Seite (ausgelassener Inhalt hat keine Geometrie und fehlt in `innerText`).
 document.documentElement.setAttribute('data-sub-ready', '')
+
+// Mailing-Statistik (2026-12-08): Besuche aus dem Praxis-Newsletter messen — nur mit Einwilligung in
+// „Analyse“, ohne Cookies. Muss vor der Hydration laufen, weil es das persoenliche Kennzeichen `pdx`
+// aus der Adresszeile entfernt, bevor der Router die URL liest.
+startNewsletterVisit()
 
 // =============================================================================
 // LANGUAGE FROM URL

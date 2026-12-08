@@ -121,6 +121,10 @@ const PrivacyPage = () => {
 
           <h3 className={subHeadingClass}>{t('privacy.section6.marketing_title')}</h3>
           <p>{t('privacy.section6.marketing_content')}</p>
+
+          {/* Mailing-Statistik (2026-12-08): Besuchsmessung fuer Newsletter-Links, nur mit Einwilligung. */}
+          <h3 className={subHeadingClass}>{t('privacy.section6.newsletter_title')}</h3>
+          <p>{t('privacy.section6.newsletter_content')}</p>
         </section>
       </LegalLayout>
     </PageTransition>

@@ -167,7 +167,9 @@
       "support_title": "Support form and attachments",
       "support_content": "Information submitted via the support form (name, email address, device UDI, software version, problem description) is first stored in a database on our server and only then emailed to our support team for processing. Optional attachments (documents and images in permitted formats) are stored under an automatically generated, publicly inaccessible name and associated exclusively with the support case; the intended deletion period is 90 days. They are not shared with third parties.",
       "marketing_title": "Separate consents",
-      "marketing_content": "For contact and support forms, only consent to process your information in order to handle the request is required. Consent to analytics or marketing cookies is not needed for this and does not affect how the forms work. Optional consent to the product newsletter is recorded separately and can be withdrawn at any time."
+      "marketing_content": "For contact and support forms, only consent to process your information in order to handle the request is required. Consent to analytics or marketing cookies is not needed for this and does not affect how the forms work. Optional consent to the product newsletter is recorded separately and can be withdrawn at any time.",
+      "newsletter_title": "Measuring visits from our newsletter",
+      "newsletter_content": "If you reach this website via a link in our newsletter for dental practices and have consented to the “Analytics” category, our own code on our server records which pages you view, how long you are active on them and how far you scroll. If the link contains a personal identifier, we assign the visit to the practice we wrote to so that we can follow up on our offer. No cookies are set and no data is passed to third parties; the identifier is removed from the address bar after loading. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you can withdraw at any time in the cookie settings. The data is deleted after twelve months at the latest."
     }
   },
   "agb": {
