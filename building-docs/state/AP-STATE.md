@@ -10,6 +10,24 @@ kein `work-packages/APxx-STATE.md`).
 
 <!-- AP34 (SC-002, 2026-10-15): Design-AP vor AP28. -->
 
+**Stand 2026-12-08 (SC-037, nur Preview `7848065171ac`, Branch `feat/sc037-polaris-one-vorbestellung` ab
+Live-Stand `562603b`; Preview vorher `36e075b1a812` mit SC-036):** Polaris One auf der Startseite nach Entwurf
+1 „Kompakt mit Aufklappen": Preisfeld mit Vorbestellung, „Auslieferung voraussichtlich ab Anfang Q2 2027" und
+„ab 790 €", aufklappbare Vorverkaufs-Preisliste (7 Stufen); „Jetzt vorbestellen" öffnet ein Popup-Formular
+statt `mailto:`; neue Journey `polaris_one_preorder` (achte Journey, AP22-Vertragsänderung) speichert vor der
+Zustellung, Nachweis mit `PO1-`-Nummer, Eingangsbestätigung in zehn Sprachen; Datenschutzabsatz „Vorbestellung
+Polaris One" (Entwurf, juristische Prüfung offen). Gates: tsc -b, eslint, prettier (eigene Dateien), Guards
+inkl. check:i18n, Vitest unit+component 728/731 (rot nur die zwei datumsabhängigen Header-Tests, 1
+übersprungen), Server-Vitest unter Node 20.19.6 533/546 (rot nur die 12 bekannten ROI-Altlast-Tests, 1
+übersprungen), E2E `sc025` 66/79 (rot nur `home-conversion` ×10: keine künftige Termin-Karte, 3 übersprungen),
+Byte-Budget 851/852 (rot wie zuvor nur `igloo-pro routeJsGzip`). Sichtprüfung lokal in zehn Sprachen und auf
+der Preview in de/en/pl, je 390/1024/1440 px, ohne Überlappung, Überbreite oder Skriptfehler; Popup-Ablauf auf
+der Preview gegen den echten Server im Trockenlauf: 202, `state: FAILED_TERMINAL`, `confirmationMail:
+NOT_SENT` (zwei Beispiel-Vorbestellungen mit Beispieldaten im Preview-Speicher). Die Preview zeigt SC-036
+nicht mehr. Nicht geprüft: echte Geräte, Safari/Firefox, Vorleseprogramm, echte Mailzustellung (nur
+Produktion). Offen beim Owner: SC-037 „Offen beim Owner" (1)–(10). Produktion unverändert `0ef616a4179d`.
+Details: `SCOPE-CHANGELOG.md` SC-037.
+
 **Stand 2026-12-02 (SC-035, LIVE seit 14:56 UTC und Preview `0ef616a4179d`, Branch `release/sc035-epigenetik`; vorher live `aad6afa64d4d`, Rückweg `./deploy.sh rollback`):** Artikel „Was ist
 Epigenetik?" in Fassung 3 „Lernerlebnis", zehn Sprachen (ersetzt den Aufbau aus SC-031/SC-033). Das Release
 nimmt SC-032 (Polaris-One-Film v2) zurück: Startseite und Medien sind gleich dem Live-Stand `aad6afa`; SC-032
