@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Spray podjęzykowy Vitamin D3+K2 dla gabinetów",
-    "description": "Spray podjęzykowy Vitamin D3+K2, 2.000 IU na dawkę, o podwójnej biodostępności (Tiny). Wegański, Made in Germany, dostępny przez Twój gabinet."
+    "description": "Spray podjęzykowy Vitamin D3+K2, 1.000 IU na dawkę, o podwójnej biodostępności (Tiny). Wegański, Made in Germany, dostępny przez Twój gabinet."
   },
   "hero": {
     "breadcrumb_home": "PolarisDX",
@@ -9,7 +9,7 @@
     "breadcrumb_current": "Spray Vitamin D3+K2",
     "caption": "Suplement diety dla Twojej praktyki",
     "title": "Spray podjęzykowy Vitamin D3+K2",
-    "subtitle": "2.000 IU na dawkę – podwójna biodostępność dzięki technologii Tiny. Dostępny wyłącznie przez kanał dystrybucji medycznej.",
+    "subtitle": "1.000 IU na dawkę – podwójna biodostępność dzięki technologii Tiny. Dostępny wyłącznie przez kanał dystrybucji medycznej.",
     "cta": "Zamów teraz",
     "download": "Pobierz ulotkę produktu (EN)"
   },
@@ -20,7 +20,7 @@
   },
   "usp": {
     "title": "Podwójna biodostępność dzięki technologii Tiny",
-    "text": "Nasz spray podjęzykowy wykorzystuje innowacyjną technologię Tiny, zapewniającą podwójną biodostępność w porównaniu z konwencjonalnymi preparatami – stąd 2.000 IU na dawkę, skutecznie wchłaniane przez błonę śluzową jamy ustnej.",
+    "text": "Nasz spray podjęzykowy wykorzystuje innowacyjną technologię Tiny, zapewniającą podwójną biodostępność w porównaniu z konwencjonalnymi preparatami – 1.000 IU na dawkę, skutecznie wchłaniane przez błonę śluzową jamy ustnej.",
     "dosing_label": "Zalecane spożycie",
     "dosing_text": "1 dawka dziennie zgodnie z zaleceniem producenta.",
     "dosing_note": "Wyższe dawkowanie należy ustalić indywidualnie z Tobą jako lekarzem prowadzącym."
@@ -28,7 +28,7 @@
   "product": {
     "title": "Przegląd produktu",
     "composition_label": "Skład na dawkę",
-    "composition_value": "50µg witaminy D3 (2.000 IU) + 15µg witaminy K2 (MK-7)",
+    "composition_value": "25µg witaminy D3 (1.000 IU) + 15µg witaminy K2 (MK-7)",
     "form_label": "Postać",
     "form_value": "Spray podjęzykowy, smak pomarańczowy",
     "dosing_label": "Zalecane spożycie",
@@ -77,6 +77,11 @@
       "48": "48 sprayów",
       "100": "100+ sprayów – zamówienie hurtowe"
     },
+    "price_unit_label": "Cena za butelkę (netto)",
+    "price_total_label": "Razem (netto)",
+    "price_tax_note": "plus VAT i wysyłka",
+    "price_savings": "Oszczędzasz {{amount}}",
+    "price_on_request": "Zamówienie hurtowe: indywidualna oferta – od {{price}} za butelkę",
     "address_heading": "Adres rozliczeniowy i dostawy",
     "practice_label": "Praktyka / Firma",
     "practice_placeholder": "Gabinet stomatologiczny Przykładowy",
@@ -139,7 +144,7 @@
   },
   "hero_stats": [
     {
-      "value": "2.000 IU",
+      "value": "1.000 IU",
       "label": "na dawkę"
     },
     {
@@ -153,7 +158,7 @@
   ],
   "visual_chips": [
     {
-      "value": "2.000 IU",
+      "value": "1.000 IU",
       "label": "Witamina D3"
     },
     {
@@ -167,7 +172,7 @@
   ],
   "stats": [
     {
-      "value": "2.000 IU",
+      "value": "1.000 IU",
       "label": "Witamina D3 na dawkę"
     },
     {

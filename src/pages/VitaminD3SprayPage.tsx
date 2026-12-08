@@ -391,6 +391,24 @@ const VitaminD3SprayPage = () => {
                     messageNoneLabel={t('vitd3spray:order_message_none')}
                     defaultQuantity="12"
                     quantityOptions={quantityOptions}
+                    pricing={{
+                      // Dieselbe Staffel wie die Konditionen-Tabelle oben (pricing.rows).
+                      tiers: [
+                        { minQuantity: 12, unitPrice: 12.9 },
+                        { minQuantity: 24, unitPrice: 11.9 },
+                        { minQuantity: 36, unitPrice: 10.9 },
+                      ],
+                      onRequestFrom: 100,
+                      locale: i18n.language,
+                      texts: {
+                        unitPriceLabel: t('vitd3spray:order.price_unit_label'),
+                        totalLabel: t('vitd3spray:order.price_total_label'),
+                        taxNote: t('vitd3spray:order.price_tax_note'),
+                        savings: (amount) => t('vitd3spray:order.price_savings', { amount }),
+                        onRequest: (unitPrice) =>
+                          t('vitd3spray:order.price_on_request', { price: unitPrice }),
+                      },
+                    }}
                     texts={{
                       caption: t('vitd3spray:order.caption'),
                       title: t('vitd3spray:order.title'),

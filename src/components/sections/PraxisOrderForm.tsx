@@ -4,6 +4,7 @@ import { Button } from '../ui/Button'
 import { sendPracticeOrder, type PracticeOrderProduct } from '../../api/practiceOrder'
 import { useTranslation } from 'react-i18next'
 import { normalizeLanguage } from '../../i18n'
+import { quotePraxisOrder, type PraxisOrderPricing } from './praxisOrderPricing'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -51,7 +52,57 @@ export type PraxisOrderFormTexts = {
   successText: string
 }
 
+function PriceSummary({
+  id,
+  quantity,
+  pricing,
+}: {
+  id: string
+  quantity: number
+  pricing: PraxisOrderPricing
+}) {
+  const quote = quotePraxisOrder(quantity, pricing)
+  const money = new Intl.NumberFormat(pricing.locale, { style: 'currency', currency: 'EUR' })
+  return (
+    <div
+      id={id}
+      aria-live="polite"
+      className="mt-3 rounded-lg border border-accent/20 bg-accent/5 px-4 py-3"
+    >
+      {quote.kind === 'price' && (
+        <>
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="text-sm text-gray-700">{pricing.texts.unitPriceLabel}</span>
+            <span className="text-sm font-medium text-heading">
+              {money.format(quote.unitPrice)}
+            </span>
+          </div>
+          <div className="mt-1 flex items-baseline justify-between gap-3">
+            <span className="text-sm font-medium text-heading">{pricing.texts.totalLabel}</span>
+            <span className="text-xl font-semibold text-heading">{money.format(quote.total)}</span>
+          </div>
+          <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 text-xs">
+            <span className="text-gray-600">{pricing.texts.taxNote}</span>
+            {quote.savings > 0 && (
+              <span className="font-medium text-accent-strong">
+                {pricing.texts.savings(money.format(quote.savings))}
+              </span>
+            )}
+          </div>
+        </>
+      )}
+      {quote.kind === 'onRequest' && (
+        <p className="text-sm font-medium text-heading">
+          {pricing.texts.onRequest(money.format(quote.unitPrice))}
+        </p>
+      )}
+    </div>
+  )
+}
+
 export type PraxisOrderFormProps = {
+  /** Staffelpreise; wenn gesetzt, zeigt das Formular den Preis zur gewaehlten Menge. */
+  pricing?: PraxisOrderPricing
   /** Anker-Id der Sektion (Sprungziel der Bestell-CTAs). */
   id?: string
   texts: PraxisOrderFormTexts
@@ -72,6 +123,7 @@ export function PraxisOrderForm({
   defaultQuantity,
   product,
   messageNoneLabel,
+  pricing,
 }: PraxisOrderFormProps) {
   const { i18n } = useTranslation()
   const [formData, setFormData] = useState({
@@ -174,6 +226,7 @@ export function PraxisOrderForm({
               <select
                 id="quantity"
                 required
+                aria-describedby={pricing ? 'quantity-price' : undefined}
                 value={formData.quantity}
                 onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
                 className="w-full rounded-md border border-ui-field px-3 py-2.5 text-sm font-medium focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
@@ -184,6 +237,13 @@ export function PraxisOrderForm({
                   </option>
                 ))}
               </select>
+              {pricing && (
+                <PriceSummary
+                  id="quantity-price"
+                  quantity={Number(formData.quantity)}
+                  pricing={pricing}
+                />
+              )}
             </div>
 
             <div className="border-t border-gray-100 pt-4">

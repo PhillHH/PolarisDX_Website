@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Vitamin D3+K2 sublingualspray til klinikker",
-    "description": "Vitamin D3+K2 sublingualspray, 2.000 IE pr. pust med dobbelt biotilgængelighed (Tiny). Vegansk, Made in Germany, kun via din klinik."
+    "description": "Vitamin D3+K2 sublingualspray, 1.000 IE pr. pust med dobbelt biotilgængelighed (Tiny). Vegansk, Made in Germany, kun via din klinik."
   },
   "hero": {
     "breadcrumb_home": "PolarisDX",
@@ -9,7 +9,7 @@
     "breadcrumb_current": "Vitamin D3+K2 Spray",
     "caption": "Kosttilskud til din klinik",
     "title": "Vitamin D3+K2 sublingualspray",
-    "subtitle": "2.000 IE pr. pust – dobbelt biotilgængelighed takket være Tiny-teknologi. Udelukkende via den lægelige distributionsvej.",
+    "subtitle": "1.000 IE pr. pust – dobbelt biotilgængelighed takket være Tiny-teknologi. Udelukkende via den lægelige distributionsvej.",
     "cta": "Bestil nu",
     "download": "Download produktflyer (EN)"
   },
@@ -20,7 +20,7 @@
   },
   "usp": {
     "title": "Dobbelt biotilgængelighed takket være Tiny-teknologi",
-    "text": "Vores sublingualspray udnytter den innovative Tiny-teknologi til en dobbelt biotilgængelighed sammenlignet med konventionelle præparater – derfor 2.000 IE pr. pust, der optages effektivt gennem mundslimhinden.",
+    "text": "Vores sublingualspray udnytter den innovative Tiny-teknologi til en dobbelt biotilgængelighed sammenlignet med konventionelle præparater – 1.000 IE pr. pust, der optages effektivt gennem mundslimhinden.",
     "dosing_label": "Anbefalet indtag",
     "dosing_text": "1 pust dagligt ifølge producentens anbefaling.",
     "dosing_note": "En højere dosering skal aftales individuelt med dig som behandlende læge."
@@ -28,7 +28,7 @@
   "product": {
     "title": "Produktoversigt",
     "composition_label": "Sammensætning pr. pust",
-    "composition_value": "50µg Vitamin D3 (2.000 IE) + 15µg Vitamin K2 (MK-7)",
+    "composition_value": "25µg Vitamin D3 (1.000 IE) + 15µg Vitamin K2 (MK-7)",
     "form_label": "Administrationsform",
     "form_value": "Sublingualspray, appelsinsmag",
     "dosing_label": "Anbefalet indtag",
@@ -77,6 +77,11 @@
       "48": "48 sprays",
       "100": "100+ sprays – storbestilling"
     },
+    "price_unit_label": "Pris pr. flaske (netto)",
+    "price_total_label": "I alt (netto)",
+    "price_tax_note": "plus moms og forsendelse",
+    "price_savings": "Du sparer {{amount}}",
+    "price_on_request": "Storbestilling: individuelt tilbud – fra {{price}} pr. flaske",
     "address_heading": "Faktura- & leveringsadresse",
     "practice_label": "Klinik / firma",
     "practice_placeholder": "Tandlægeklinik Eksempel",
@@ -139,7 +144,7 @@
   },
   "hero_stats": [
     {
-      "value": "2.000 IE",
+      "value": "1.000 IE",
       "label": "pr. pust"
     },
     {
@@ -153,7 +158,7 @@
   ],
   "visual_chips": [
     {
-      "value": "2.000 IE",
+      "value": "1.000 IE",
       "label": "D3-vitamin"
     },
     {
@@ -167,7 +172,7 @@
   ],
   "stats": [
     {
-      "value": "2.000 IE",
+      "value": "1.000 IE",
       "label": "Vitamin D3 pr. pust"
     },
     {
