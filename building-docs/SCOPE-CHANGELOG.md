@@ -122,6 +122,20 @@ Widersprechen sich zwei kanonische Quellen und ist kein `ACCEPTED`-Change vorhan
 
 ## 6. Änderungshistorie
 
+### SC-038 — Lichtlinie ohne Weichzeichner-Filter: Startseite und Unterseiten in Safari flüssig
+
+- **Datum:** 2026-12-11
+- **Status:** ACCEPTED (Owner-Meldung); Ausrollen über die Preview, live nur auf Owner-Go
+- **Betroffene IDs:** SC-025 (Lichtlinie Startseite, `LuminousTrace`), SC-028 (Lichtlinie Unterseiten, `SubTrace`), AP25 (Performance)
+- **Vorheriger Zustand:** Die seitenlange Lichtlinie trug einen SVG-Filter `feGaussianBlur` (Schein); der Lichtimpuls war eine gestrichelte Kopie der ganzen Linie, die in jedem Bild neu gezeichnet wurde; je Scroll-Bild suchte die Linie ihre Länge mit 19 `getPointAtLength`-Aufrufen, der Impuls rief in jedem Bild `getTotalLength`.
+- **Neuer Zustand:** Schein als zweite, breite und blasse Linie (8 px, Deckkraft 0,22) und ein blasser Hof um den Lichtpunkt, kein Filter mehr. Die Linie wird je Aufbau einmal abgetastet (`src/components/home/traceSamples.ts`), Scrollen und Impuls lesen nur diese Tabelle. Der Impuls ist ein eigener 46-px-Pfad statt einer Kopie der ganzen Linie. Verlauf, Farben, Lauf der Linie und Verhalten bei „Bewegung reduzieren" bleiben gleich.
+- **Begründung:** Owner am 11.12.2026: „Auf Safari wird die Seite scheiße angezeigt", „Die Site läuft nicht richtig in Safari, alle anderen unproblematisch", „Das ist zu langsam", „beziehungsweise laden die Widgets nicht". Messung mit der Safari-Engine (WebKit, Playwright, 1440 × 900, Live-Release 49cf98acbea9, Startseite): ein Scroll-Bild dauerte im Mittel 855 ms (Chrome 19 ms); ohne Filter 66 ms; ohne Impuls ruhend 57 statt 28 Bilder je Sekunde. Die Einblend-Effekte beim Scrollen kamen deshalb in Safari verspätet oder gar nicht („Widgets laden nicht").
+- **Bestätigende menschliche Entscheidung:** Projekt-Owner, 2026-12-11, Sitzung über Remote Control (Fehlermeldung). Livegang nur auf „Ja, veröffentlichen".
+- **Release-Zuschnitt:** Auf dem Live-Stand `49cf98a` (Zweig `fix/d3spray-formular-preis`) aufgesetzt, damit nur diese Korrektur live gehen kann. SC-036/SC-037 (Preview-Zweig) bleiben unberührt und müssen diesen Commit vor ihrem Livegang übernehmen.
+- **Auswirkung auf Abhängigkeiten:** Keine neue Bibliothek, keine neuen Farben (Werte der bestehenden Linie), keine neue Route, kein Text.
+- **Auswirkung auf Gates:** Typen, Lint, Guards und Tests grün (neu: `traceSamples.test.ts`). Byte-Budgets: Messwerte siehe AP-STATE.
+- **Aktualisierte kanonische Dokumente:** `building-docs/SCOPE-CHANGELOG.md`.
+
 ### SC-035 — Artikel „Was ist Epigenetik?" in Fassung 3 „Lernerlebnis", zehn Sprachen
 
 - **Datum:** 2026-12-02

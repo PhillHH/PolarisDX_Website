@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
 
+import { lengthAtY, pointAt, sampleTrace, type TraceSamples } from '../home/traceSamples'
+
 /**
  * SC-028: die Lichtlinie der Unterseiten. Sie zweigt von der Lichtlinie der Bühne ab, bleibt je
  * Abschnitt im Rand und zeichnet sich beim Scrollen durch die Seite — wie auf der Startseite
@@ -14,33 +16,33 @@ const SubTrace = () => {
     const root = svg?.parentElement
     if (!svg || !root) return
     const path = svg.querySelector<SVGPathElement>('[data-trace-path]')
+    const glow = svg.querySelector<SVGPathElement>('[data-trace-glow]')
     const dot = svg.querySelector<SVGCircleElement>('[data-trace-dot]')
+    const halo = svg.querySelector<SVGCircleElement>('[data-trace-halo]')
     const gradient = svg.querySelector<SVGLinearGradientElement>('[data-trace-gradient]')
-    if (!path || !dot || !gradient) return
+    if (!path || !glow || !dot || !halo || !gradient) return
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let samples: TraceSamples | null = null
     let total = 0
     let frame = 0
     let buildFrame = 0
 
     const draw = () => {
       frame = 0
-      if (!total) return
+      if (!total || !samples) return
       const rootTop = root.getBoundingClientRect().top + window.scrollY
       const targetY = window.scrollY + window.innerHeight * 0.62 - rootTop
-      let low = 0
-      let high = total
-      for (let index = 0; index < 18; index += 1) {
-        const middle = (low + high) / 2
-        if (path.getPointAtLength(middle).y < targetY) low = middle
-        else high = middle
-      }
-      const length = motion.matches ? total : Math.min(total, low)
+      const length = motion.matches ? total : Math.min(total, lengthAtY(samples, targetY))
       path.style.strokeDashoffset = `${total - length}`
-      const point = path.getPointAtLength(length)
-      dot.setAttribute('cx', `${point.x}`)
-      dot.setAttribute('cy', `${point.y}`)
-      dot.style.display = motion.matches || length < 1 ? 'none' : ''
+      glow.style.strokeDashoffset = `${total - length}`
+      const [x, y] = pointAt(samples, length)
+      const display = motion.matches || length < 1 ? 'none' : ''
+      for (const circle of [dot, halo]) {
+        circle.setAttribute('cx', `${x}`)
+        circle.setAttribute('cy', `${y}`)
+        circle.style.display = display
+      }
     }
     const requestDraw = () => {
       if (!frame) frame = window.requestAnimationFrame(draw)
@@ -91,8 +93,11 @@ const SubTrace = () => {
         definition += ` C${previous[0]} ${previous[1] + dy},${current[0]} ${current[1] - dy},${current[0]} ${current[1]}`
       }
       path.setAttribute('d', definition)
-      total = path.getTotalLength()
+      glow.setAttribute('d', definition)
+      samples = sampleTrace(path)
+      total = samples.total
       path.style.strokeDasharray = `${total}`
+      glow.style.strokeDasharray = `${total}`
       draw()
     }
     const requestBuild = () => {
@@ -164,30 +169,26 @@ const SubTrace = () => {
           <stop offset=".7" stopColor="#1b67b1" />
           <stop offset="1" stopColor="#02a6e3" />
         </linearGradient>
-        <filter id="sc028-glow" x="-20%" y="-5%" width="140%" height="110%">
-          <feGaussianBlur stdDeviation="5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
       </defs>
+      {/* SC-038: Schein als breite, blasse Linie statt Weichzeichner-Filter (Safari rechnete den
+          Filter über die ganze Seitenhöhe bei jedem Scroll-Bild neu). */}
+      <path
+        data-trace-glow
+        fill="none"
+        stroke="url(#sc028-gradient)"
+        strokeWidth="8"
+        strokeLinecap="round"
+        opacity="0.22"
+      />
       <path
         data-trace-path
         fill="none"
         stroke="url(#sc028-gradient)"
         strokeWidth="1.6"
         strokeLinecap="round"
-        filter="url(#sc028-glow)"
       />
-      <circle
-        data-trace-dot
-        r="4.5"
-        fill="#fff"
-        stroke="#02a6e3"
-        strokeWidth="2"
-        filter="url(#sc028-glow)"
-      />
+      <circle data-trace-halo r="10" fill="#02a6e3" opacity="0.28" />
+      <circle data-trace-dot r="4.5" fill="#fff" stroke="#02a6e3" strokeWidth="2" />
     </svg>
   )
 }

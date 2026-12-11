@@ -1,8 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 
+import { lengthAtY, pointAt, sampleTrace, segmentPath, type TraceSamples } from './traceSamples'
+
 const LuminousTrace = () => {
   const svgRef = useRef<SVGSVGElement>(null)
+  // SC-038: Stuetzpunkte und gezeichnete Laenge teilen sich Linie und Lichtimpuls.
+  const samplesRef = useRef<TraceSamples | null>(null)
+  const drawnRef = useRef(0)
 
   useEffect(() => {
     const svg = svgRef.current
@@ -10,9 +15,11 @@ const LuminousTrace = () => {
     if (!svg || !root) return
 
     const path = svg.querySelector<SVGPathElement>('[data-trace-path]')
+    const glow = svg.querySelector<SVGPathElement>('[data-trace-glow]')
     const dot = svg.querySelector<SVGCircleElement>('[data-trace-dot]')
+    const halo = svg.querySelector<SVGCircleElement>('[data-trace-halo]')
     const gradient = svg.querySelector<SVGLinearGradientElement>('[data-trace-gradient]')
-    if (!path || !dot || !gradient) return
+    if (!path || !glow || !dot || !halo || !gradient) return
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let total = 0
@@ -21,22 +28,22 @@ const LuminousTrace = () => {
 
     const draw = () => {
       frame = 0
+      const samples = samplesRef.current
+      if (!samples) return
       const targetY = window.scrollY + window.innerHeight * 0.62
-      let low = 0
-      let high = total
-      for (let index = 0; index < 18; index += 1) {
-        const middle = (low + high) / 2
-        if (path.getPointAtLength(middle).y < targetY) low = middle
-        else high = middle
-      }
-      const length = motion.matches ? total : Math.min(total, low)
+      const length = motion.matches ? total : Math.min(total, lengthAtY(samples, targetY))
+      drawnRef.current = length
       path.style.strokeDashoffset = `${total - length}`
-      const point = path.getPointAtLength(length)
-      dot.setAttribute('cx', `${point.x}`)
-      dot.setAttribute('cy', `${point.y}`)
+      glow.style.strokeDashoffset = `${total - length}`
+      const [x, y] = pointAt(samples, length)
       // Der Lichtpunkt erscheint erst, wenn die Linie zu laufen beginnt — vorher läge er über
       // der Bühne des Lichtfilms.
-      dot.style.display = motion.matches || length < 1 ? 'none' : ''
+      const display = motion.matches || length < 1 ? 'none' : ''
+      for (const circle of [dot, halo]) {
+        circle.setAttribute('cx', `${x}`)
+        circle.setAttribute('cy', `${y}`)
+        circle.style.display = display
+      }
     }
 
     const requestDraw = () => {
@@ -111,8 +118,12 @@ const LuminousTrace = () => {
         definition += ` C${previous[0]} ${previous[1] + dy},${current[0]} ${current[1] - dy},${current[0]} ${current[1]}`
       }
       path.setAttribute('d', definition)
-      total = path.getTotalLength()
+      glow.setAttribute('d', definition)
+      const samples = sampleTrace(path)
+      samplesRef.current = samples
+      total = samples.total
       path.style.strokeDasharray = `${total}`
+      glow.style.strokeDasharray = `${total}`
       draw()
     }
 
@@ -244,21 +255,22 @@ const LuminousTrace = () => {
     page.addEventListener('pointermove', spot)
     cleanups.push(() => page.removeEventListener('pointermove', spot))
 
-    // Lichtimpuls auf dem zuletzt gezeichneten Stück der Linie.
-    const path = svg.querySelector<SVGPathElement>('[data-trace-path]')
+    // Lichtimpuls auf dem zuletzt gezeichneten Stück der Linie. SC-038: Der Impuls ist ein eigener
+    // kurzer Pfad (46 px). Vorher lag er als gestrichelte Kopie über der ganzen Linie, und Safari
+    // zeichnete dafür in jedem Bild die volle Seitenhöhe neu.
     const pulse = svg.querySelector<SVGPathElement>('[data-trace-pulse]')
     let pulseFrame = 0
-    if (path && pulse) {
+    if (pulse) {
       const start = performance.now()
       const tick = (now: number) => {
-        const definition = path.getAttribute('d') ?? ''
-        if (pulse.getAttribute('d') !== definition) pulse.setAttribute('d', definition)
-        const total = definition ? path.getTotalLength() : 0
-        const drawn = total - parseFloat(path.style.strokeDashoffset || `${total}`)
+        const samples = samplesRef.current
+        const drawn = drawnRef.current
         const phase = ((now - start) % 4200) / 4200
-        pulse.style.strokeDasharray = `46 ${total + 100}`
-        pulse.style.strokeDashoffset = `${-(Math.max(0, drawn - 900) + Math.min(900, drawn) * phase)}`
-        pulse.style.opacity = drawn > 60 ? `${0.9 * Math.sin(phase * Math.PI)}` : '0'
+        if (samples && drawn > 60) {
+          const from = Math.max(0, drawn - 900) + Math.min(900, drawn) * phase
+          pulse.setAttribute('d', segmentPath(samples, from, from + 46))
+          pulse.style.opacity = `${0.9 * Math.sin(phase * Math.PI)}`
+        } else pulse.style.opacity = '0'
         pulseFrame = window.requestAnimationFrame(tick)
       }
       pulseFrame = window.requestAnimationFrame(tick)
@@ -285,21 +297,24 @@ const LuminousTrace = () => {
           <stop offset=".7" stopColor="#1b67b1" />
           <stop offset="1" stopColor="#02a6e3" />
         </linearGradient>
-        <filter id="sc025-glow" x="-20%" y="-5%" width="140%" height="110%">
-          <feGaussianBlur stdDeviation="5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
       </defs>
+      {/* SC-038: Schein als breite, blasse Linie statt Weichzeichner-Filter. Den Filter über die
+          ganze Seitenhöhe rechnete Safari bei jedem Scroll-Bild neu (gemessen fast eine Sekunde
+          je Bild). */}
+      <path
+        data-trace-glow
+        fill="none"
+        stroke="url(#sc025-gradient)"
+        strokeWidth="8"
+        strokeLinecap="round"
+        opacity="0.22"
+      />
       <path
         data-trace-path
         fill="none"
         stroke="url(#sc025-gradient)"
         strokeWidth="1.6"
         strokeLinecap="round"
-        filter="url(#sc025-glow)"
       />
       <path
         data-trace-pulse
@@ -309,14 +324,8 @@ const LuminousTrace = () => {
         strokeLinecap="round"
         style={{ opacity: 0 }}
       />
-      <circle
-        data-trace-dot
-        r="4.5"
-        fill="#fff"
-        stroke="#02a6e3"
-        strokeWidth="2"
-        filter="url(#sc025-glow)"
-      />
+      <circle data-trace-halo r="10" fill="#02a6e3" opacity="0.28" />
+      <circle data-trace-dot r="4.5" fill="#fff" stroke="#02a6e3" strokeWidth="2" />
     </svg>,
     document.getElementById('root')!,
   )
