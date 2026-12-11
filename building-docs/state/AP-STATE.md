@@ -10,6 +10,8 @@ kein `work-packages/APxx-STATE.md`).
 
 <!-- AP34 (SC-002, 2026-10-15): Design-AP vor AP28. -->
 
+**Stand 2026-12-11 (SC-038, Preview `db9ebff44099`, Branch `fix/d3spray-formular-preis` auf dem Live-Stand `49cf98a`; live weiter `49cf98acbea9`):** Lichtlinie von Startseite und Unterseiten ohne SVG-Weichzeichner, Länge und Lichtimpuls aus abgetasteter Tabelle (`traceSamples.ts`). Anlass: Safari langsam (Owner-Meldung). WebKit-Messung Startseite 1440 × 900: Scroll-Bild 850 → 55 ms, ruhend 5 → 56 Bilder/s; Chrome unverändert (≈ 17 ms). Gates: tsc (alle drei Projekte), eslint, prettier (eigene Dateien; `public/plrsone/index.html` war schon vorher rot), test:guards, Vitest home/sub/pages 33/33. Byte-Budget statisch: Initial-JS 158,3 KB gzip, CSS 15,4 KB gzip, größtes Route-JS 37,3 KB; Laufzeitmessung des Budget-Gates nicht gelaufen (Chromium-Version im Container fehlt). Die Preview zeigt SC-036/SC-037 damit nicht mehr; vor deren Livegang `db9ebff` übernehmen.
+
 **Stand 2026-12-02 (SC-035, LIVE seit 14:56 UTC und Preview `0ef616a4179d`, Branch `release/sc035-epigenetik`; vorher live `aad6afa64d4d`, Rückweg `./deploy.sh rollback`):** Artikel „Was ist
 Epigenetik?" in Fassung 3 „Lernerlebnis", zehn Sprachen (ersetzt den Aufbau aus SC-031/SC-033). Das Release
 nimmt SC-032 (Polaris-One-Film v2) zurück: Startseite und Medien sind gleich dem Live-Stand `aad6afa`; SC-032

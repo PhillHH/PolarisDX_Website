@@ -133,7 +133,7 @@ Widersprechen sich zwei kanonische Quellen und ist kein `ACCEPTED`-Change vorhan
 - **Bestätigende menschliche Entscheidung:** Projekt-Owner, 2026-12-11, Sitzung über Remote Control (Fehlermeldung). Livegang nur auf „Ja, veröffentlichen".
 - **Release-Zuschnitt:** Auf dem Live-Stand `49cf98a` (Zweig `fix/d3spray-formular-preis`) aufgesetzt, damit nur diese Korrektur live gehen kann. SC-036/SC-037 (Preview-Zweig) bleiben unberührt und müssen diesen Commit vor ihrem Livegang übernehmen.
 - **Auswirkung auf Abhängigkeiten:** Keine neue Bibliothek, keine neuen Farben (Werte der bestehenden Linie), keine neue Route, kein Text.
-- **Auswirkung auf Gates:** Typen, Lint, Guards und Tests grün (neu: `traceSamples.test.ts`). Byte-Budgets: Messwerte siehe AP-STATE.
+- **Auswirkung auf Gates:** Typen, Lint, Guards und Tests grün (neu: `traceSamples.test.ts`). Byte-Budgets: statische Messwerte siehe AP-STATE.
 - **Aktualisierte kanonische Dokumente:** `building-docs/SCOPE-CHANGELOG.md`.
 
 ### SC-035 — Artikel „Was ist Epigenetik?" in Fassung 3 „Lernerlebnis", zehn Sprachen
